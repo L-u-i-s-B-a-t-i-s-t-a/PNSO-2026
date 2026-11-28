@@ -11,7 +11,6 @@ PROJECT TREE (all files in ONE folder)
         stage3.py          STAGE 3  close the ship by draught                          close(n_B, L, B, D)
         make_hull.py       HULL     a KCS-like hull at C_B, LCB, L, B, T, D            make_hull(...), hull_y(...)
         KCS_offsets.csv    the parent hull read by make_hull.py
-        build_project.py   makes this tree on your computer (see below)
 
     Who imports whom:   main -> inputs, stage1, stage2, stage3, make_hull
                         stage2 -> inputs, stage1 (the allowances), make_hull (hull_y);  stage3 -> inputs
