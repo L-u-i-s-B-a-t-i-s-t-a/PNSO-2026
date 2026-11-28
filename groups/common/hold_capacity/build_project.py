@@ -25,6 +25,7 @@ FILES = [
     "stage1.py",         # main dimensions from the number of containers
     "stage2.py",         # count the containers in the real hull
     "stage3.py",         # close the ship by draught
+    "deadweight.py",     # cargo + fuel + stores
     "make_hull.py",      # the hull from the KCS parent
     "KCS_offsets.csv",   # the parent hull
 ]

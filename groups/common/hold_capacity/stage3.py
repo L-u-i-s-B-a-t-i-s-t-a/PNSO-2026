@@ -76,4 +76,7 @@ def close(n_B, L, B, D, verbose=True):
 if __name__ == "__main__":          # python stage3.py : Stage 3 alone, at the bays and dimensions of Stage 1
     import stage1
     s1 = stage1.run(verbose=False)
+    if I.DWT is None:               # Baseline A: no deadweight in the brief, build it up at the starting power
+        from deadweight import deadweight
+        I.DWT = deadweight(I.P_START)["DWT"]
     close(s1["n_B"], s1["L"], s1["B"], s1["D"])

@@ -1,11 +1,18 @@
 """inputs.py : EVERY input of the hold-capacity project, by stage, and where each number comes from.
 
-This is the only file you need to change for your own ship. main.py, stage1.py, stage2.py and stage3.py read it.
-(Default values: the 596 TEU feeder of the Design Manual, Baseline A.)
+This is the only file you need to change for your own ship. main.py, the stage files and deadweight.py read it.
+
+THE BRIEF: Baseline A, Azores Express (0.2 Ship Design Project, slide 4)
+    container ship, gearless, 1 300 TEU, forward superstructure, aft engine room, bow thruster
+    Lisbon - Ponta Delgada - Praia da Vitoria - Lisbon, one round voyage a week
+    18-19 kn (7-8 kn on the generators through a PTI); dual-fuel HFO/LNG, single shaft, LNG in tanks or tank containers aft
+    the owner gives NO deadweight: it is built up from the cargo, the fuel and the stores (deadweight.py)
+Other values: the reference ship of the Design Manual (a 596 TEU feeder, as in the Week 3 programs) and the voyage model
+of Baseline A (Voyage_Model_A_Basic.py). Replace them by your own reference ships and say which you changed.
 """
 
 # ==== STAGE 1. A. THE BRIEF and the designer's choices =================================================================
-N_TEU = 596            # total containers (TEU), from the owner's brief
+N_TEU = 1300           # total containers (TEU), from the owner's brief (Baseline A)
 s_H = 0.45             # share carried in the hold (a choice; the manual sweeps 0.30 to 0.50)
 add_row, add_tier = 1, 1   # 0 or 1: one more row or tier than the whole number of step 3
 
@@ -32,8 +39,22 @@ LCB = -1.0             # centre of buoyancy, per cent of L from midship (+ forwa
 deck_pitch = 2.464     # m, container pitch across the deck
 
 # ==== STAGE 3. A. FROM THE BRIEF =======================================================================================
-V = 16.5               # service speed, knots
-DWT = 8893.0           # deadweight, t (fixed by the brief of the Manual)
+V = 18.5               # service speed, knots (the brief: 18-19 kn)
+
+# ==== DEADWEIGHT (deadweight.py): not given by the owner, built up from the brief ======================================
+t_per_TEU = 10.0       # t per TEU, design (homogeneous) weight: 1 300 x 10 = 13 000 t of cargo, as Weight_and_CoG_Basic.py
+                       # (the voyage model uses 12 t per LOADED TEU, but the ship sails part empty)
+ROUND_NM = 1709.0      # nm, one round voyage: 780 + 92 + 837 (Voyage_Model_A_Basic.py)
+ROUND_DAYS = 7.0       # days, one round voyage a week
+SEA_MARGIN = 1.03      # 3 % more time at sea for weather (voyage model)
+VOYAGES_ON_BOARD = 1.3 # fuel carried for 1.3 round voyages (voyage model: the LNG tanks) (ASSUMED)
+SFOC_LNG = 147.0       # g/kWh, main engine in gas mode (ASSUMED, voyage model)
+PILOT = 1.0            # g/kWh of gas oil as pilot fuel (ASSUMED, voyage model)
+AUX_T_DAY = 2.5        # t of gas oil a day in the generators (ASSUMED, voyage model)
+STORES = 300.0         # t of water, stores, crew and constants (voyage model)
+P_START = 9605.0       # kW, the power used for the fuel of the FIRST round only (voyage model); then Stage 3 gives it
+TOL_DWT = 20.0         # t: the deadweight has settled when it moves less than this between rounds
+DWT = None             # set by main.py from deadweight.py in every round (Stage 3 reads it): do not give it here
 
 # ==== STAGE 3. B. FROM THE REFERENCE SHIP AND THE MANUAL (sections 6.1 to 6.6) =========================================
 C_N = 403.0                       # Admiralty constant of the reference ship (Manual 6.1)
