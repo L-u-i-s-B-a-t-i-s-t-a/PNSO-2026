@@ -161,9 +161,16 @@ var GROUPS = {
         "released": false
       },
       {
-        "t": "Hold capacity control program: Stages 1, 2 and 3 and make_hull in one file (test version)",
-        "x": "the three Week 3 programs joined in one run: Stage 1 gives the main dimensions, make_hull makes the hull, Stage 2 counts the containers in it (two bays more if the hold is short), Stage 3 closes the ship by draught, and the rounds repeat until the closed C_B and T are those of the hull (NOT MOVED). All the inputs are at the top, by stage; the formulas are those of the released programs. Needs make_hull.py and KCS_offsets.csv in the same folder. Read the CHECK lines at the top, and tell us what does not run or does not match",
-        "file": "groups/G3/Hold_Capacity_Control_Stages_1_2_3.py",
+        "t": "Hold capacity project: Stages 1, 2 and 3 and make_hull as a Python project (zip, test version)",
+        "x": "the three Week 3 programs as one Python project, in one folder: main.py assembles the stages and runs the rounds (hull, count, close by draught, MOVED / NOT MOVED); inputs.py holds every input, by stage, and is the only file you change; stage1.py, stage2.py and stage3.py each run alone for testing; make_hull.py and KCS_offsets.csv are included. Unzip and run python main.py. The tree and the CHECK numbers are at the top of main.py. Tell us what does not run or does not match",
+        "file": "groups/G3/hold_capacity.zip?v=20261128-1940",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "build_project.py: make the project tree from Python",
+        "x": "the other way to get the project above: run this one file (python build_project.py, or %run build_project.py in a notebook). It makes the folder hold_capacity, downloads the seven files into it, prints the tree and runs main.py",
+        "file": "groups/G3/hold_capacity/build_project.py",
         "released": true,
         "fresh": true
       }
@@ -171,9 +178,9 @@ var GROUPS = {
     "notes": [
       {
         "d": "2026-11-28",
-        "t": "Hold capacity control program, for testing",
-        "x": "A control program that runs Stages 1, 2 and 3 with make_hull in one file is on this page (Input 3). Plug in your own brief at the top, run it, and send us your comments.",
-        "file": "groups/G3/Hold_Capacity_Control_Stages_1_2_3.py"
+        "t": "Hold capacity project, for testing",
+        "x": "Stages 1, 2 and 3 with make_hull, as a small Python project: main.py assembles them, inputs.py holds all your inputs by stage (Inputs 3 and 4 on this page). Plug in your own brief in inputs.py, run main.py, and send us your comments.",
+        "file": "groups/G3/hold_capacity.zip?v=20261128-1940"
       }
     ]
   },
