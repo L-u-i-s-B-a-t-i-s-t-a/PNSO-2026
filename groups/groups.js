@@ -159,9 +159,23 @@ var GROUPS = {
         "x": "the one-page A4 datasheet of your ship, part of D10",
         "file": "groups/G3/0.4_Datasheet_Template_G3.pdf",
         "released": false
+      },
+      {
+        "t": "Hold capacity control program: Stages 1, 2 and 3 and make_hull in one file (test version)",
+        "x": "the three Week 3 programs joined in one run: Stage 1 gives the main dimensions, make_hull makes the hull, Stage 2 counts the containers in it (two bays more if the hold is short), Stage 3 closes the ship by draught, and the rounds repeat until the closed C_B and T are those of the hull (NOT MOVED). All the inputs are at the top, by stage; the formulas are those of the released programs. Needs make_hull.py and KCS_offsets.csv in the same folder. Read the CHECK lines at the top, and tell us what does not run or does not match",
+        "file": "groups/G3/Hold_Capacity_Control_Stages_1_2_3.py",
+        "released": true,
+        "fresh": true
       }
     ],
-    "notes": []
+    "notes": [
+      {
+        "d": "2026-11-28",
+        "t": "Hold capacity control program, for testing",
+        "x": "A control program that runs Stages 1, 2 and 3 with make_hull in one file is on this page (Input 3). Plug in your own brief at the top, run it, and send us your comments.",
+        "file": "groups/G3/Hold_Capacity_Control_Stages_1_2_3.py"
+      }
+    ]
   },
   "G4": {
     "ids": [
