@@ -14,8 +14,8 @@ var SP_RESOURCES = [
   { id: "skeleton", t: "Project Skeleton: the Hold-Capacity Program as a Python Project (Baseline A)",
     x: "For all groups, and in particular for those a bit behind: a ready-to-run start for your design program, set to the Baseline A brief (1,300 TEU, 18.5 kn, one round voyage a week, dual-fuel LNG). Stages 1, 2 and 3 of Week 3 and make_hull, split into small files in one folder, with their formulas unchanged: main.py assembles them and runs the rounds (hull, count, deadweight, close by draught, MOVED / NOT MOVED); inputs.py holds every input, by stage, and is where you put your brief; deadweight.py builds the deadweight up from the cargo, the fuel and the stores, because the owner does not give it. Run it first as it is (the CHECK numbers are at the top of main.py) and read the warnings: it closes, but the ship is not a good design yet. Then make it your ship and add your own tasks as new files.",
     items: [
-      { k: "1 · Download", t: "Project folder · hold_capacity (zip)", file: "groups/common/hold_capacity.zip?v=20261128-2010", note: "main.py, inputs.py, stage1.py, stage2.py, stage3.py, deadweight.py, make_hull.py, KCS_offsets.csv and the README; unzip and run python main.py", released: true },
-      { k: "or · By hand", t: "README · how to make the project by hand, and how to run it", file: "groups/common/hold_capacity/README.txt?v=20261128-2010", note: "make the folder and the eight files yourself, file by file, testing each stage as you go; how to run it in VS Code, Spyder, a terminal or Colab; what to do if it does not run", released: true },
+      { k: "1 · Download", t: "Project folder · hold_capacity (zip)", file: "groups/common/hold_capacity.zip?v=20261128-2015", note: "main.py, inputs.py, stage1.py, stage2.py, stage3.py, deadweight.py, make_hull.py, KCS_offsets.csv and the README; unzip and run python main.py", released: true },
+      { k: "or · By hand", t: "README · how to make the project by hand, and how to run it", file: "groups/common/hold_capacity/README.txt?v=20261128-2015", note: "make the folder and the eight files yourself, file by file, testing each stage as you go; how to run it in VS Code, Spyder, a terminal or Colab; what to do if it does not run", released: true },
       { k: "2 · Read", t: "main.py · the control file that assembles the stages", file: "groups/common/hold_capacity/main.py?v=20261128-2010", note: "the project tree, the control loop, the CHECK numbers and how to grow the project", released: true }
     ] },
   { id: "lackenby", t: "From a Parent Hull to a New Design: the Lackenby Shift and the Stretch",
@@ -166,23 +166,9 @@ var GROUPS = {
         "x": "the one-page A4 datasheet of your ship, part of D10",
         "file": "groups/G3/0.4_Datasheet_Template_G3.pdf",
         "released": false
-      },
-      {
-        "t": "Hold capacity project: Stages 1, 2 and 3 and make_hull as a Python project (zip, test version)",
-        "x": "the three Week 3 programs as one Python project, in one folder: main.py assembles the stages and runs the rounds (hull, count, close by draught, MOVED / NOT MOVED); inputs.py holds every input, by stage, and is the only file you change; stage1.py, stage2.py and stage3.py each run alone for testing; make_hull.py and KCS_offsets.csv are included. Unzip and run python main.py. The tree and the CHECK numbers are at the top of main.py. Tell us what does not run or does not match",
-        "file": "groups/G3/hold_capacity.zip?v=20261128-2010",
-        "released": true,
-        "fresh": true
       }
     ],
-    "notes": [
-      {
-        "d": "2026-11-28",
-        "t": "Hold capacity project, for testing",
-        "x": "Stages 1, 2 and 3 with make_hull, as a small Python project: main.py assembles them, inputs.py holds all your inputs by stage (Input 3 on this page). Plug in your own brief in inputs.py, run main.py, and send us your comments.",
-        "file": "groups/G3/hold_capacity.zip?v=20261128-2010"
-      }
-    ]
+    "notes": []
   },
   "G4": {
     "ids": [

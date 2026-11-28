@@ -28,10 +28,12 @@ WAY 2: BY HAND, file by file (to see how a project is put together)
        main.py, inputs.py, stage1.py, stage2.py, stage3.py, deadweight.py, make_hull.py, KCS_offsets.csv
        In VS Code: the "New File" button in the Explorer, next to the folder name.
        Careful on Windows: Notepad may save "main.py.txt". Show the file extensions, or use VS Code or Spyder.
-  3. Fill each file: open it on the course site (the links of the Project Skeleton box, or the folder
-       groups/common/hold_capacity/), select all, copy, paste into your empty file, save.
-       make_hull.py is the one of Week 3; KCS_offsets.csv is in Tools and resources (Hull Form from a Parent):
-       download those two, do not copy and paste them.
+  3. Fill each file: open its address below in the browser (it shows as plain text), select all, copy, paste into
+       your empty file, save. The addresses all start with
+           https://raw.githubusercontent.com/L-u-i-s-B-a-t-i-s-t-a/PNSO-2026/main/groups/common/hold_capacity/
+       and end with the file name:   main.py   inputs.py   stage1.py   stage2.py   stage3.py   deadweight.py
+       make_hull.py and KCS_offsets.csv are long: SAVE them from the same addresses (right click > Save as, keep
+       the name), do not copy and paste them.
   4. Check: the folder holds the eight files and nothing else is needed. Then run main.py.
 
   Build it in the order of the imports, and test as you go (every stage file also runs alone):
