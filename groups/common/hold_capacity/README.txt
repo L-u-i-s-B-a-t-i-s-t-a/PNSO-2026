@@ -53,7 +53,8 @@ RUN IT
   Google Colab: upload the eight files (the folder icon on the left, then the upload button), then run a cell with
              !python main.py
   numpy missing? In a terminal: pip install numpy (in Colab it is already there).
-  Compare what you get with the CHECK lines at the top of main.py. Same numbers: the project is built right.
+  main.py runs the whole design for 10 shares of containers in the hold (0.30 to 0.50) and prints a table; it takes
+  about 10 s. Compare what you get with the CHECK lines at the top of main.py. Same numbers: the project is built right.
 
 
 IF IT DOES NOT RUN

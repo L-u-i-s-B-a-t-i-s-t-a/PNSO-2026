@@ -13,7 +13,9 @@ of Baseline A (Voyage_Model_A_Basic.py). Replace them by your own reference ship
 
 # ==== STAGE 1. A. THE BRIEF and the designer's choices =================================================================
 N_TEU = 1300           # total containers (TEU), from the owner's brief (Baseline A)
-s_H = 0.45             # share carried in the hold (a choice; the manual sweeps 0.30 to 0.50)
+s_H = 0.45             # share carried in the hold (a choice). Used when a stage file runs alone; main.py sweeps it:
+S_H_MIN, S_H_MAX = 0.30, 0.50  # main.py: the range of shares in the hold (the manual sweeps 0.30 to 0.50)
+N_SHARES = 10          # main.py: how many shares, evenly spaced from S_H_MIN to S_H_MAX (both included)
 add_row, add_tier = 1, 1   # 0 or 1: one more row or tier than the whole number of step 3
 
 # ==== STAGE 1. B. FROM SIMILAR SHIPS: the lengths at the ends of the ship ==============================================
@@ -70,3 +72,4 @@ MAX_ROUNDS = 6         # hull -> count -> close; a loop must have a limit
 MAX_PASSES = 50        # passes of the draught loop of Stage 3
 TOL_CB, TOL_T = 0.003, 0.05       # MOVED if the closed C_B or T differ more than this from the hull's
 SHOW_PASSES = False    # True: print every pass of the draught loop
+SHOW_ROUNDS = False    # True: print every round of every share (long); False: one line per share and the table
