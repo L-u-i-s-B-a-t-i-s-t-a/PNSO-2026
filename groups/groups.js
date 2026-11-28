@@ -11,6 +11,13 @@ var PROJECT_REFS = [
 
 // SP_RESOURCES: tools and resources for all groups, shown in the Groups section (Tools and resources) only; hidden: true keeps an entry off the site; stamp: "..." writes a stamp across its items, which stay clickable.
 var SP_RESOURCES = [
+  { id: "skeleton", t: "Project Skeleton: the Hold-Capacity Program as a Python Project",
+    x: "For all groups, and in particular for those a bit behind: a ready-to-run start for your design program. Stages 1, 2 and 3 of Week 3 and make_hull, split into small files in one folder: main.py assembles them and runs the rounds (hull, count, close by draught, MOVED / NOT MOVED); inputs.py holds every input, by stage, and is where you put your brief. Run it first as it is (Baseline A defaults, the CHECK numbers are at the top of main.py), then make it your ship and add your own tasks as new files.",
+    items: [
+      { k: "1 · Download", t: "Project folder · hold_capacity (zip)", file: "groups/common/hold_capacity.zip?v=20261128-1935", note: "main.py, inputs.py, stage1.py, stage2.py, stage3.py, make_hull.py, KCS_offsets.csv; unzip and run python main.py", released: true },
+      { k: "or · Build", t: "build_project.py · make the project tree from Python", file: "groups/common/hold_capacity/build_project.py", note: "one file: makes the folder, downloads the seven files, prints the tree and runs main.py (python build_project.py, or %run in a notebook)", released: true },
+      { k: "2 · Read", t: "main.py · the control file that assembles the stages", file: "groups/common/hold_capacity/main.py", note: "the project tree, the control loop, the CHECK numbers and how to grow the project", released: true }
+    ] },
   { id: "lackenby", t: "From a Parent Hull to a New Design: the Lackenby Shift and the Stretch",
     x: "For all groups, ahead of D8, and in particular for SP05 Parametric Hull: how a parent hull is reshaped to a new CP and LCB and then scaled to the design's L, B, T and D. It prepares Demo 8, next to this box, and Lecture 6.2 (Papanikolaou §4.3).",
     items: [
