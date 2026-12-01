@@ -5,44 +5,44 @@
 // file: a site path (groups/common/...) or a web link (https://...); leave it out for an information-only item.
 // released: true to show the link; general: true also lists it in the Bibliography.
 var PROJECT_REFS = [
-  { d: "2026-11-12", t: "Planning (advised)", note: "A work plan is not a deliverable, but plan inside your group: a rough approach and a split of the tasks, so that the work, the presentation and the knowledge of the whole project are shared evenly by every member. You are welcome to share the plan and discuss it with the instructor." },
+  { d: "2026-11-12", t: "Planning (advised)", note: "Not a deliverable, but agree an approach and a fair split of tasks in your group; you may discuss it with the instructor." },
   { d: "2026-11-12", t: "0.3 Report Template", file: "groups/common/0.3_Report_Template.pdf", note: "the template of your project report", released: false }
 ];
 
 // SP_RESOURCES: tools and resources for all groups, shown in the Groups section (Tools and resources) only; hidden: true keeps an entry off the site; stamp: "..." writes a stamp across its items, which stay clickable.
 var SP_RESOURCES = [
-  { id: "skeleton", t: "Project Skeleton: the Hold-Capacity Program as a Python Project (Baseline A)",
-    x: "For all groups, and in particular for those a bit behind: a ready-to-run start for your design program, set to the Baseline A brief (1,300 TEU, 18.5 kn, one round voyage a week, dual-fuel LNG). Stages 1, 2 and 3 of Week 3 and make_hull, split into small files in one folder, with their formulas unchanged: main.py assembles them and, for 10 shares of containers in the hold from 0.30 to 0.50, runs the rounds (hull, count, deadweight, close by draught, MOVED / NOT MOVED) and compares the shares in a table; inputs.py holds every input, by stage, and is where you put your brief; deadweight.py builds the deadweight up from the cargo, the fuel and the stores, because the owner does not give it. Run it first as it is (the CHECK numbers are at the top of main.py) and read the warnings: it closes, but the ship is not a good design yet. Then make it your ship and add your own tasks as new files.",
+  { id: "skeleton", t: "Project Skeleton (Baseline A)",
+    x: "A ready-to-run start for your design program, set to the Baseline A brief. Run main.py first, then make it your ship.",
     items: [
-      { k: "1 · Download", t: "Project folder · hold_capacity (zip)", file: "groups/common/hold_capacity.zip?v=20261128-2020", note: "main.py, inputs.py, stage1.py, stage2.py, stage3.py, deadweight.py, make_hull.py, KCS_offsets.csv and the README; unzip and run python main.py", released: true },
-      { k: "or · By hand", t: "README · how to make the project by hand, and how to run it", file: "groups/common/hold_capacity/README.txt?v=20261128-2020", note: "make the folder and the eight files yourself, file by file, testing each stage as you go; how to run it in VS Code, Spyder, a terminal or Colab; what to do if it does not run", released: true }
+      { k: "1 · Download", t: "Project folder · hold_capacity (zip)", file: "groups/common/hold_capacity.zip?v=20261128-2020", note: "unzip and run python main.py", released: true },
+      { k: "or · By hand", t: "README · build and run it by hand", file: "groups/common/hold_capacity/README.txt?v=20261128-2020", note: "file by file", released: true }
     ] },
-  { id: "lackenby", t: "From a Parent Hull to a New Design: the Lackenby Shift and the Stretch",
-    x: "For all groups, ahead of D8, and in particular for SP05 Parametric Hull: how a parent hull is reshaped to a new CP and LCB and then scaled to the design's L, B, T and D. It prepares Demo 8, next to this box, and Lecture 6.2 (Papanikolaou §4.3).",
+  { id: "lackenby", t: "Lackenby Shift and Stretch",
+    x: "Reshaping a parent hull to a new CP and LCB, then scaling it. Prepares Demo 8 and D8.",
     items: [
-      { k: "1 · Watch", t: "Animation · Lackenby shift and stretch on the KCS", file: "resources/hull_form/Lackenby_Animation.html", note: "17 steps, about 3 minutes; play, pause or go step by step", released: true },
-      { k: "2 · Calculate", t: "Workbook · Lackenby shift and stretch by hand (Excel)", file: "resources/hull_form/Lackenby_Hand_Calculation.xlsx", note: "21 stations and Simpson's rule, the shift formulas, Newton's method row by row, the stretch", released: true }
+      { k: "1 · Watch", t: "Animation · Lackenby shift and stretch", file: "resources/hull_form/Lackenby_Animation.html", note: "3 min", released: true },
+      { k: "2 · Calculate", t: "Workbook · by hand (Excel)", file: "resources/hull_form/Lackenby_Hand_Calculation.xlsx", note: "every number", released: true }
     ] },
   { id: "hull", stamp: "Under development", t: "Hull Form from a Parent (Demo 8)",
-    x: "For all groups, Baseline A or B, optional: generate your hull from the KCS parent by the Lackenby section shift and a stretch of L, B, T and D, for D8 (hydrostatics check, container count on your own lines, 3D hull). Read first, then run the notebook with the guide at hand.",
+    x: "Optional: your hull from the KCS parent, for D8. Read first, then run the notebook.",
     items: [
-      { k: "1 · Read", t: "Reading · Hull Form Variation from a Parent", file: "resources/hull_form/Reading_Hull_Form_Variation_from_a_Parent.pdf", note: "the method, with two worked examples", released: true },
-      { k: "2 · Guide", t: "User Guide · Demo 8 Hull Generator", file: "resources/hull_form/User_Guide_Demo8_Hull_Generator.pdf", note: "how to use the notebook: quick start, functions, use in your design model, STEP file", released: true },
+      { k: "1 · Read", t: "Reading · Hull Form Variation from a Parent", file: "resources/hull_form/Reading_Hull_Form_Variation_from_a_Parent.pdf", note: "two worked examples", released: true },
+      { k: "2 · Guide", t: "User Guide · Demo 8 Hull Generator", file: "resources/hull_form/User_Guide_Demo8_Hull_Generator.pdf", note: "how to use the notebook", released: true },
       { k: "3 · Run", t: "Demo 8 · Hull Form Variation from a Parent (notebook)", file: "https://colab.research.google.com/github/L-u-i-s-B-a-t-i-s-t-a/PNSO-2026/blob/main/notebooks/Demo8_Hull_Form_Variation_Lackenby.ipynb", note: "opens in Google Colab", released: true }
     ] },
-  { id: "propulsion", t: "Propulsion: the Logarithm, the Power Law and the Resistance Curve",
-    x: "For all groups, in particular for SP02 Propulsion Matching, before Lecture 3.3 Main Machinery and Propeller: how the slope n of a log-log plot turns the resistance curve into a power law, using the Holtrop–Mennen example ship. Extended reading, not for evaluation.",
+  { id: "propulsion", t: "Propulsion: Logarithms and the Power Law",
+    x: "The slope n of a log-log plot and the resistance power law. Extended reading.",
     items: [
-      { k: "1 · Watch", t: "Video · Logarithms and the slope n (7 min, the log series)", file: "week3/Logs_and_Slope_narrated.mp4", note: "logarithm rules, log-log axes, what k and n do", released: true },
-      { k: "2 · Watch", t: "Animation · Propulsion, Steps 1 to 3", file: "week3/Propulsion_Steps_1-3_Animation.html", note: "from the square curve to the resistance power law; play, pause or go step by step", released: false },
-      { k: "3 · Watch", t: "Video · Propulsion, Steps 1 to 3, narrated (6 min)", file: "week3/Propulsion_Steps_1-3_narrated.mp4", note: "the animation with voice", released: false },
-      { k: "4 · Play", t: "Narrated animation · Propulsion, Steps 1 to 3 (interactive, 6 min)", file: "week3/Propulsion_Steps_1-3_Narrated.html", note: "the voice drives the animation; pause, jump, captions and sound on or off. On a phone, swipe the chart sideways", released: true }
+      { k: "1 · Watch", t: "Video · Logarithms and the slope n", file: "week3/Logs_and_Slope_narrated.mp4", note: "7 min", released: true },
+      { k: "2 · Watch", t: "Animation · Propulsion, Steps 1 to 3", file: "week3/Propulsion_Steps_1-3_Animation.html", note: "step by step", released: false },
+      { k: "3 · Watch", t: "Video · Propulsion, Steps 1 to 3", file: "week3/Propulsion_Steps_1-3_narrated.mp4", note: "6 min", released: false },
+      { k: "4 · Play", t: "Narrated animation · Propulsion, Steps 1 to 3", file: "week3/Propulsion_Steps_1-3_Narrated.html", note: "interactive, 6 min", released: true }
     ] },
   { id: "python", t: "Python for AI: a beginner course (optional)",
-    x: "For anyone who wants to strengthen their Python before the notebooks and the calculations of the project. It starts from zero; take what you need, in any order.",
+    x: "Optional, from zero, at your own pace.",
     items: [
-      { k: "Course", t: "Python for AI Beginner Course (Datalumina)", file: "https://python.datalumina.com/", note: "the course site, to follow at your own pace", released: true },
-      { k: "Video", t: "Python for AI, Full Beginner Course (Dave Ebbelaar, YouTube)", file: "https://www.youtube.com/watch?v=ygXn5nV5qFc", note: "over 5 hours with chapters: set-up (Python, VS Code, Jupyter, environments), the basics, functions, APIs, pandas, matplotlib, Git and GitHub", released: true }
+      { k: "Course", t: "Python for AI Beginner Course (Datalumina)", file: "https://python.datalumina.com/", note: "course site", released: true },
+      { k: "Video", t: "Python for AI, Full Beginner Course (Dave Ebbelaar, YouTube)", file: "https://www.youtube.com/watch?v=ygXn5nV5qFc", note: "over 5 hours, with chapters", released: true }
     ] }
 ];
 
