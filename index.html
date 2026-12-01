@@ -59,6 +59,21 @@ p { margin: 0; }
 #news .item .new { font-family: var(--mono); font-size: 11px; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 1px 6px; margin-left: 8px; }
 #news .item h3 { margin: 2px 0 4px; }
 #news .older { color: var(--muted); font-size: 14px; margin-top: 8px; cursor: pointer; }
+/* Past news: one expandable card each, title and the first lines; open for the whole text and the links */
+#news .past-h { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 22px 0 2px; }
+#news details.item { padding: 0; border-left-color: var(--line); }
+#news details.item[open] { border-left-color: var(--accent); }
+#news details.item > summary { list-style: none; cursor: pointer; padding: 10px 44px 10px 16px; position: relative; }
+#news details.item > summary::-webkit-details-marker { display: none; }
+#news details.item > summary::after { content: ""; position: absolute; right: 18px; top: 18px; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; }
+#news details.item[open] > summary::after { transform: rotate(-135deg); top: 22px; }
+#news details.item > summary:hover h3 { color: var(--accent); }
+#news details.item > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+#news details.item h3 { font-size: 1.02em; }
+#news details.item .lede { color: var(--muted); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#news details.item[open] .lede { display: none; }
+#news details.item .body { padding: 0 16px 12px; }
+#news details.item .body p + p { margin-top: 8px; }
 /* Header */
 header.top { background: var(--surface); border-bottom: 1px solid var(--line); }
 header.top .wrap { padding-block: 32px 28px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 40px; align-items: start; }
@@ -356,7 +371,7 @@ footer .wrap { padding-block: 24px 40px; border-top: 1px solid var(--line); font
   var RELEASED = [];
   // RELEASED_FILES: single files released ahead of their week (for testing or early release).
   var RELEASED_FILES = ["week4/Newbuilding_Cost_Estimation.html", "week4/Newbuilding_Cost_Basic.py", "week3/Voyage_Model_Story.html", "week3/Voyage_Costs_Story.html", "week3/Voyage_Model_A_Basic.py", "week3/Voyage_Model_General.py", "week2/Quiz2_Solved.html", "week2/Quiz2_Solved.pdf", "week3/Hold_Capacity_Loops.html", "week3/make_hull.py", "sources/kcs_hull/KCS_offsets.csv", "week3/Hold_Capacity_Stages.html", "week3/Hold_Capacity_Stage1_Basic.py", "week3/Hold_Capacity_Stage2_Basic.py", "week3/Hold_Capacity_Stage3_Displacement_Basic.py", "week3/Handout_From_Capacity_to_Displacement.pdf", "week3/Stage3_Draught_Loop_Animation.html", "week3/Reading_3.1_Weight_CoG_Deadweight_Methods.pdf", "week3/L3.1.pdf", "week3/Weight_and_CoG_Basic.py", "resources/hull_form/Lackenby_Animation.html", "resources/hull_form/Lackenby_Hand_Calculation.xlsx", "week2/Holtrop_Mennen_Basic.py", "week2/Admiralty_Basic.py", "week2/Admiralty_Animation_short.mp4", "week2/Holtrop_Mennen_Animation_short.mp4", "week2/Admiralty_Animation.html", "week2/Holtrop_Mennen_Animation.html", "week1/Plan_of_the_Day_W1.pdf", "week2/Design_Manual_Container_Sizing.pdf", "week2/Container_Sizing_Harder_Steps.py", "week2/Plan_of_the_Day_W2_Day3.pdf", "week2/L2.3a.pdf", "week2/Reading_2.3_Admiralty_Law.pdf", "week2/Container_Ship_Design_Notes.pdf", "week2/L2.4.pdf", "week2/tool_holtrop_mennen.html", "week2/Consolidate_Day3_W2.pdf", "week2/Prepare_Wednesday_W3.pdf", "week1/Consolidate_Day1_W1.pdf", "week1/Prepare_Friday_W1.pdf", "week1/0.1_Course_Presentation.pdf", "week1/0.2_Ship_Design_Project.pdf", "week1/0.6_Reference_Ship.pdf", "week1/Reading_1.1_Ship_Classification.pdf", "week1/ST1.1_Classification.pdf", "week1/StatCode5_Explorer.html", "week1/SFI_Explorer.html", "week1/Reading_1.2_Who_Buys_the_Ship.pdf", "week1/Reading_1.2B_Who_Owns_the_World_Fleet.pdf", "week1/L1.2.pdf", "week1/L1.3.pdf", "week1/ST1.2.pdf", "week1/L1.4.pdf", "week1/Reading_1.4_Sizing_by_Ratios.pdf", "week1/Papanikolaou_2026_Appendix_A.pdf", "week1/Plan_of_the_Day_W1_Day2.pdf", "week1/Consolidate_Day2_W1.pdf", "week1/Prepare_Wednesday_W2.pdf", "week1/L1.5.pdf", "week1/Reading_1.5_Fixed_Point_and_Newton_Raphson.pdf", "notebooks/H0_Reference_Ship_Database.ipynb", "notebooks/H1_Displacement_Equation.ipynb", "week1/quiz1.html", "week2/quiz2.html"];
-  var SITE_VERSION = "82"; // shown in the footer; the lecturer's linksource copies it
+  var SITE_VERSION = "83"; // shown in the footer; the lecturer's linksource copies it
   var PREVIEW = false; // preview only: files are placeholders until they are uploaded
 
   var K = { L: "Lecture", S: "Ship types", E: "Exercise", Q: "Quiz", H: "Homework", D: "Demo", R: "Reading", V: "Video", N: "Notes", C: "Course", T: "Template", X: "Tool", P: "Code", A: "Answers" };
@@ -501,16 +516,15 @@ footer .wrap { padding-block: 24px 40px; border-top: 1px solid var(--line); font
   (function () {
     if (!NEWS.length) return;
     var box = document.getElementById("newslist"), now = new Date();
+    var links = function (n) { var L = n.links || (n.link ? [n.link] : []); return L.length ? el("p", {}, L.reduce(function (acc, k, j) { if (j) acc.push(" · "); acc.push(el("a", k.href.charAt(0) === "#" ? { href: k.href, text: k.t } : { href: k.href, target: "_blank", rel: "noopener", text: k.t })); return acc; }, [])) : null; };
+    var when = function (n) { return el("div", { cls: "when" }, [new Date(n.d + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }), n.fresh ? el("span", { cls: "new", text: "new" }) : null]); };
+    /* the newest posting (the one marked fresh, or the first) in full; every earlier one in an expandable card */
+    var nFull = Math.max(1, NEWS.filter(function (n) { return n.fresh; }).length);
     NEWS.forEach(function (n, i) {
-      var age = (now - new Date(n.d + "T12:00:00")) / 864e5;
-      var it = el("div", { cls: "item" + (n.fresh && NEW_ON ? " fresh" : "") }, [
-        el("div", { cls: "when" }, [new Date(n.d + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }), n.fresh ? el("span", { cls: "new", text: "new" }) : null]),
-        el("h3", { text: n.t }), el("p", { text: n.x }),
-        (n.links || (n.link ? [n.link] : [])).length ? el("p", {}, (n.links || [n.link]).reduce(function (acc, k, j) { if (j) acc.push(" · "); acc.push(el("a", k.href.charAt(0) === "#" ? { href: k.href, text: k.t } : { href: k.href, target: "_blank", rel: "noopener", text: k.t })); return acc; }, [])) : null]);
-      if (i >= 3) it.hidden = true;
-      box.appendChild(it);
+      if (i < nFull) { box.appendChild(el("div", { cls: "item" + (n.fresh && NEW_ON ? " fresh" : "") }, [when(n), el("h3", { text: n.t }), el("p", { text: n.x }), links(n)])); return; }
+      if (i === nFull) box.appendChild(el("div", { cls: "past-h", text: "Past news · " + (NEWS.length - nFull) + " · open a card to read it" }));
+      box.appendChild(el("details", { cls: "item" }, [el("summary", {}, [when(n), el("h3", { text: n.t }), el("p", { cls: "lede", text: n.x })]), el("div", { cls: "body" }, [el("p", { text: n.x }), links(n)])]));
     });
-    if (NEWS.length > 3) { var more = el("div", { cls: "older", text: "Show " + (NEWS.length - 3) + " older" }); more.onclick = function () { box.querySelectorAll(".item").forEach(function (e) { e.hidden = false; }); more.remove(); }; box.appendChild(more); }
     document.getElementById("news").hidden = false; document.getElementById("newsnav").hidden = false;
   })();
   var DATES = { "W1": "2026-11-04", "W2": "2026-11-11", "W3": "2026-11-18", "W4": "2026-11-25", "W5": "2026-12-02", "W6": "2026-12-09", "W7": "2026-12-16" };
