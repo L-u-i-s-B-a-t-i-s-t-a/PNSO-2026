@@ -687,7 +687,7 @@ sub,sup{line-height:0;font-size:.74em}
     var fk = P(-1.1, -2.2), fk1 = P(1.1, -2.8); c.fillStyle = '#2d1d10'; c.fillRect(fk[0], fk[1], fk1[0] - fk[0], fk1[1] - fk[1]);
     var zf = 1.7, ks0 = P(-1.1, zf + 1.5), ks1 = P(1.1, zf); c.fillStyle = pat(c, 'frame', '#9b6b3c', '#5a3a1c'); c.fillRect(ks0[0], ks0[1], ks1[0] - ks0[0], ks1[1] - ks0[1]); c.strokeStyle = '#140c05'; c.strokeRect(ks0[0], ks0[1], ks1[0] - ks0[0], ks1[1] - ks0[1]);
     /* ballast shingle between the floors */
-    c.save(); poly(c, hold); c.closePath(); c.clip(); for (i = 0; i < 160; i++) { var bx = cx + (RND() - .5) * (B * .55) * s, by = yk - (tP + tF) - RND() * 1.2 * s; c.beginPath(); c.ellipse(bx, by, 2 + RND() * 4, 1.5 + RND() * 3, RND() * 3, 0, 6.283); c.fillStyle = 'rgba(' + (120 + RND() * 60 | 0) + ',' + (115 + RND() * 50 | 0) + ',' + (100 + RND() * 40 | 0) + ',.9)'; c.fill(); } c.restore();
+    var R2 = seeded(99); c.save(); poly(c, hold); c.closePath(); c.clip(); for (i = 0; i < 160; i++) { var bx = cx + (R2() - .5) * (B * .55) * s, by = yk - (tP + tF) - R2() * 1.2 * s; c.beginPath(); c.ellipse(bx, by, 2 + R2() * 4, 1.5 + R2() * 3, R2() * 3, 0, 6.283); c.fillStyle = 'rgba(' + (120 + R2() * 60 | 0) + ',' + (115 + R2() * 50 | 0) + ',' + (100 + R2() * 40 | 0) + ',.9)'; c.fill(); } c.restore();
     /* deck beam with camber, hanging knees, deck planks, waterways, pillar */
     var zb = D, hbD = hb(zb, B, D) - (tP + tF + tC) / s, cam = .45;
     var beam = [P(-hbD, zb - 1), P(0, zb - 1 + cam), P(hbD, zb - 1), P(hbD, zb), P(0, zb + cam), P(-hbD, zb)];
@@ -826,7 +826,177 @@ sub,sup{line-height:0;font-size:.74em}
     c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 1; c.strokeRect(px0, py0, pw, ph);
     return { P: P, wl: wl, deckY: P(0, D)[1], keelY: yk, x0: P(-B / 2, 0)[0], x1: P(B / 2, 0)[0], boxes: nb, hold: [P(ib[0][0], 0)[0], P(0, D)[1]], wingX: P(B / 2 - wS / 2, 0)[0], dbY: P(0, hDB / 2)[1], cargoY: P(0, (hDB + D) / 2)[1] };
   }
-  window.HIST = { midship: midship, boxEnd: boxEnd, cogScene: cogScene, caskSide: caskSide, section: section, NCASK: NCASK };
+  /* ======================= realistic profiles: an iron screw steamer of the 1850s, a 1960s shelter-deck cargo ship ======================= */
+  var PROFS = {};
+  function seeded(seed) { var s = seed; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  function quadPts(a, b, cpt, n) { var o = []; for (var i = 0; i <= n; i++) { var t = i / n, u = 1 - t; o.push([u * u * a[0] + 2 * u * t * cpt[0] + t * t * b[0], u * u * a[1] + 2 * u * t * cpt[1] + t * t * b[1]]); } return o; }
+  function inPoly(p, poly) { var ins = false; for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) { var xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1]; if (((yi > p[1]) !== (yj > p[1])) && (p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi)) ins = !ins; } return ins; }
+  function mkCanvas(x0, x1, y0, y1, HSc) { var cv = document.createElement('canvas'); cv.width = Math.round((x1 - x0) * HSc); cv.height = Math.round((y1 - y0) * HSc); return { cv: cv, c: cv.getContext('2d'), M: function (x, y) { return [(x - x0) * HSc, (y1 - y) * HSc]; }, x0: x0, x1: x1, y0: y0, y1: y1, H: HSc }; }
+  function pathM(c, M, pts) { c.beginPath(); pts.forEach(function (p, i) { var q = M(p[0], p[1]); if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }); c.closePath(); }
+  function line(c, M, a, b, col, w) { var A = M(a[0], a[1]), B = M(b[0], b[1]); c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.strokeStyle = col; c.lineWidth = w; c.stroke(); }
+  function boxM(c, M, x0, y0, x1, y1, fill, stroke, lw) { var A = M(x0, y1), B = M(x1, y0); if (fill) { c.fillStyle = fill; c.fillRect(A[0], A[1], B[0] - A[0], B[1] - A[1]); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 2; c.strokeRect(A[0], A[1], B[0] - A[0], B[1] - A[1]); } }
+  /* shell plating: strakes, staggered butts, rivet rows; then light from above */
+  function plating(c, M, hull, x0, x1, yT, rivets, rnd) {
+    c.save(); pathM(c, M, hull); c.clip();
+    for (var y = .9; y < yT + 2; y += .95) { line(c, M, [x0 - 5, y], [x1 + 5, y], 'rgba(255,255,255,.10)', 1.2); line(c, M, [x0 - 5, y - .04], [x1 + 5, y - .04], 'rgba(0,0,0,.35)', 1.4);
+      if (rivets) for (var x = x0; x < x1; x += .45) { var p = M(x, y + .1); c.fillStyle = 'rgba(255,255,255,.13)'; c.fillRect(p[0], p[1], 2, 2); }
+      for (var xb = x0 + (Math.round(y) % 2) * 2.4; xb < x1; xb += 4.8) line(c, M, [xb, y], [xb, y + .95], 'rgba(0,0,0,.28)', 1.2); }
+    var g0 = M(0, yT + 2), g1 = M(0, 0), g = c.createLinearGradient(0, g0[1], 0, g1[1]); g.addColorStop(0, 'rgba(255,255,255,.14)'); g.addColorStop(.45, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.35)');
+    c.fillStyle = g; c.fillRect(0, 0, c.canvas.width, c.canvas.height);
+    var e0 = M(x0, 0)[0], e1 = M(x1, 0)[0], ge = c.createLinearGradient(e0, 0, e1, 0); ge.addColorStop(0, 'rgba(0,0,0,.35)'); ge.addColorStop(.08, 'rgba(0,0,0,0)'); ge.addColorStop(.92, 'rgba(0,0,0,0)'); ge.addColorStop(1, 'rgba(0,0,0,.35)'); c.fillStyle = ge; c.fillRect(0, 0, c.canvas.width, c.canvas.height);
+    c.restore();
+  }
+  function furledYard(c, M, x, y, half, lw) { line(c, M, [x - half, y], [x + half, y], '#3a2a1a', lw); for (var k = -half + .6; k < half; k += .9) { var p = M(x + k, y - .35); c.beginPath(); c.ellipse(p[0], p[1], .5 * (c._HS || 20), .3 * (c._HS || 20), 0, 0, 6.283); c.fillStyle = '#e9dfc4'; c.fill(); c.strokeStyle = 'rgba(120,100,60,.6)'; c.lineWidth = 1; c.stroke(); } }
+
+  function buildSteamer() {
+    var K = mkCanvas(-12, 108, -1, 41, 20), c = K.c, M = K.M, i; c._HS = 20; var rnd = seeded(7);
+    var sheer = quadPts([-6, 9.4], [93, 10.4], [42, 7.8], 40);
+    var stern = [[-6, 9.4], [-6.4, 8.6], [-5.6, 7.4], [-3.6, 6.3], [-1.2, 5.6], [0, 4.6], [0, .3], [1.5, 0]];
+    var bow = [[82, 0], [85, .4], [86.8, 2], [88, 4.5], [89.8, 7], [93, 10.4]];
+    var hull = stern.concat([[82, 0]]).concat(bow.slice(1)).concat(sheer.slice().reverse().slice(1));
+    var bulw = sheer.map(function (p) { return [p[0], p[1] + 1.15]; });
+    /* masts, yards and rigging behind */
+    var MAST = [[18, 33], [52, 35], [74, 30]];
+    MAST.forEach(function (m, k) { var x = m[0], yb = 8.2;
+      [[-6, 0], [-4.5, 0], [-3, 0], [3, 0], [4.5, 0]].forEach(function (d) { line(c, M, [x, m[1] - 9], [x + d[0], 9.6], 'rgba(40,32,24,.8)', 1.4); });
+      for (var r = 10.6; r < m[1] - 10; r += .55) line(c, M, [x - 5.8 * (1 - (r - 9.6) / (m[1] - 18.6)), r], [x + 4.4 * (1 - (r - 9.6) / (m[1] - 18.6)), r], 'rgba(40,32,24,.45)', .8);
+      line(c, M, [x, yb], [x, m[1] - 8], '#5a3d22', 9); line(c, M, [x, m[1] - 9], [x, m[1]], '#5a3d22', 5);
+      if (k < 2) { furledYard(c, M, x, m[1] - 15, 9, 6); furledYard(c, M, x, m[1] - 10.5, 7.5, 5); furledYard(c, M, x, m[1] - 6, 6, 4); furledYard(c, M, x, m[1] - 2.5, 4.5, 3); }
+      else { line(c, M, [x, 12.4], [x - 9, 12.6], '#3a2a1a', 5); line(c, M, [x, m[1] - 6], [x - 8, m[1] - 9], '#3a2a1a', 4); furledYard(c, M, x, m[1] - 4, 4.5, 3); }
+      var top = M(x - 1.2, m[1] - 8.5), tb = M(x + 1.2, m[1] - 8); c.fillStyle = '#3a2a1a'; c.fillRect(top[0], top[1], tb[0] - top[0], 6);
+    });
+    line(c, M, [18, 32.5], [103, 13.2], 'rgba(40,32,24,.85)', 1.6); line(c, M, [18, 27], [99, 12.2], 'rgba(40,32,24,.85)', 1.6); line(c, M, [52, 34.5], [18, 30], 'rgba(40,32,24,.8)', 1.4); line(c, M, [74, 29.5], [52, 32], 'rgba(40,32,24,.8)', 1.4);
+    line(c, M, [74, 29], [-5.5, 10.6], 'rgba(40,32,24,.7)', 1.2);
+    /* funnel, raked, with its band; smoke */
+    var fx = 43; pathM(c, M, [[fx - 1.2, 9], [fx - 1.2 - .9, 23.5], [fx + 1.2 - .9, 23.5], [fx + 1.2, 9]]); var gf = c.createLinearGradient(M(fx - 1.5, 0)[0], 0, M(fx + 1.5, 0)[0], 0); gf.addColorStop(0, '#1b1b1b'); gf.addColorStop(.4, '#4a4a4a'); gf.addColorStop(1, '#111'); c.fillStyle = gf; c.fill();
+    pathM(c, M, [[fx - 1.2 - .75, 20.5], [fx - 1.2 - .85, 22.2], [fx + 1.2 - .85, 22.2], [fx + 1.2 - .75, 20.5]]); c.fillStyle = '#a3322a'; c.fill();
+    /* hull: black topsides, white band with painted ports, red-lead bottom */
+    pathM(c, M, bulw.concat([[93.6, 11.5], [93, 10.4]]).concat(sheer.slice().reverse()).concat([[-6, 9.4], [-6.1, 10.5]])); c.fillStyle = '#16181b'; c.fill();
+    pathM(c, M, hull); c.fillStyle = '#17191c'; c.fill();
+    c.save(); pathM(c, M, hull); c.clip();
+    var wl = M(0, 5.4)[1]; c.fillStyle = '#7a2f23'; c.fillRect(0, wl, c.canvas.width, c.canvas.height);
+    var bandP = sheer.map(function (p) { return [p[0], p[1] - 1.5]; }), bandQ = sheer.map(function (p) { return [p[0], p[1] - 2.2]; });
+    pathM(c, M, bandP.concat(bandQ.slice().reverse())); c.fillStyle = '#e8e2d2'; c.fill();
+    for (i = 2; i < bandP.length - 3; i++) { var a = bandP[i], b = bandQ[i]; if (a[0] < 2 || a[0] > 88) continue; var pa = M(a[0] - .55, a[1] - .12), pb = M(a[0] + .55, b[1] + .12); c.fillStyle = '#16181b'; c.fillRect(pa[0], pa[1], pb[0] - pa[0], pb[1] - pa[1]); }
+    c.restore();
+    plating(c, M, hull, -6.5, 93, 10.4, true, rnd);
+    /* the hold, cut away: dark, frames, a 'tween deck */
+    var CUTS = [6, .8, 84, 7.6];
+    var cutPoly = []; for (i = 0; i <= 40; i++) { var xx = CUTS[0] + (CUTS[2] - CUTS[0]) * i / 40; cutPoly.push([xx, CUTS[3]]); }
+    c.save(); pathM(c, M, hull); c.clip(); var A = M(CUTS[0], CUTS[3]), Bq = M(CUTS[2], CUTS[1]);
+    c.beginPath(); c.rect(A[0], A[1], Bq[0] - A[0], Bq[1] - A[1]); c.clip();
+    c.fillStyle = '#2b2622'; c.fillRect(A[0], A[1], Bq[0] - A[0], Bq[1] - A[1]);
+    for (var fxr = CUTS[0]; fxr < CUTS[2]; fxr += .6) line(c, M, [fxr, CUTS[1]], [fxr, CUTS[3]], 'rgba(120,110,100,.35)', 3);
+    line(c, M, [CUTS[0], 4.6], [CUTS[2], 4.6], '#6d5a44', 5);
+    c.restore();
+    c.save(); pathM(c, M, hull); c.clip(); c.strokeStyle = '#c9c2b4'; c.lineWidth = 6; c.strokeRect(A[0], A[1], Bq[0] - A[0], Bq[1] - A[1]); c.restore();
+    /* rudder, stem knee, bowsprit, rails, deckhouses, boats */
+    pathM(c, M, [[0, 4.5], [-1.9, 4.2], [-2.2, .6], [0, .3]]); c.fillStyle = '#7a2f23'; c.fill(); c.strokeStyle = '#111'; c.lineWidth = 2; c.stroke();
+    pathM(c, M, [[92.6, 10.4], [96.5, 12.6], [96.8, 13.2], [93.6, 11.6]]); c.fillStyle = '#d7b45a'; c.fill();
+    line(c, M, [93, 11.2], [106, 14.2], '#4a321c', 7);
+    pathM(c, M, hull); c.strokeStyle = '#08090a'; c.lineWidth = 3; c.stroke();
+    var rail = bulw.map(function (p) { return M(p[0], p[1]); }); c.beginPath(); rail.forEach(function (p, j) { if (j) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.strokeStyle = '#c8b48a'; c.lineWidth = 3; c.stroke();
+    boxM(c, M, 4, 9.0, 13, 11.6, '#cbbf9f', '#3a3024', 2); for (i = 0; i < 6; i++) boxM(c, M, 4.8 + i * 1.4, 10.2, 5.6 + i * 1.4, 10.9, '#2a3a48');
+    boxM(c, M, 38, 8.5, 48, 10.7, '#cbbf9f', '#3a3024', 2); boxM(c, M, 60, 8.4, 65, 10, '#b9ac8c', '#3a3024', 2);
+    [[28, 11.6], [62, 11.4]].forEach(function (b) { pathM(c, M, [[b[0] - 3.2, b[1]], [b[0] - 3.6, b[1] + .9], [b[0] + 3.6, b[1] + .9], [b[0] + 3.2, b[1]], [b[0] + 2.4, b[1] - .4], [b[0] - 2.4, b[1] - .4]]); c.fillStyle = '#f1ede2'; c.fill(); c.strokeStyle = '#555'; c.lineWidth = 1.5; c.stroke();
+      line(c, M, [b[0] - 3, 9.4], [b[0] - 3, b[1] + 1.8], '#333', 2.5); line(c, M, [b[0] + 3, 9.4], [b[0] + 3, b[1] + 1.8], '#333', 2.5); });
+    PROFS.steamer = { K: K, hull: hull, cut: CUTS, crew: [74, 84], er: [36, 50] };
+  }
+  /* scene for 1.3: the steamer in the sea, the hold filling with register tons */
+  function steamerScene(c, o) {
+    if (!PROFS.steamer) buildSteamer();
+    var P = PROFS.steamer, K = P.K, s = o.s, X = function (x) { return o.ox + x * s; }, Y = function (y) { return o.keel - y * s; };
+    var pl = o.plate, yW = Y(5.4), t = o.t || 0;
+    c.save(); c.beginPath(); c.rect(pl[0], pl[1], pl[2], pl[3]); c.clip();
+    var gs = c.createLinearGradient(0, pl[1], 0, yW); gs.addColorStop(0, COL.sky0); gs.addColorStop(1, COL.sky1); c.fillStyle = gs; c.fillRect(pl[0], pl[1], pl[2], yW - pl[1]);
+    [[pl[0] + 120, pl[1] + 50], [pl[0] + 640, pl[1] + 80]].forEach(function (q) { c.save(); c.globalAlpha = .5; for (var j = 0; j < 5; j++) { c.beginPath(); c.ellipse(q[0] + j * 30, q[1] + Math.sin(j) * 8, 46, 15, 0, 0, 6.283); c.fillStyle = '#fff'; c.fill(); } c.restore(); });
+    for (var k = 0; k < 7; k++) { var sx = X(42.5) - k * 18 - t * 6 % 18, sy = Y(24.5) - k * 10; c.beginPath(); c.arc(sx, sy, 8 + k * 3, 0, 6.283); c.fillStyle = 'rgba(70,70,75,' + (.35 - k * .045) + ')'; c.fill(); }
+    var ge = c.createLinearGradient(0, yW, 0, pl[1] + pl[3]); ge.addColorStop(0, COL.sea0); ge.addColorStop(1, COL.sea1); c.fillStyle = ge; c.fillRect(pl[0], yW, pl[2], pl[1] + pl[3] - yW);
+    c.drawImage(K.cv, X(K.x0), Y(K.y1), (K.x1 - K.x0) * s, (K.y1 - K.y0) * s);
+    /* register tons filling the hold */
+    var cut = P.cut, cs = 1.415, f = o.fill || 0, d = o.ded || 0, nx = Math.floor((cut[2] - cut[0]) / cs), ny = Math.floor((cut[3] - cut[1]) / cs), tot = nx * ny, n = 0, i, j;
+    var hp = new Path2D(); P.hull.forEach(function (p, q) { if (q) hp.lineTo(X(p[0]), Y(p[1])); else hp.moveTo(X(p[0]), Y(p[1])); }); hp.closePath();
+    c.save(); c.clip(hp);
+    for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) { n++; if (n / tot > f) continue;
+      var x0 = cut[0] + i * cs, y0 = cut[1] + j * cs, isD = (x0 >= P.er[0] && x0 < P.er[1]) || (x0 >= P.crew[0]);
+      var A = [X(x0) + 1, Y(y0 + cs) + 1], w = cs * s - 2; c.fillStyle = isD && d > 0 ? 'rgba(200,70,55,' + (.35 + .45 * d) + ')' : 'rgba(85,160,215,.55)'; c.fillRect(A[0], A[1], w, w); c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1; c.strokeRect(A[0], A[1], w, w); }
+    c.restore();
+    /* water over the hull below the waterline, outside the cutaway */
+    c.save(); var ex = new Path2D(); ex.rect(pl[0], yW - 6, pl[2], pl[3]); ex.rect(X(cut[0]), Y(cut[3]), (cut[2] - cut[0]) * s, (cut[3] - cut[1]) * s); c.clip(ex, 'evenodd');
+    var wp = []; for (var xw = pl[0]; xw <= pl[0] + pl[2]; xw += 6) wp.push([xw, yW + 2.2 * Math.sin(xw / 28 + t * 1.5)]);
+    poly(c, wp); c.lineTo(pl[0] + pl[2], pl[1] + pl[3]); c.lineTo(pl[0], pl[1] + pl[3]); c.closePath(); c.fillStyle = 'rgba(40,100,140,.45)'; c.fill(); c.restore();
+    var wp2 = []; for (xw = pl[0]; xw <= pl[0] + pl[2]; xw += 6) wp2.push([xw, yW + 2.2 * Math.sin(xw / 28 + t * 1.5)]); poly(c, wp2); c.strokeStyle = 'rgba(235,248,255,.85)'; c.lineWidth = 1.5; c.stroke();
+    c.restore(); c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 1; c.strokeRect(pl[0], pl[1], pl[2], pl[3]);
+    return { X: X, Y: Y, er: [X(P.er[0]), X(P.er[1])], crew: [X(P.crew[0]), X(P.crew[1])], cut: [X(cut[0]), Y(cut[3]), (cut[2] - cut[0]) * s, (cut[3] - cut[1]) * s] };
+  }
+
+  function buildSD() {
+    var K = mkCanvas(-10, 146, -1, 38, 18), c = K.c, M = K.M, i; c._HS = 18;
+    var SD = 11.8, MD = 8.9;
+    var sheer = quadPts([-5.6, 12.3], [124, 12.6], [60, 11.6], 40);
+    var stern = [[-5.6, 12.3], [-6.2, 10.6], [-5.8, 8.6], [-4, 6.7], [-1.4, 5.7], [.6, 4.8], [1.2, .7], [3, 0]];
+    var bow = [[128, 0], [131, .6], [133, 2.6], [134.2, 5.6], [136.4, 10], [138.8, 14.6]];
+    var fcle = [[138.8, 14.6], [124, 14.4], [124, 12.6]];
+    var hull = stern.concat([[128, 0]]).concat(bow.slice(1)).concat(fcle.slice(1)).concat(sheer.slice().reverse().slice(1));
+    /* masts, kingposts and derricks behind the hull */
+    var posts = [[110, 28, 1], [88, 24, 0], [69, 24, 0], [48, 26, 1], [26, 22, 0]];
+    posts.forEach(function (p) { var x = p[0], h = p[1];
+      if (p[2]) { line(c, M, [x, SD], [x, h], '#b8ab88', 9); line(c, M, [x, h - 6], [x, h + 4], '#b8ab88', 4); boxM(c, M, x - 2.4, h - 6.4, x + 2.4, h - 5.8, '#b8ab88'); [[-6, 0], [6, 0]].forEach(function (d) { line(c, M, [x, h + 3], [x + d[0], SD + .8], 'rgba(30,30,30,.75)', 1.2); }); }
+      else { line(c, M, [x - 1.6, SD], [x - 1.6, h], '#b8ab88', 7); line(c, M, [x + 1.6, SD], [x + 1.6, h], '#b8ab88', 7); line(c, M, [x - 1.6, h - .3], [x + 1.6, h - .3], '#b8ab88', 5); }
+      [-1, 1].forEach(function (sg) { if ((x === 110 && sg > 0) || (x === 26 && sg > 0)) return; var tip = [x + sg * 13, SD + 8.5]; line(c, M, [x, SD + 1.5], tip, '#a99c7a', 5); line(c, M, [x, h - 1], tip, 'rgba(30,30,30,.7)', 1.2); line(c, M, tip, [tip[0], SD + 2.6], 'rgba(40,40,40,.45)', 1); });
+    });
+    line(c, M, [110, 31.5], [138.4, 15.4], 'rgba(30,30,30,.75)', 1.2); line(c, M, [110, 31], [48, 29.5], 'rgba(40,40,40,.5)', 1.1);
+    /* hull: dark grey topsides, red bottom, white sheer line */
+    pathM(c, M, hull); c.fillStyle = '#23272c'; c.fill();
+    c.save(); pathM(c, M, hull); c.clip(); var wl = M(0, 6.6)[1]; c.fillStyle = '#8c2b20'; c.fillRect(0, wl, c.canvas.width, c.canvas.height); var bt = M(0, 7.2)[1]; c.fillStyle = '#1a1c1f'; c.fillRect(0, bt, c.canvas.width, wl - bt); c.restore();
+    plating(c, M, hull, -6.2, 138.8, 14.6, false);
+    /* holds cut away: lower hold and 'tween deck */
+    var HOLDS = [[8, 25], [50, 66], [70, 86], [90, 106], [110, 122.5]];
+    HOLDS.forEach(function (h) { var A = M(h[0], SD - .25), Bq = M(h[1], 1.2); c.fillStyle = '#2c2a27'; c.fillRect(A[0], A[1], Bq[0] - A[0], Bq[1] - A[1]);
+      for (var fx = h[0]; fx < h[1]; fx += .8) line(c, M, [fx, 1.2], [fx, SD - .25], 'rgba(130,125,115,.35)', 3);
+      line(c, M, [h[0], MD], [h[1], MD], '#9aa0a6', 6); c.strokeStyle = '#d9d4c7'; c.lineWidth = 5; c.strokeRect(A[0], A[1], Bq[0] - A[0], Bq[1] - A[1]); });
+    /* hatch coamings and covers on the shelter deck */
+    [[12, 23], [52, 64], [72, 84], [92, 104], [112, 121]].forEach(function (h) { boxM(c, M, h[0], SD + .05, h[1], SD + 1.3, '#4c5a62', '#1d2328', 2); for (var k = h[0] + 1.5; k < h[1]; k += 1.5) line(c, M, [k, SD + .1], [k, SD + 1.25], 'rgba(0,0,0,.35)', 1); });
+    /* superstructure three-quarters aft, funnel */
+    var ss = [[28, 46, SD, 14.6], [29, 45, 14.6, 17.4], [30.5, 43.5, 17.4, 20.2], [33, 41, 20.2, 22.8]];
+    ss.forEach(function (b, k) { boxM(c, M, b[0], b[2], b[1], b[3], '#f1efe8', '#7b7f84', 2); for (var wx = b[0] + 1; wx < b[1] - .8; wx += 1.6) boxM(c, M, wx, b[2] + .9, wx + .8, b[2] + 1.8, k === 3 ? '#2a3d4f' : '#3b4b5a'); });
+    boxM(c, M, 31.5, 22.4, 42.5, 22.8, '#c8ccd0'); line(c, M, [27, 20.2], [47, 20.2], '#9aa0a6', 3);
+    pathM(c, M, [[34, 22.8], [33.4, 29], [39.2, 29], [39.6, 22.8]]); var gf = c.createLinearGradient(M(33.4, 0)[0], 0, M(39.6, 0)[0], 0); gf.addColorStop(0, '#b98d3c'); gf.addColorStop(.45, '#e3b65c'); gf.addColorStop(1, '#8d6a2a'); c.fillStyle = gf; c.fill();
+    pathM(c, M, [[33.6, 27.6], [33.4, 29], [39.2, 29], [39.3, 27.6]]); c.fillStyle = '#16181a'; c.fill();
+    /* poop and forecastle rails, mast light, the tonnage opening (aft, in the shelter deck) */
+    pathM(c, M, hull); c.strokeStyle = '#0c0d0e'; c.lineWidth = 3; c.stroke();
+    var sh2 = sheer.map(function (p) { return M(p[0], p[1] - .15); }); c.beginPath(); sh2.forEach(function (p, j) { if (j) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.strokeStyle = '#e8e6df'; c.lineWidth = 3; c.stroke();
+    for (var rx = 124.5; rx < 138; rx += 1.2) line(c, M, [rx, 14.5], [rx, 15.6], '#ddd', 1.5); line(c, M, [124.5, 15.6], [138.5, 15.6], '#ddd', 2);
+    for (rx = -5; rx < 8; rx += 1.2) line(c, M, [rx, 12.3], [rx, 13.4], '#ddd', 1.5); line(c, M, [-5.4, 13.4], [8, 13.4], '#ddd', 2);
+    PROFS.sd = { K: K, hull: hull, holds: HOLDS, SD: SD, MD: MD, open: [3.2, 6.8] };
+  }
+  function sdScene(c, o) {
+    if (!PROFS.sd) buildSD();
+    var P = PROFS.sd, K = P.K, s = o.s, X = function (x) { return o.ox + x * s; }, Y = function (y) { return o.keel - y * s; };
+    var pl = o.plate, yW = Y(6.6), t = o.t || 0, op = o.op, A;
+    c.save(); c.beginPath(); c.rect(pl[0], pl[1], pl[2], pl[3]); c.clip();
+    var gs = c.createLinearGradient(0, pl[1], 0, yW); gs.addColorStop(0, COL.sky0); gs.addColorStop(1, COL.sky1); c.fillStyle = gs; c.fillRect(pl[0], pl[1], pl[2], yW - pl[1]);
+    var ge = c.createLinearGradient(0, yW, 0, pl[1] + pl[3]); ge.addColorStop(0, COL.sea0); ge.addColorStop(1, COL.sea1); c.fillStyle = ge; c.fillRect(pl[0], yW, pl[2], pl[1] + pl[3] - yW);
+    c.drawImage(K.cv, X(K.x0), Y(K.y1), (K.x1 - K.x0) * s, (K.y1 - K.y0) * s);
+    /* tints: lower holds always measured; 'tween deck measured or exempt */
+    P.holds.forEach(function (h) {
+      var a = [X(h[0]) + 3, Y(P.MD) + 3], b = [X(h[1]) - 3, Y(1.2) - 3]; c.fillStyle = 'rgba(70,150,215,.45)'; c.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
+      var ta = [X(h[0]) + 3, Y(P.SD - .25) + 3], tb2 = [X(h[1]) - 3, Y(P.MD) - 3];
+      if (op) { c.fillStyle = 'rgba(200,200,200,.18)'; c.fillRect(ta[0], ta[1], tb2[0] - ta[0], tb2[1] - ta[1]); c.setLineDash([7, 5]); c.strokeStyle = 'rgba(220,70,55,.95)'; c.lineWidth = 2.5; c.strokeRect(ta[0], ta[1], tb2[0] - ta[0], tb2[1] - ta[1]); c.setLineDash([]); }
+      else { c.fillStyle = 'rgba(70,150,215,.45)'; c.fillRect(ta[0], ta[1], tb2[0] - ta[0], tb2[1] - ta[1]); }
+    });
+    /* the tonnage opening in the shelter deck, aft */
+    var o0 = [X(P.open[0]), Y(P.SD + .6)], o1 = [X(P.open[1]), Y(P.SD)];
+    c.fillStyle = op ? '#f7f3ea' : '#2a2f35'; c.fillRect(o0[0], o0[1], o1[0] - o0[0], o1[1] - o0[1]); c.strokeStyle = op ? '#d9452f' : '#111'; c.lineWidth = 2.5; c.strokeRect(o0[0], o0[1], o1[0] - o0[0], o1[1] - o0[1]);
+    if (op) for (var k = 0; k < 4; k++) { c.beginPath(); c.moveTo(o0[0] + 4 + k * (o1[0] - o0[0] - 8) / 3, o0[1]); c.lineTo(o0[0] + 4 + k * (o1[0] - o0[0] - 8) / 3, o1[1]); c.strokeStyle = 'rgba(120,90,50,.8)'; c.lineWidth = 1.5; c.stroke(); }
+    /* water */
+    c.save(); var hp = new Path2D(); P.holds.forEach(function (h) { hp.rect(X(h[0]), Y(P.SD - .25), (h[1] - h[0]) * s, (P.SD - 1.45) * s); }); var ex = new Path2D(); ex.rect(pl[0], yW - 6, pl[2], pl[3]); ex.addPath(hp); c.clip(ex, 'evenodd');
+    var wp = []; for (var xw = pl[0]; xw <= pl[0] + pl[2]; xw += 6) wp.push([xw, yW + 2 * Math.sin(xw / 26 + t * 1.5)]); poly(c, wp); c.lineTo(pl[0] + pl[2], pl[1] + pl[3]); c.lineTo(pl[0], pl[1] + pl[3]); c.closePath(); c.fillStyle = 'rgba(40,100,140,.45)'; c.fill(); c.restore();
+    var wp2 = []; for (xw = pl[0]; xw <= pl[0] + pl[2]; xw += 6) wp2.push([xw, yW + 2 * Math.sin(xw / 26 + t * 1.5)]); poly(c, wp2); c.strokeStyle = 'rgba(235,248,255,.85)'; c.lineWidth = 1.5; c.stroke();
+    c.restore(); c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 1; c.strokeRect(pl[0], pl[1], pl[2], pl[3]);
+    return { X: X, Y: Y, sdY: Y(P.SD), mdY: Y(P.MD), open: [o0[0], o0[1], o1[0] - o0[0], o1[1] - o0[1]], x0: X(-6), x1: X(139), holdsY: Y(4.5), tweenY: Y((P.SD + P.MD) / 2) };
+  }
+  window.HIST = { steamerScene: steamerScene, sdScene: sdScene, midship: midship, boxEnd: boxEnd, cogScene: cogScene, caskSide: caskSide, section: section, NCASK: NCASK };
 })();
 
 window.SLIDES = [];
@@ -1021,8 +1191,10 @@ window.SLIDES = [];
         if (R.nOver) g.t(R.nOver + ' casks above it: carried, not taxed', cx, R.plate[1] + R.plate[3] + 62, { sz: 21, c: g.c.warn, al: 'center', a: bm, w: 600 });
         g.hr('half', R.plate[0] - 10, R.yHalf - 24, R.plate[2] + 20, 48, bm);
       }
-      TEX(g, 'tb', 1000, 160, { sz: 46, hr: 'eq:tb', c: g.c.fore });
-      TEX(g, 'bom', 1000, 290, { sz: 46, a: Math.max(.15, bm), c: g.c.aft });
+      var e1 = TEX(g, 'tb', 1000, 160, { sz: 46, hr: 'eq:tb', c: g.c.fore }), e2 = TEX(g, 'bom', 1000, 290, { sz: 46, a: Math.max(.15, bm), c: g.c.aft });
+      var note = function (x, y, a1, l1, l2, col, al) { g.box(x, y - 34, 250, 66, { f: g.alpha(col, .08), s: g.alpha(col, .5), lw: 1.5, r: 8, a: al }); g.t(l1, x + 14, y - 8, { sz: 22, w: 700, c: col, a: al }); g.t(l2, x + 14, y + 20, { sz: 18, c: g.c.muted, a: al }); };
+      note(1000 + Math.max(e1.w, e2.w) + 40, 160, 1, 'from 1694', 'tons burden, English law', g.c.fore, 1);
+      note(1000 + Math.max(e1.w, e2.w) + 40, 290, 1, '1773 to 1854', 'Builder’s Old Measurement', g.c.aft, Math.max(.3, bm));
       /* bars */
       var x0 = 1240, mx = 1000, bw = 560;
       g.hr('bars', 940, 400, 940, 260);
@@ -1060,30 +1232,19 @@ window.SLIDES = [];
       g.path([[cx + e, cy], [cx + e + o, cy - o], [cx + e + o, cy + e - o], [cx + e, cy + e]], { close: true, f: g.alpha(g.c.fore, .12), c: g.c.fore, lw: 3 });
       g.t('100 ft³', cx + e / 2, cy + e + 36, { sz: 24, w: 700, al: 'center', c: g.c.fore }); g.t('= 2.832 m³', cx + e / 2, cy + e + 66, { sz: 22, al: 'center', c: g.c.muted });
       g.hr('cube', cx - 20, cy - o - 20, e + o + 40, e + o + 110);
-      /* an iron steamer in profile, filling with register tons */
-      var X = 400, Y = 420, W = 850, H = 190;
-      var hull = [[X, Y - H], [X + W, Y - H], [X + W + 60, Y - H - 10], [X + W - 10, Y - 40], [X + W - 70, Y], [X + 70, Y], [X - 20, Y - 60], [X - 30, Y - H]];
-      g.path(hull, { close: true, f: g.alpha(g.c.hull, .5), c: g.c.ink, lw: 3 }); g.hr('ship', X - 40, Y - H - 120, W + 110, H + 130);
-      g.box(X + 380, Y - H - 70, 120, 70, { f: g.alpha(g.c.hull, .7), s: g.c.ink, lw: 2, r: 2 }); g.box(X + 420, Y - H - 130, 40, 60, { f: g.c.ink, r: 2, a: .7 });
-      [X + 170, X + 700].forEach(function (mx, k) { g.ln(mx, Y - H, mx, Y - H - 190 + k * 20, { c: '#4a3a2a', lw: 6 }); [0, 1].forEach(function (j) { g.ln(mx - 70 + j * 12, Y - H - 150 + k * 20 + j * 50, mx + 70 - j * 12, Y - H - 150 + k * 20 + j * 50, { c: '#4a3a2a', lw: 4 }); });
-        g.ln(mx, Y - H - 186 + k * 20, k ? X + W + 150 : X - 30, Y - H - 4, { c: 'rgba(90,74,56,.8)', lw: 1.5 }); });
-      g.ln(X + W + 55, Y - H - 10, X + W + 150, Y - H - 50, { c: '#4a3a2a', lw: 6 });
-      g.box(X + 420, Y - H - 115, 40, 10, { f: '#b23a2e', r: 1 });
-      for (var pl = 0; pl < 12; pl++) g.ln(X + pl * W / 12, Y - H, X + pl * W / 12 + 4, Y - 6, { c: 'rgba(22,36,58,.25)', lw: 1.5 });
-      g.ctx.save(); g.ctx.beginPath(); hull.forEach(function (q, k) { if (k) g.ctx.lineTo(q[0], q[1]); else g.ctx.moveTo(q[0], q[1]); }); g.ctx.closePath(); g.ctx.clip();
-      var cs = 26, nx = Math.ceil((W + 100) / cs), ny = Math.ceil(H / cs), tot = nx * ny, k2 = 0;
-      for (j = ny - 1; j >= 0; j--) for (i = 0; i < nx; i++) { k2++; if (k2 / tot > f) continue;
-        var x = X - 30 + i * cs, y = Y - H + j * cs, isDed = (x > X + 330 && x < X + 560) || (x < X + 60);
-        g.box(x + 2, y + 2, cs - 4, cs - 4, { f: isDed && d > 0 ? g.alpha(g.c.warn, .2 + .4 * d) : g.alpha(g.c.fore, .35), r: 2 }); }
-      g.ctx.restore(); g.path(hull, { close: true, c: g.c.ink, lw: 3 });
-      if (d > 0) { g.t('engine room', X + 445, Y + 40, { sz: 21, c: g.c.warn, al: 'center', a: d }); g.t('crew', X + 15, Y + 40, { sz: 21, c: g.c.warn, al: 'center', a: d }); }
-      TEX(g, 'moor', 1600, 110, { sz: 32, hr: 'eq:moor', al: 'center' });
+      /* an iron screw steamer of the 1850s in profile, her hold filling with register tons */
+      var t = window.__RM ? 0 : performance.now() / 1000;
+      var R = window.HIST.steamerScene(g.ctx, { s: 10, ox: 380, keel: 420, plate: [300, 20, 1140, 450], fill: f, ded: d, t: t });
+      g.hr('ship', 300, 20, 1140, 450);
+      g.box(312, 30, 330, 32, { f: 'rgba(255,255,255,.75)', r: 6 }); g.t('an iron screw steamer of the 1850s, hold cut away', 322, 52, { sz: 18, i: true, c: '#33404d' });
+      if (d > 0) { g.t('engine room', (R.er[0] + R.er[1]) / 2, 498, { sz: 21, c: g.c.warn, al: 'center', a: d, w: 600 }); g.t('crew', (R.crew[0] + R.crew[1]) / 2, 498, { sz: 21, c: g.c.warn, al: 'center', a: d, w: 600 }); }
+      TEX(g, 'moor', 1670, 110, { sz: 30, hr: 'eq:moor', al: 'center' });
       /* gross and net */
-      var bx = 520, by = 530; g.hr('bars', 300, 510, 1150, 150, Math.max(.15, d));
+      var bx = 520, by = 520; g.hr('bars', 300, 505, 1150, 150, Math.max(.15, d));
       DR.bar(g, bx, by, 760 * f, 44, g.c.fore, 'Gross register tonnage', '', 1);
       DR.bar(g, bx, by + 70, 760 * f * (1 - .35 * d), 44, g.c.aft, 'Net register tonnage', '', Math.max(.15, d));
       if (d > 0) g.box(bx + 760 * f * (1 - .35 * d), by + 70, 760 * f * .35 * d, 44, { s: g.c.warn, lw: 2, dash: [8, 6], r: 4, a: d });
-      TEX(g, 'grt', 1600, 200, { sz: 34, a: Math.max(.15, d), al: 'center' });
+      TEX(g, 'grt', 1670, 200, { sz: 32, a: Math.max(.15, d), al: 'center' });
       /* different registers, different rules */
       g.hr('flags', 1480, 470, 400, 300, fl);
       if (fl > 0) [['Register A', 1.0], ['Register B', .86], ['Register C', .74]].forEach(function (r, k) {
@@ -1115,24 +1276,19 @@ window.SLIDES = [];
     ],
     live: function (S) { var o = S.v.op > .5; return [['Shelter deck', o ? 'open (tonnage opening)' : 'closed', o ? 'warn' : 'f'], ['’Tween deck in GRT', o ? 'no' : 'yes'], ['GRT, relative', o ? '≈ 0.70' : '1.00', 'a'], ['Cargo space', 'unchanged']]; },
     draw: function (g, S) {
-      var op = S.v.op > .5 ? 1 : 0, sd = ease(S.v.sd), X = 150, Y = 520, W = 1250, H1 = 200, H2 = 70;
-      var hull = [[X - 40, Y - H1 - H2], [X + W + 50, Y - H1 - H2], [X + W + 30, Y - 60], [X + W - 40, Y], [X + 60, Y], [X - 10, Y - 70], [X - 50, Y - H1 - H2]];
-      g.path(hull, { close: true, f: g.alpha(g.c.hull, .45), c: g.c.ink, lw: 3 });
-      g.box(X + 20, Y - H1 + 10, W - 40, H1 - 30, { f: g.alpha(g.c.fore, .25), s: g.c.fore, lw: 2, r: 0 });
-      g.t('lower holds: always measured', X + W / 2, Y - H1 / 2 + 10, { sz: 24, c: g.c.fore, al: 'center', w: 600 });
-      g.box(X - 10, Y - H1 - H2 + 6, W + 30, H2 - 8, { f: op ? g.alpha(g.c.ghost, .15) : g.alpha(g.c.fore, .25), s: op ? g.c.warn : g.c.fore, lw: 2, dash: op ? [8, 6] : null, r: 0 });
-      g.t(op ? '’tween deck: “open to the sea”, not measured' : '’tween deck: measured', X + W / 2, Y - H1 - H2 / 2 + 10, { sz: 23, c: op ? g.c.warn : g.c.fore, al: 'center', w: 600 });
-      g.ln(X - 50, Y - H1, X + W + 45, Y - H1, { c: g.c.ink, lw: 3 }); g.t('main deck', X + W + 70, Y - H1 + 8, { sz: 20, c: g.c.muted });
-      g.ln(X - 50, Y - H1 - H2, X + W + 50, Y - H1 - H2, { c: g.c.ink, lw: op ? 2 : 3 }); g.t('shelter deck', X + W + 70, Y - H1 - H2 + 8, { sz: 20, c: g.c.muted });
-      g.hr('sd', X - 60, Y - H1 - H2 - 20, W + 230, H2 + 40);
-      /* the tonnage opening aft, and deckhouse */
-      var ox = X + 120; g.box(ox, Y - H1 - H2 - 8, 90, 16, { f: op ? g.c.panel : g.c.ink, s: op ? g.c.warn : g.c.ink, lw: 3, r: 2 });
-      g.t(op ? 'tonnage opening, temporary closure' : 'opening closed permanently', ox + 45, Y - H1 - H2 - 24, { sz: 20, c: op ? g.c.warn : g.c.muted, al: 'center', w: 600 });
-      g.hr('open', ox - 30, Y - H1 - H2 - 52, 150, 60);
-      g.box(X + 780, Y - H1 - H2 - 120, 180, 120, { f: g.alpha(g.c.hull, .8), s: g.c.ink, lw: 2, r: 2 });
-      [X + 260, X + 470, X + 1050].forEach(function (x) { g.ln(x, Y - H1 - H2, x, Y - H1 - H2 - 140, { c: g.c.ink, lw: 3 }); g.ln(x, Y - H1 - H2 - 100, x + 120, Y - H1 - H2 - 30, { c: g.c.ink, lw: 2 }); });
+      var op = S.v.op > .5 ? 1 : 0, sd = ease(S.v.sd), t = window.__RM ? 0 : performance.now() / 1000;
+      var R = window.HIST.sdScene(g.ctx, { s: 9.6, ox: 156, keel: 512, plate: [60, 30, 1560, 560], op: op, t: t });
+      var lab = function (txt, x, y, col, al) { var w = g.tw(txt, { sz: 21, w: 600 }) + 20, x0 = al === 'center' ? x - w / 2 : al === 'right' ? x - w : x; g.box(x0, y - 23, w, 32, { f: 'rgba(255,255,255,.88)', r: 6 }); g.t(txt, x0 + 10, y, { sz: 21, w: 600, c: col }); };
+      lab('lower holds: always measured', R.X(78), R.holdsY + 8, '#1f5ea8', 'center');
+      lab(op ? '’tween deck: “open to the sea”, not measured' : '’tween deck: measured', R.X(78), R.tweenY - 40, op ? '#c0392b' : '#1f5ea8', 'center');
+      lab('shelter deck', R.x1 + 8, R.sdY + 8, '#33404d', 'left'); lab('main deck', R.x1 + 8, R.mdY + 34, '#33404d', 'left');
+      g.ln(R.x1 - 60, R.sdY, R.x1 + 8, R.sdY, { c: '#33404d', lw: 1.5, dash: [4, 4] }); g.ln(R.x1 - 60, R.mdY, R.x1 + 8, R.mdY + 26, { c: '#33404d', lw: 1.5, dash: [4, 4] });
+      g.hr('sd', R.X(-6), R.sdY - 14, R.x1 - R.X(-6), R.mdY - R.sdY + 28);
+      lab(op ? 'tonnage opening, temporary closure' : 'opening closed permanently', R.open[0] - 10, R.open[1] - 70, op ? '#c0392b' : '#33404d', 'left');
+      g.arr(R.open[0] + 30, R.open[1] - 58, R.open[0] + R.open[2] / 2, R.open[1] - 4, { c: op ? '#c0392b' : '#33404d', lw: 2.5 });
+      g.hr('open', R.open[0] - 14, R.open[1] - 96, 360, 100);
       /* relative gross tonnage */
-      var bx = 1700; g.hr('bars', 1640, 120, 260, 380);
+      var bx = 1690; g.hr('bars', 1630, 120, 270, 380);
       g.t('GRT, illustrative', bx + 70, 150, { sz: 22, i: true, c: g.c.muted, al: 'center' });
       g.box(bx, 430 - 260, 140, 260, { f: g.alpha(g.c.fore, .7), r: 4 });
       g.box(bx, 430 - 260 * (op ? .7 : 1), 140, 260 * (op ? .7 : 1), { f: g.c.aft, r: 4, a: .9 });
