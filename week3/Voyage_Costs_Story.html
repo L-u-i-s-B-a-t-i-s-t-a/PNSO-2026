@@ -72,6 +72,7 @@ canvas{display:block;width:100%;aspect-ratio:2.4/1;height:auto}
 .more table{border-collapse:collapse;font-size:.92em;margin:.3em 0 .8em}
 .more td,.more th{border-bottom:1px solid var(--grid);padding:3px 10px 3px 0;text-align:left;vertical-align:top}
 .srcline{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.srcline ul{margin:4px 0 0;padding-left:18px}.srcline li{margin:2px 0}.srcline a{color:inherit;text-decoration:underline;text-underline-offset:2px}.srcline a:hover{color:var(--ink)}.srcline .sk{font-style:italic;font-size:11.5px}.srcline .sk.c{color:var(--warn,#b45309)}
 .eqcol{display:flex;flex-direction:column;gap:8px}
 .eqcol>*{flex:none}
 .eqb{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:6px 12px;overflow-x:auto;font-family:var(--serif);font-size:1.22em;text-align:center;white-space:nowrap}
@@ -174,7 +175,7 @@ sub,sup{line-height:0;font-size:.74em}
       <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="disc" aria-selected="true">Discussion</button><button type="button" role="tab" data-tab="more" aria-selected="false">More</button><button type="button" role="tab" data-tab="gloss" aria-selected="false">Glossary</button></div>
       <div class="dgrid" id="side" aria-live="polite">
         <div class="dleft" id="dleft">
-          <div class="pane" id="pane-disc"><p id="swhy" class="why"></p><ul class="pts" id="spts"></ul><div class="disq" id="sq"></div></div>
+          <div class="pane" id="pane-disc"><p id="swhy" class="why"></p><ul class="pts" id="spts"></ul><div class="disq" id="sq"></div><p class="srcline" id="ssrc2"></p></div>
           <div class="pane" id="pane-more" hidden><div id="mbody" class="more"></div><p class="srcline" id="ssrc"></p></div>
           <div class="pane" id="pane-gloss" hidden><div id="gbody" class="more"></div></div>
         </div>
@@ -389,7 +390,7 @@ window.SLIDES = [];
   var GEO = { nmDrawn: tot, ecaDrawn: eca, fe: eca / tot, legs: RL };
   /* ===== real figures, November 2026 (checked; see the table scene) ===== */
   var FX = 1.0989;                                   /* USD per EUR, ECB reference rate, 17 Nov 2026 */
-  var REAL = { fx: FX, opex: 7045, ga: 898, dock: 842, year: (7045 + 898 + 842) * 365,   /* USD per calendar day, listed feeder owner (1,700-3,100 TEU), Jan-Sep 2026 */
+  var REAL = { fx: FX, opex: 7045, ga: 898, dock: 842, year: (7045 + 898 + 842) * 365,   /* USD per calendar day, listed owner, Euroseas, 1,740-4,253 TEU, Jan-Sep 2026 */
     price: 30e6, tc18: [35255, 38273], eua: 90.5, euribor: 3.079, margin: 2.5,
     vlsfo: 706, lsmgo: 1191, hsfo: 552, lng: 1630,
     rtm: { dues: 3648 + 2144 + 6221, pilot: 11600, tugs: 7000, moor: 2400, agent: 2400 },          /* EUR, Rotterdam 2026 */
@@ -717,14 +718,14 @@ window.SLIDES = [];
         g.t('working days: 365 − ' + fmt(D, 0) + ' = ' + fmt(365 - D, 0), x0, 480, { sz: 25, c: g.c.muted, a: a6 });
         var a7 = clamp(clamp(n - 6.6, 0, 1) / .4, 0, 1);
         DR.big(g, fmt(VC.REAL.year / (365 - D), 0) + ' USD/day', 'operating cost per day, 2026', x0, 590, g.c.warn, a7);
-        g.t('Total reported by a listed owner of 1,700–3,100 TEU feeders, January–September 2026', x0, 690, { sz: 19, c: g.c.muted, a: a7 });
+        g.t('Total reported by a listed owner of 1,740–4,253 TEU container ships, January–September 2026', x0, 690, { sz: 19, c: g.c.muted, a: a7 });
       }
     },
     eq: [{ h: TX('ca', .82), hl: 'ca' }, { h: 'D: days a year off hire (docking, technical stops), typically about 10.', note: 1 }],
     why: 'Six yearly blocks become one daily rate, so that any voyage can be priced by its length in days.',
     pts: ['The rate runs every day of the voyage, in port as much as at sea.', 'More off-hire days spread the same yearly cost over fewer working days.', 'Manning is the largest block by far: more than a third of the total.'],
     q: 'Why is docking treated as a yearly provision instead of a cost of the year it happens?',
-    more: '<p>OC<sub>d</sub> = (M + ST + MN + I + AD + PM) / (365 − D), with D the days off hire a year (docking and technical stops), typically about 10. These costs run whether the ship sails or not.</p><h4>2026 values</h4><p>A listed owner of 1,700–3,100 TEU feeders reported, for January–September 2026, 7,045 USD a day of vessel operating costs, 898 of general and administrative costs and 842 of dry-docking: 8,785 USD per calendar day, 3.21 M USD a year, or 9,031 USD per working day at D = 10. Manning (1.20 M USD) is built rank by rank in scene 1.7; the rest of the vessel operating costs is split with typical 2026 shares (stores and lubricants 10, maintenance and repair 19, insurance 11, management 3); general and administrative costs go to AD and dry-docking to PM. The total is reported; the split is an estimate.</p>',
+    more: '<p>OC<sub>d</sub> = (M + ST + MN + I + AD + PM) / (365 − D), with D the days off hire a year (docking and technical stops), typically about 10. These costs run whether the ship sails or not.</p><h4>2026 values</h4><p>A listed owner of feeder and intermediate container ships (1,740–4,253 TEU) reported, for January–September 2026, 7,045 USD a day of vessel operating costs, 898 of general and administrative costs and 842 of dry-docking: 8,785 USD per calendar day, 3.21 M USD a year, or 9,031 USD per working day at D = 10. Manning (1.20 M USD) is built rank by rank in scene 1.7; the rest of the vessel operating costs is split with typical 2026 shares (stores and lubricants 10, maintenance and repair 19, insurance 11, management 3); general and administrative costs go to AD and dry-docking to PM. The total is reported; the split is an estimate.</p>',
     src: ''
   });
 
@@ -992,7 +993,7 @@ window.SLIDES = [];
     why: 'Build the crew cost the way a ship manager does, from ranks, wages and relief, and check it against the market.',
     pts: ['Nationality moves the wages of the senior officers most; the ILO minimum sets the floor for ratings.', 'The relief factor matters as much as the wage: who pays for the leave and the crew changes.', 'The build-up uses this year’s wages, so it can be updated every year.'],
     q: 'The owner moves the ship from an open register to a national register with full social charges. Which terms of the build-up change, and by roughly how much?',
-    more: '<h4>Wage ranges used (USD a month, 2026, total pay on board)</h4><table><tr><th>Rank</th><th>n</th><th>Low</th><th>High</th></tr>' + CREW.map(function (r) { return '<tr><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + fmt(r[6], 0) + '</td><td>' + fmt(r[7], 0) + '</td></tr>'; }).join('') + '</table><p>Market ranges for international trading ships, 2025–2026. Fitter, wiper and messman are set at the levels of the bosun and the ordinary seaman. The ILO minimum basic wage for an able seafarer is 690 USD a month from 1 January 2026, 704 from 2027 and 715 from 2028.</p><h4>Crew mixes</h4><p>International crew: all ranks 10 % up the range. European senior officers: master, chief officer, chief and second engineer at the top of the range, the rest as the international crew. European crew under an international register: all ranks at the top of the range. A national register with full social charges costs more again.</p><h4>On-costs, per berth a year (assumed)</h4><p>Food about 10 USD a day (3,650), crew-change travel about 3,500, training, medical and the manning agency fee about 1,850: 9,000 USD in all.</p><h4>Check</h4><p>Crew is usually 40–48 % of the yearly running costs. A listed owner of 1,700–3,100 TEU feeders reported running costs of 7,045 USD a day for January–September 2026, about 2.57 M USD a year: crew 1.0–1.2 M USD.</p><h4>The relief factor: where 1.3 and 2 come from</h4><p>A berth is manned every day of the year, but each seafarer is on board only part of it. Seafarers per berth = (time on board + time at home) / time on board.</p><ul><li><b>About 1.3, long contracts:</b> the ITF-IMEC IBF agreement sets a maximum engagement of 9 months (8 to 10 for operational reasons), with paid annual leave of at least 2.5 days per month of employment, the MLC 2006 minimum (Standard A2.4). Nine months on board and about three at home give 12 / 9 = 1.33. Time at home beyond the paid leave is unpaid, so the wage on board carries it.</li><li><b>Towards 2, rotation:</b> crews on equal time on and off need two people per berth. The Australian bureau study of 1989 gives Australian seafarers 0.926 days of leave for each day on articles, so 1 + 0.926 = 1.93 people per berth; Norwegian crews then worked 6 months on and 3 off, 1.5 per berth; ITF Far East crews had 36 days of leave a year.</li></ul><p>The values on this slide are teaching values within that range; the BTCE figures are from 1986 and should be read as an illustration of the mechanism, not as today’s practice.</p>',
+    more: '<h4>Wage ranges used (USD a month, 2026, total pay on board)</h4><table><tr><th>Rank</th><th>n</th><th>Low</th><th>High</th></tr>' + CREW.map(function (r) { return '<tr><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + fmt(r[6], 0) + '</td><td>' + fmt(r[7], 0) + '</td></tr>'; }).join('') + '</table><p>Market ranges for international trading ships, 2025–2026. Fitter, wiper and messman are set at the levels of the bosun and the ordinary seaman. The ILO minimum basic wage for an able seafarer is 690 USD a month from 1 January 2026, 704 from 2027 and 715 from 2028.</p><h4>Crew mixes</h4><p>International crew: all ranks 10 % up the range. European senior officers: master, chief officer, chief and second engineer at the top of the range, the rest as the international crew. European crew under an international register: all ranks at the top of the range. A national register with full social charges costs more again.</p><h4>On-costs, per berth a year (assumed)</h4><p>Food about 10 USD a day (3,650), crew-change travel about 3,500, training, medical and the manning agency fee about 1,850: 9,000 USD in all.</p><h4>Check</h4><p>Crew is usually 40–48 % of the yearly running costs. A listed owner of feeder and intermediate container ships (1,740–4,253 TEU) reported running costs of 7,045 USD a day for January–September 2026, about 2.57 M USD a year: crew 1.0–1.2 M USD.</p><h4>The relief factor: where 1.3 and 2 come from</h4><p>A berth is manned every day of the year, but each seafarer is on board only part of it. Seafarers per berth = (time on board + time at home) / time on board.</p><ul><li><b>About 1.3, long contracts:</b> the ITF-IMEC IBF agreement sets a maximum engagement of 9 months (8 to 10 for operational reasons), with paid annual leave of at least 2.5 days per month of employment, the MLC 2006 minimum (Standard A2.4). Nine months on board and about three at home give 12 / 9 = 1.33. Time at home beyond the paid leave is unpaid, so the wage on board carries it.</li><li><b>Towards 2, rotation:</b> crews on equal time on and off need two people per berth. The Australian bureau study of 1989 gives Australian seafarers 0.926 days of leave for each day on articles, so 1 + 0.926 = 1.93 people per berth; Norwegian crews then worked 6 months on and 3 off, 1.5 per berth; ITF Far East crews had 36 days of leave a year.</li></ul><p>The values on this slide are teaching values within that range; the BTCE figures are from 1986 and should be read as an illustration of the mechanism, not as today’s practice.</p>',
     src: 'Sources: ITF-IMEC IBF International CBA 2026-2027, App. 1 (engagement, 9 months) and App. 2 (leave, 2.5 days a month); ILO Maritime Labour Convention 2006, Standard A2.4; BTCE (1989), Characteristics and Cost Structure of the Bulk Shipping Fleet, Occasional Paper 93, Canberra, ch. 7, pp. 111-124.'
   });
 
@@ -1106,7 +1107,7 @@ window.SLIDES = [];
   });
 
   /* ===== 1.10 a check: three listed owners ===== */
-  var OWNERS = [{ n: 'Bulk carriers, fleet of about 140 (2025)', op: 5112, ga: 1347, dk: 0 }, { n: 'Feeder container ships, 1,700–3,100 TEU (2026)', op: 7045, ga: 898, dk: 842, me: true }, { n: 'MR product tankers (2025)', op: 7654, ga: 0, dk: 0 }];
+  var OWNERS = [{ n: 'Bulk carriers, fleet of about 140 (2025)', op: 5112, ga: 1347, dk: 0 }, { n: 'Feeder and intermediate container ships, 1,740–4,253 TEU (2026)', op: 7045, ga: 898, dk: 842, me: true }, { n: 'MR product tankers (2025)', op: 7654, ga: 0, dk: 0 }];
   SLIDES.push({
     id: '1.10', topic: 1, tname: 'The cost structure', title: 'A check: what ships cost to run today',
     vars: { n: 0 }, ctl: [],
@@ -1146,7 +1147,7 @@ window.SLIDES = [];
     why: 'A check against today’s ships: our daily rate sits where listed owners of similar ships report theirs.',
     pts: ['Tankers cost most to run: cargo systems, larger crews and oil-company inspections.', 'Bulk carriers in large fleets cost least.', 'Crew is close to half of the vessel operating costs of our feeder.'],
     q: 'Why would a large fleet of identical ships cost less per ship to run than a small fleet of different ships?',
-    more: '<h4>Daily vessel operating costs reported by listed owners</h4><table><tr><th></th><th>USD/day</th><th>Period</th></tr><tr><td>Bulk carriers (about 144 ships, Supramax to Capesize)</td><td>5,112 (net G&amp;A 1,347)</td><td>2025</td></tr><tr><td>MR product tankers</td><td>7,654 (with technical management)</td><td>2025</td></tr><tr><td>Feeder container ships, 1,700–3,100 TEU</td><td>7,045 (G&amp;A 898, dry-docking 842)</td><td>January–September 2026</td></tr></table><p>Vessel operating costs: crew, stores and lubricants, maintenance and repair, insurance and management, without voyage costs and capital costs. Each owner reports them slightly differently, so compare the order of magnitude rather than the last hundred dollars.</p>',
+    more: '<h4>Daily vessel operating costs reported by listed owners</h4><table><tr><th></th><th>USD/day</th><th>Period</th></tr><tr><td>Bulk carriers (about 144 ships, Supramax to Capesize)</td><td>5,112 (net G&amp;A 1,347)</td><td>2025</td></tr><tr><td>MR product tankers</td><td>7,654 (with technical management)</td><td>2025</td></tr><tr><td>Feeder and intermediate container ships, 1,740–4,253 TEU</td><td>7,045 (G&amp;A 898, dry-docking 842)</td><td>January–September 2026</td></tr></table><p>Vessel operating costs: crew, stores and lubricants, maintenance and repair, insurance and management, without voyage costs and capital costs. Each owner reports them slightly differently, so compare the order of magnitude rather than the last hundred dollars.</p>',
     src: ''
   });
 
@@ -1616,6 +1617,65 @@ window.SLIDES = [];
 
 })();
 
+/* ---------- sources of each slide: [text, link or null, kind]; kind: '' a source, 'a' an assumption, 'c' not yet confirmed ---------- */
+(function () {
+  'use strict';
+  var R = {
+    stop: ['Stopford, M. (2009). Maritime Economics, 3rd ed., Routledge, ch. 6 (costs, revenue and cash flow)', 'https://www.routledge.com/Maritime-Economics-3e/Stopford/p/book/9780415275583', '', 'Stopford (2009)'],
+    venVM: ['Ventura, M. Voyage Model. Lecture notes, Ship and Ocean Systems Design, Instituto Superior Técnico', null, '', 'Ventura, Voyage Model'],
+    venFA: ['Ventura, M. Financial Analysis. Lecture notes, Ship and Ocean Systems Design, Instituto Superior Técnico (operating-cost model after d’Almeida, J. (2009), Arquitectura Naval – O Dimensionamento dos Navios, Prime Books)', null, '', 'Ventura, Financial Analysis'],
+    esea: ['Euroseas Ltd., results for the nine months ended 30 September 2026 (17 Nov 2026): 7,045 USD/day operating, 898 G&A, 842 dry-docking; fleet of 1,740–4,253 TEU', 'https://finviz.com/news/423969/euroseas-ltd-reports-results-for-the-quarter-and-nine-month-period-ended-september-30-2026-and-declares-quarterly-common-stock-dividend', '', 'Euroseas, 9M 2026 results'],
+    sblk: ['Star Bulk Carriers, results for Q4 and the year 2025 (25 Feb 2026): 5,112 USD/day OPEX, 1,347 net cash G&A, 144.3 ships', 'https://finviz.com/news/322431/star-bulk-carriers-corp-reports-net-profit-of-652-million-for-the-fourth-quarter-of-2025-and-declares-quarterly-dividend-of-037-per-share', '', 'Star Bulk, 2025 results'],
+    solas: ['SOLAS 1974, regulation V/14 (ship’s manning); IMO Resolution A.1047(27), Principles of minimum safe manning (2011); STCW Convention', null, '', 'SOLAS V/14, IMO A.1047(27), STCW'],
+    mlc: ['ILO Maritime Labour Convention 2006: Standard A2.3 (hours of rest), A2.4 (annual leave), Regulation 3.1 (accommodation)', 'https://www.register-iri.com/wp-content/uploads/MLC-2006.pdf', '', 'MLC 2006'],
+    unctad: ['UNCTAD (2025). Review of Maritime Transport 2025, ch. 2: Liberia 17.4 % of world dwt, 1 Jan 2025', 'https://unctad.org/topic/transport-and-trade-logistics/review-of-maritime-transport', '', 'UNCTAD RMT 2025'],
+    isl: ['ISL Shipping Statistics and Market Review vol. 8: ten largest open registers 55 % of world dwt; Liberia 18.1 %', 'https://www.isl.org/en/node/379', '', 'ISL (2025)'],
+    mar: ['International Shipping Register of Madeira (MAR): 30 % of the safe manning European or Portuguese-speaking, crew income-tax and social-security exemptions', 'https://ibc-madeira.com/en/ship-registration/ships-and-shipping-companies.html', '', 'Madeira register (MAR)'],
+    cabot: ['Council Regulation (EEC) No 3577/92, maritime cabotage', 'https://eur-lex.europa.eu/eli/reg/1992/3577/oj', '', 'Reg. (EEC) 3577/92'],
+    solong: ['Solong, North Sea collision of 10 March 2025: 14 crew', 'https://en.wikipedia.org/wiki/2025_North_Sea_ship_collision', '', 'Solong collision (2025)'],
+    dali: ['NTSB, Dali contact with the Francis Scott Key Bridge (DCA24MM031)', 'https://www.ntsb.gov/investigations/pages/DCA24MM031.aspx', '', 'NTSB, Dali'],
+    ilow: ['ILO (16 Apr 2025). Subcommittee on Wages of Seafarers: minimum basic wage of an able seafarer 690 USD from 2026, 704 from 2027, 715 from 2028', 'https://www.ilo.org/resource/news/subcommittee-wages-seafarers-reaches-agreement-increase-seafarer-minimum', '', 'ILO minimum wage (2025)'],
+    ibf: ['ITF-IMEC IBF International Collective Bargaining Agreement 2026–2027: App. 1 (engagement, 9 months), App. 2 (leave, 2.5 days a month)', 'https://www.itfseafarers.org/sites/default/files/node/resources/files/ITF%20IMEC%20International%20IBF%20CBA%202026%20-2027%20final.pdf', '', 'IBF CBA 2026–27'],
+    btce: ['BTCE (1989). Characteristics and Cost Structure of the Bulk Shipping Fleet, Occasional Paper 93, Canberra, ch. 7 (leave and seafarers per berth)', 'https://www.bitre.gov.au/sites/default/files/op_093.pdf', '', 'BTCE (1989)'],
+    bcg: ['BCG (28 Apr 2026). How shipping companies can maintain their focus on opex (crew 50–60 % of operating costs)', 'https://web-assets.bcg.com/pdf-src/prod-live/how-shipping-companies-can-maintain-focus-on-opex.pdf', '', 'BCG (2026)'],
+    igpi: ['International Group of P&I Clubs: twelve clubs, about 87 % of ocean-going tonnage, club retention 10 M USD', 'https://igpandi.org/about', '', 'International Group of P&I Clubs'],
+    dist: ['Distances: sea-distances.org (as in Ventura, Voyage Model, Annex A)', 'https://www.sea-distances.org', '', 'sea-distances.org'],
+    pap: ['Papanikolaou, A. (2026). Ship Design, §5.1 D: specific fuel consumption of marine engines', null, '', 'Papanikolaou (2026) §5.1'],
+    engine: ['ENGINE, Europe & Africa bunker market update, 17 Nov 2026 (Gibraltar offers)', 'https://engine.online/news/europe-and-africa-market-update-17-nov-8433', '', 'ENGINE, 17 Nov 2026'],
+    sab: ['Ship & Bunker, Rotterdam bunker prices (read on 20 and 24 Nov 2026; the page shows the current day)', 'https://shipandbunker.com/prices/emea/nwe/nl-rtm-rotterdam', '', 'Ship & Bunker, Rotterdam'],
+    medeca: ['IMO: Mediterranean Sea SOx ECA in effect from 1 May 2025, 0.10 % sulphur', 'https://www.imo.org/en/mediacentre/pages/whatsnew-2254.aspx', '', 'IMO, Med ECA'],
+    emsa: ['EMSA: EU ETS extension to maritime (5,000 GT and above; 100 % intra-EU and at berth, 50 % extra-EU; phase-in)', 'https://www.emsa.europa.eu/reducing-emissions/extension-ets.html', '', 'EMSA, EU ETS'],
+    ets: ['Directive (EU) 2023/959, amending the EU ETS Directive (shipping; outermost-region derogation to 2030)', 'https://eur-lex.europa.eu/eli/dir/2023/959/oj', '', 'Directive (EU) 2023/959'],
+    mrv: ['Regulation (EU) 2015/757 (MRV), Annex I: 3.114 HFO, 3.151 LFO, 3.206 diesel and gas oil, 2.750 LNG t CO₂ per t', 'https://eur-lex.europa.eu/eli/reg/2015/757/oj', '', 'Reg. (EU) 2015/757 (MRV)'],
+    eua: ['GMK Center (Nov 2026): EUA December futures 90.5 EUR/t at the close on 2 Nov 2026 (ICE)', 'https://gmk.center/en/news/european-carbon-prices-exceeded-e90-t-in-november/amp/', '', 'EUA price, GMK Center'],
+    fx: ['ECB euro reference rate, 17 Nov 2026: 1.0989 USD per EUR (as published by Banca d’Italia)', 'https://www.bancaditalia.it/compiti/operazioni-cambi/cambio/cambi_rif_20261117', '', 'ECB reference rate'],
+    rtm: ['Port of Rotterdam, port dues tariffs 2026', 'https://portofrotterdam.com/en/port-dues-tariffs', '', 'Port of Rotterdam tariffs 2026'],
+    thc: ['Hapag-Lloyd, Terminal handling charges Europe, June 2026 (North Europe 240 EUR per box from 1 Jan 2026)', 'https://www.hapag-lloyd.com/content/dam/website/downloads/pdf/TerminalHandlingChargesEurope_June_2026_update_1.pdf', '', 'Hapag-Lloyd THC 2026'],
+    eur: ['6-month Euribor, 23 Nov 2026: 3.079 %', 'https://www.euribor-rates.eu/euribor-rate-6-months.asp', '', 'Euribor 6M']
+  };
+  var A = function (t) { return [t, null, 'a']; }, C = function (t) { return [t, null, 'c']; };
+  var MAP = {
+    '1.1': [R.stop, R.venFA, R.venVM],
+    '1.2': [R.stop, R.venFA, R.emsa],
+    '1.3': [R.venVM, R.stop],
+    '1.4': [R.venFA, R.esea, A('Split of the reported total into the six blocks: typical shares, an estimate')],
+    '1.5': [R.solas, R.mlc, R.mar, R.unctad, R.isl, R.cabot, A('Typical complement of 20 and safe-manning example of 13: illustrative')],
+    '1.6': [R.venFA, R.solong, R.dali, C('Crews of X-Press Pearl (25), Wan Hai 503 (22), Dali (22) and Ever Given (25): press reports at the time, to be checked one by one'), R.mlc],
+    '1.7': [R.ilow, R.ibf, R.mlc, R.btce, R.esea, R.bcg, C('Wage ranges by rank: market ranges, source to be confirmed (the IBF wage scale is the citable reference)'), C('Crew at 40–48 % of running costs: not confirmed; BCG (2026) gives 50–60 %'), A('On-costs of 9,000 USD per berth a year')],
+    '1.8': [R.venFA, R.esea, C('Typical shares of vessel operating costs (repairs 16–22 %, insurance 9–13 %, stores 8–12 %, management 2–4 %): source to be confirmed')],
+    '1.9': [R.venFA, R.igpi, R.esea, R.stop],
+    '1.10': [R.esea, R.sblk, C('MR product tankers, 7,654 USD/day (2025): owner not yet identified')],
+    '2.1': [R.venVM, R.dist],
+    '2.2': [R.venVM, A('Crane rate, moves per call and service times: assumed for the example')],
+    '2.3': [R.pap, R.venVM, R.sab, R.engine],
+    '2.4': [R.medeca, R.emsa, R.ets, R.mrv, R.eua, R.sab, A('Scrubber: 160 USD/kW installed, 3 % of CAPEX a year to run (typical value)')],
+    '2.5': [R.rtm, R.thc, R.fx, R.stop, A('Pilotage, towage and agency per call: typical values'), C('Portuguese port tariff (0.2265 EUR/GT, mooring 360 EUR): the port’s 2026 tariff to be identified')],
+    '3.1': [R.venFA, R.venVM, R.eur, A('Newbuilding price 30 M USD, 70 % debt, 2.5 % bank margin, freight per TEU: assumed'), C('Time-charter rates, autumn 2026 (35,255 / 38,273 / 38,316 USD/day): broker source to be confirmed')],
+    '3.2': [R.venVM, R.ets, R.sab]
+  };
+  window.SLIDES.forEach(function (s) { if (MAP[s.id]) s.src = MAP[s.id]; });
+})();
+
 /* ---------- glossary: terms the side panels link to, and the Glossary tab ---------- */
 window.GLOSS = [
   /* cost classes */
@@ -1810,7 +1870,18 @@ window.GLOSS = [
     $('spts').innerHTML = (sl.pts || []).map(function (p) { return '<li>' + SUB(p) + '</li>'; }).join('');
     $('sq').innerHTML = sl.q ? '<b>For discussion</b>' + SUB(sl.q) : '';
     $('mbody').innerHTML = sl.more || '';
-    $('ssrc').textContent = sl.src || '';
+    (function () {   /* sources: full list under More, short line under Discussion; links open in a new tab */
+      var L = sl.src || [], esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+      if (typeof L === 'string') L = L ? [[L, null, '']] : [];
+      var item = function (r, short) {
+        var t = short ? esc(r[3] || String(r[0]).split(/[:(]/)[0].trim()) : esc(r[0]);
+        var tag = r[2] === 'a' ? ' <i class="sk">assumed</i>' : r[2] === 'c' ? ' <i class="sk c">to be confirmed</i>' : '';
+        return (r[1] ? '<a href="' + esc(r[1]) + '" target="_blank" rel="noopener">' + t + '</a>' : t) + tag;
+      };
+      $('ssrc').innerHTML = L.length ? '<b>Sources</b><ul>' + L.map(function (r) { return '<li>' + item(r) + '</li>'; }).join('') + '</ul>' : '';
+      var S2 = L.filter(function (r) { return r[2] !== 'a' && r[2] !== 'c'; });
+      $('ssrc2').innerHTML = S2.length ? '<b>Sources:</b> ' + S2.map(function (r) { return item(r, true); }).join(' · ') + ' <span class="sk">(full list under More)</span>' : '';
+    })();
     $('seq').innerHTML = (sl.eq || []).map(function (e) {
       if (typeof e === 'string') return '<div class="eqb">' + e + '</div>';
       return '<div class="eqb' + (e.note ? ' note' : '') + '"' + (e.hl ? ' data-hl="eq:' + e.hl + '"' : '') + '>' + e.h + '</div>';
