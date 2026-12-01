@@ -294,7 +294,8 @@ sub,sup{line-height:0;font-size:.74em}
       o = o || {}; if (!pts.length) return; ctx.save(); ctx.globalAlpha = o.a == null ? 1 : o.a; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
       if (o.close) ctx.closePath(); if (o.f) { ctx.fillStyle = o.f; ctx.fill(); } if (o.s !== false && (o.c || !o.f)) { ctx.strokeStyle = o.c || g.c.ink; ctx.lineWidth = o.lw || 3; if (o.dash) ctx.setLineDash(o.dash); ctx.stroke(); } ctx.restore();
     };
-    g.hr = function (name, x, y, w, h) { g.HR[name] = [x, y, w, h]; };
+    /* a: how far the marked content has appeared (0-1); the dashed outline fades in with it */
+    g.hr = function (name, x, y, w, h, a) { g.HR[name] = [x, y, w, h, a]; };
     g.clip = function (x, y, w, h, fn) { ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); fn(); ctx.restore(); };
     /* axes with grid and tick labels; returns the mapping functions */
     g.axes = function (o) {
@@ -310,11 +311,13 @@ sub,sup{line-height:0;font-size:.74em}
       return { fx: fx, fy: fy };
     };
     /* highlight rectangles of the marks that the voice is pointing at */
-    g.highlights = function (names) {
-      /* outline only, steady colour, dashes marching clockwise */
+    g.highlights = function (names, ha) {
+      /* outline only, steady colour, dashes marching clockwise; it fades in with what it marks */
       var off = window.__RM ? 0 : -(performance.now() / 1000 * 46) % 34;
       names.forEach(function (n) {
-        var r = g.HR[n]; if (!r) return; ctx.save();
+        var r = g.HR[n]; if (!r) return;
+        var al = r[4] != null ? r[4] : (ha == null ? 1 : ha); if (al < .02) return;
+        ctx.save(); ctx.globalAlpha = al;
         rr(r[0] - 7, r[1] - 7, r[2] + 14, r[3] + 14, 10);
         ctx.setLineDash([22, 12]); ctx.lineDashOffset = off;
         ctx.strokeStyle = 'rgba(232,150,0,.95)'; ctx.lineWidth = 4.5; ctx.stroke(); ctx.restore();
@@ -593,12 +596,12 @@ window.SLIDES = [];
       });
       /* who pays what: a typical cost split, shown over the map */
       var as = ease(clamp(S.v.sp * 5, 0, 1));
-      g.hr('who', 20, 96, 1880, 700);
+      g.hr('who', 20, 96, 1880, 700, as);
       if (as <= 0) return;
       var y = yearly(), cols = [['Capital', 'K', y.cap, 'pb', 'cap'], ['Operating', 'OC + PM', y.ship, 'fore', 'ship'], ['Voyage', 'VC', y.voy, 'aft', 'voy'], ['Cargo handling', 'CHC', y.cargo, 'ghost', 'voy']];
       var rows = [['Voyage charter, liner service', 'the owner runs the ship and carries the cargo'], ['Time charter', 'the charterer hires ship and crew by the day'], ['Bareboat charter', 'the charterer takes the ship without crew']];
       var pays = function (r, c) { return r === 0 ? 'owner' : r === 1 ? (c >= 2 ? 'charterer' : 'owner') : (c >= 1 ? 'charterer' : 'owner'); };
-      g.box(20, 96, 1880, 700, { f: g.c.panel, s: g.c.rule, lw: 1.5, r: 14, a: as }); if (as > .5) g.box(20, 96, 1880, 700, { f: g.c.panel, r: 14, a: 1 });
+      g.box(20, 96, 1880, 700, { f: g.c.panel, s: g.c.rule, lw: 1.5, r: 14, a: clamp(as * 2.5, 0, 1) });
       g.t('Who pays what: the cost split of our ship, M USD a year', 50, 140, { sz: 27, w: 700, a: as });
       var X0 = 600, CW = 238, GAP = 10;
       cols.forEach(function (c, k) {
@@ -806,9 +809,13 @@ window.SLIDES = [];
       }
       /* the flag: three registers, compared over the board */
       var a3 = ease(clamp(n - 3, 0, 1));
-      g.hr('flag', 20, 24, 1880, 560);
-      if (a2 <= 0) return;
-      g.box(20, 24, 1880, 768, { f: g.c.panel, s: g.c.rule, lw: 1.5, r: 14, a: a2 }); if (a2 > .5) g.box(20, 24, 1880, 768, { f: g.c.panel, r: 14, a: 1 });
+      /* the panel covers the board in about a second (no long overlap); each register then comes with its own sentence */
+      var inFlag = S.k === 2 && S.sg && S.sg.offs, ac = S.k > 2 ? 1 : inFlag ? ease(clamp(S.ts / 1.2, 0, 1)) : a2;
+      var regA = function (i) { return S.k > 2 ? 1 : inFlag ? ease(clamp((S.ts - (S.sg.offs[i] || 0)) / 1.2, 0, 1)) : a2; };
+      g.hr('flag', 20, 24, 1880, 560, ac);
+      if (ac <= 0) return;
+      g.box(20, 24, 1880, 768, { f: g.c.panel, s: g.c.rule, lw: 1.5, r: 14, a: clamp(ac * 2.5, 0, 1) });
+      a2 = ac;
       g.t('The flag decides who may sail, and what it costs', 50, 66, { sz: 26, w: 700, a: a2 });
       var REGS = [['National register', 'Portugal, conventional register', g.c.fore, ['national crew rules', 'Portuguese income tax and social security', 'corporate tax, or tonnage tax', 'open to the ship', 'highest']],
         ['International register', 'Madeira (MAR), Portugal', g.c.pb, ['at least 30 % European or Portuguese-speaking', 'no income tax; no Portuguese social security for foreign crew', 'tonnage tax, reduced company tax', 'open to the ship', 'middle']],
@@ -816,12 +823,12 @@ window.SLIDES = [];
       var CRIT = ['Crew nationality', 'Crew income tax, social charges', 'Company taxes', 'European coastal trades', 'Crew cost'];
       CRIT.forEach(function (c, k) { g.t(c, 50, 186 + k * 66, { sz: 20, w: 700, c: g.c.muted, a: a2 }); });
       REGS.forEach(function (r, i) {
-        var x = 430 + i * 490, w = 470, ai = clamp(a2 * 3 - i, 0, 1); if (ai <= 0) return;
+        var x = 430 + i * 490, w = 470, ai = regA(i + 1); if (ai <= 0) return;
         g.box(x, 88, w, 64, { f: g.alpha(r[2], .14), s: r[2], lw: 2.5, r: 10, a: ai });
         g.t(r[0], x + 16, 116, { sz: 22, w: 700, c: r[2], a: ai }); g.t(r[1], x + 16, 142, { sz: 18, a: ai });
         r[3].forEach(function (v, k) { var y = 160 + k * 66; g.box(x, y, w, 58, { f: g.alpha(r[2], .05), s: g.alpha(r[2], .3), lw: 1.2, r: 8, a: ai }); g.wrap(v, x + 14, y + 24, w - 28, 22, { sz: k === 4 ? 21 : 18, w: k === 4 ? 700 : 400, c: k === 4 ? r[2] : g.c.ink, a: ai }); });
       });
-      g.t('World fleet: open registers carry more than half of the tonnage; Liberia alone about 18 %, then Panama and the Marshall Islands.', 50, 520, { sz: 19, c: g.c.muted, a: a2 });
+      g.t('World fleet: open registers carry more than half of the tonnage; Liberia alone about 18 %, then Panama and the Marshall Islands.', 50, 520, { sz: 19, c: g.c.muted, a: regA(3) });
       /* why one or the other */
       g.hr('why', 30, 540, 1860, 250);
       if (a3 <= 0) return;
@@ -1723,7 +1730,10 @@ window.GLOSS = [
     var i = segAt(tt), sg = SEG[i], sl = SL[sg.si], ts = tt - sg.t0, sp = sg.d > 0 ? clamp(ts / sg.d, 0, 1) : 0;
     var f = ease(clamp((sp - sg.mv[0]) / (sg.mv[1] - sg.mv[0]), 0, 1)), v = {}, k;
     for (k in sg.v0) v[k] = lerp(sg.v0[k], sg.v1[k], f);
-    var S = { T: tt, i: i, sg: sg, sl: sl, ts: ts, sp: sp, k: sg.k, tl: tt - sl.t0, v: v, m: sg.m, exploring: false };
+    /* how far this segment's new content has appeared: the marks fade in with it, never ahead of it */
+    var moves = false; for (k in sg.v0) if (sg.v0[k] !== sg.v1[k]) moves = true;
+    var ha = moves ? ease(f) : ease(clamp(ts / .8, 0, 1));
+    var S = { T: tt, i: i, sg: sg, sl: sl, ts: ts, sp: sp, k: sg.k, tl: tt - sl.t0, v: v, m: sg.m, ha: ha, exploring: false };
     S.show = function (k, d) { return S.k > k ? 1 : S.k === k ? ease(clamp(S.ts / (d || .8), 0, 1)) : 0; };
     return S;
   }
@@ -1868,8 +1878,8 @@ window.GLOSS = [
     var S = stateAt(T); if (S.sl !== curSl) { if (exploring) exitExploreQuiet(); buildSlide(S.sl); }
     if (exploring) { S.v = {}; for (var k in ev) S.v[k] = ev[k]; S.exploring = true; }
     var M = present ? [] : S.m;
-    g.begin(); S.sl.draw(g, S); g.highlights(M);
-    var dom = M.filter(function (n) { return n.indexOf(':') > 0; }); placeDomHl(dom);
+    g.begin(); S.sl.draw(g, S); g.highlights(M, S.ha);
+    var dom = M.filter(function (n) { return n.indexOf(':') > 0; }); placeDomHl(dom); hlLayer.style.opacity = S.ha;
     updateLive(S); updateSliders(S); follow(S); lastSi = S.sl.si;
     if (!scrubbing) $('nscrub').value = Math.round(T * 10);
     $('ntime').textContent = fmtT(T) + ' / ' + fmtT(TOTAL) + (scrubbing ? ' · silent' : '');
