@@ -1050,7 +1050,7 @@ window.SLIDES = [];
     o = o || {}; var p = BA, Lm = p.L, D = p.D, c = g.ctx, a0 = o.a == null ? 1 : o.a;
     var S = function (x, z) { return [X + x * s, Y - z * s]; };
     var R = function (x0, z0, x1, z1) { var A = S(x0, z1); return [A[0], A[1], (x1 - x0) * s, (z1 - z0) * s]; };
-    var HULL = [[-5.5, D], [-5.5, 8], [0, 5.6], [6, 1.6], [13, 0], [Lm - 12, 0], [Lm - 3, .8], [Lm + 2.2, 2.6], [Lm + 1.8, 5], [Lm - .5, 6.6], [Lm + 2, 9.8], [Lm + 5.5, D]];
+    var Tz = p.T, HULL = [[-5.5, D], [-5.5, 8.0], [-3.5, 7.5], [-1, 7.25], [1.5, 7.1], [3.4, 6.8], [4.5, 6.0], [4.6, 4.7], [3.7, 3.9], [4.4, 3.0], [5.6, 1.6], [7.8, .35], [12, 0], [Lm - 14, 0], [Lm - 6, .25], [Lm - 1.5, 1.3], [Lm + 2.4, 2.6], [Lm + 4.4, 4.2], [Lm + 4.2, 5.6], [Lm + 3.0, 6.6], [Lm + .8, 7.3], [Lm - .2, 8.2], [Lm, Tz], [Lm + 3.52, 11.34], [Lm + 5.5, D]];
     var hp = HULL.map(function (q) { return S(q[0], q[1]); });
     var cEn = g.c.fore, cCa = g.c.aft, cEx = g.c.ghost, out = {};
     g.path(hp, { close: true, f: g.alpha(g.c.hull, .55 * a0), s: false });
@@ -1088,6 +1088,14 @@ window.SLIDES = [];
     /* funnel and mast, outline only */
     var f0 = S(7, D + 3), f1 = S(11, D + 9); g.box(f0[0], f1[1], f1[0] - f0[0], f0[1] - f1[1], { s: g.c.ghost, lw: 2, r: 2, a: .8 * a0 });
     g.path(hp, { close: true, c: g.c.ink, lw: 3, a: a0 });
+    /* propeller (edge on, ahead of the rudder) and rudder with its stock on the AP */
+    var pc = S(2.6, 3.8), pr = 3.0 * s, cx2 = g.ctx; cx2.save(); cx2.globalAlpha = a0;
+    cx2.beginPath(); cx2.ellipse(pc[0], pc[1], Math.max(2, .55 * s), pr, 0, 0, 6.2832); cx2.fillStyle = '#b8873a'; cx2.fill(); cx2.lineWidth = 2; cx2.strokeStyle = '#6b4a17'; cx2.stroke();
+    cx2.beginPath(); cx2.ellipse(pc[0], pc[1], Math.max(1.5, .5 * s), Math.max(2, .55 * s), 0, 0, 6.2832); cx2.fillStyle = '#6b4a17'; cx2.fill(); cx2.restore();
+    var rud = [[1.0, 7.1], [-3.0, 7.2], [-3.3, 1.2], [-.5, .9], [.9, 1.3], [1.3, 4.0]].map(function (q) { return S(q[0], q[1]); });
+    g.path(rud, { close: true, f: g.alpha(g.c.ink, .55 * a0), c: g.c.ink, lw: 2, a: a0 });
+    var rs0 = S(0, .9), rs1 = S(0, 7.25), rs2 = S(0, D); g.ln(rs0[0], rs0[1], rs1[0], rs1[1], { c: g.c.warn, lw: 2, a: .9 * a0 }); g.ln(rs1[0], rs1[1], rs2[0], rs2[1], { c: g.c.warn, lw: 2, dash: [5, 4], a: .9 * a0 });
+    out.prop = pc; out.rstock = rs1;
     var dk0 = S(-5.5, D), dk1 = S(Lm + 5.5, D); g.ln(dk0[0], dk0[1], dk1[0], dk1[1], { c: g.c.ink, lw: 3, a: a0 });
     if (o.wl) { var w0 = S(-12, p.T), w1 = S(Lm + 12, p.T); g.ln(w0[0], w0[1], w1[0], w1[1], { c: g.c.sea, lw: 3, dash: [14, 8], a: o.wl * a0 }); g.t('T = ' + fmt(p.T, 2) + ' m', w1[0] + 8, w1[1] + 8, { sz: 20, c: g.c.sea, a: o.wl * a0 }); }
     out.S = S; out.R = R;
@@ -1386,17 +1394,40 @@ window.SLIDES = [];
     live: function (S) { return [['Waterline at 0.85 D', fmt(.85 * P0.D, 2) + ' m'], ['0.96 × waterline length', '0.96 × 165.9 = 159.3 m'], ['Stem to rudder stock', '160.4 m', 'f'], ['Freeboard length L', '160.4 m', 'a', 'L'], ['Freeboard, as built', fmt(P0.D, 2) + ' + 0.015 − ' + fmt(P0.T, 2) + ' = ' + fmt(F0.act / 1000, 3) + ' m', 'f'], ['Superstructure if', 'b ≥ 0.92 B = ' + fmt(.92 * P0.B, 2) + ' m']]; },
     draw: function (g, S) {
       var l85 = ease(S.v.l85), fbd = ease(S.v.fbd), ss = ease(S.v.ss), t = now();
-      var X0 = 90, Y0 = 400, s = 5.6, o = PROF(g, X0, Y0, s, { hull: 0, cargo: 0, ere: 0, box: 0 }), P = o.S, Lm = P0.Lpp, d1 = .85 * P0.D;
-      g.hr('prof', 60, 60, 1010, 470);
+      var X0 = 110, Y0 = 300, s = 5.6, o = PROF(g, X0, Y0, s, { hull: 0, cargo: 0, ere: 0, box: 0 }), P = o.S, Lm = P0.Lpp, d1 = .85 * P0.D;
+      g.hr('prof', 60, 40, 1020, 740);
+      var xA = -5.5, xF = Lm + 3.52, c = g.ctx;
+      var lab = function (t, x, y, col, al, a, sz) { sz = sz || 18; var w = g.tw(t, { sz: sz, w: 700 }) + 12, x0 = al === 'right' ? x - w + 6 : x - 6; g.box(x0, y - sz - 2, w, sz + 10, { f: 'rgba(255,255,255,.88)', r: 4, a: a }); g.t(t, x, y, { sz: sz, w: 700, c: col, al: al || 'left', a: a }); };
+      var wl85 = function (P, x0, x1, a) { var p0 = P(x0, d1), p1 = P(x1, d1); g.ln(p0[0], p0[1], p1[0], p1[1], { c: g.c.fore, lw: 2.5, dash: [12, 7], a: a }); };
       if (l85 > 0) {
-        var a = P(-14, d1), b = P(Lm + 12, d1); g.ln(a[0], a[1], b[0], b[1], { c: g.c.fore, lw: 3, dash: [12, 7], a: l85 });
-        g.t('0.85 D', b[0] + 8, b[1] + 8, { sz: 21, w: 700, c: g.c.fore, a: l85 });
-        var st = P(Lm + 3.52, 0)[0], tr = P(-5.5, 0)[0], rs = P(0, 0)[0];
-        HDIM(g, tr, st, Y0 + 40, 'waterline 165.9 m', g.c.muted, l85, { sz: 20 });
-        HDIM(g, rs, st, Y0 + 92, 'stem to rudder stock 160.4 m = L', g.c.aft, l85, { sz: 22 });
-        g.ln(rs, P(0, d1)[1], rs, Y0 + 100, { c: g.c.aft, lw: 1.5, dash: [5, 5], a: l85 }); g.t('rudder stock', rs + 6, P(0, d1)[1] - 10, { sz: 18, c: g.c.aft, a: l85 });
+        wl85(P, -12, Lm + 10, l85); var e = P(Lm + 10, d1); lab('waterline at 0.85 D', P(Lm - 30, 0)[0], e[1] + 30, g.c.fore, 'right', l85, 19);
+        /* extension lines from the exact end points down to the dimensions */
+        var pa = P(xA, d1), pf = P(xF, d1), pr = P(0, d1), y1 = Y0 + 34, y2 = Y0 + 80;
+        [[pa, y1], [pf, y2], [pr, y2]].forEach(function (q) { g.ln(q[0][0], q[0][1], q[0][0], q[1] + 14, { c: g.c.ghost, lw: 1.2, dash: [4, 4], a: l85 }); });
+        g.dot(pa[0], pa[1], 5, { f: g.c.fore, a: l85 }); g.dot(pf[0], pf[1], 5, { f: g.c.fore, a: l85 }); g.dot(pr[0], pr[1], 5, { f: g.c.aft, a: l85 });
+        HDIM(g, pa[0], pf[0], y1, 'waterline at 0.85 D: 165.9 m  →  × 0.96 = 159.3 m', g.c.fore, l85, { sz: 19 });
+        HDIM(g, pr[0], pf[0], y2, 'rudder stock to stem: 160.4 m = L', g.c.aft, l85, { sz: 20 });
       }
-      TEX(g, 'lll', 560, 600, { sz: 30, al: 'center', a: Math.max(.25, l85), hr: 'eq:lll' });
+      /* two close-ups: the stern and the bow, to scale */
+      var inset = function (x, y, w, h, xc, title) {
+        var sc = 12.5, Xi = x + w / 2 - xc * sc, Yi = y + h - 18; c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+        g.box(x, y, w, h, { f: g.c.panel, r: 0 }); var oo = PROF(g, Xi, Yi, sc, { hull: 0, cargo: 0, ere: 0, box: 0 }); var Q = oo.S;
+        var t0 = Q(xc - 40, P0.T), t1 = Q(xc + 40, P0.T); g.ln(t0[0], t0[1], t1[0], t1[1], { c: g.c.sea, lw: 2, dash: [6, 5] });
+        wl85(Q, xc - 40, xc + 40, 1); c.restore(); g.box(x, y, w, h, { s: g.c.rule, lw: 1.5, r: 6 }); g.t(title, x + 12, y + 26, { sz: 19, w: 700, c: g.c.muted });
+        return Q;
+      };
+      var A = Math.max(.25, l85), Qa = inset(70, 430, 470, 330, 4, 'Stern, to scale');
+      var qa = Qa(xA, d1), qr = Qa(0, d1), qk = Qa(0, 0), qtop = Qa(0, P0.D);
+      g.dot(qa[0], qa[1], 7, { f: g.c.fore, a: A }); lab('aft end of the waterline', qa[0] + 14, qa[1] + 40, g.c.fore, 'left', A);
+      g.ln(qr[0], qtop[1] - 20, qr[0], 760, { c: g.c.aft, lw: 2, dash: [8, 5], a: A }); g.dot(qr[0], qr[1], 7, { f: g.c.aft, a: A });
+      lab('rudder stock axis = AP', qr[0] + 10, qtop[1] - 30, g.c.aft, 'left', A);
+      g.t('propeller', Qa(2.6, 0)[0] + 40, Qa(0, 1.4)[1], { sz: 17, c: g.c.muted, a: A }); g.t('rudder', Qa(-1.2, 0)[0], Qa(0, 4.2)[1], { sz: 17, w: 700, c: '#ffffff', al: 'center', a: A });
+      var Qf = inset(560, 430, 500, 330, Lm + 1.5, 'Bow, to scale');
+      var qf = Qf(xF, d1), qp = Qf(Lm, P0.T), qb = Qf(Lm + 4.4, 4.2);
+      g.dot(qf[0], qf[1], 7, { f: g.c.fore, a: A }); lab('fore side of the stem at 0.85 D', qf[0] - 14, qf[1] - 16, g.c.fore, 'right', A);
+      g.ln(qp[0], 450, qp[0], 760, { c: g.c.ghost, lw: 1.5, dash: [6, 5], a: A }); g.t('FP', qp[0] - 8, 470, { sz: 18, w: 700, c: g.c.muted, al: 'right', a: A });
+      lab('stem at the summer load line', qp[0] + 16, qp[1] + 30, g.c.sea, 'left', A, 17); g.t('bulbous bow', qb[0] + 14, qb[1] + 6, { sz: 17, c: g.c.muted, a: A });
+      TEX(g, 'lll', 560, 62, { sz: 26, al: 'center', a: Math.max(.25, l85), hr: 'eq:lll' });
       /* the midship section */
       var M = window.HIST.midship(g.ctx, { type: 'container', cx: 1440, yk: 430, s: 15, B: P0.B, D: P0.D, d: P0.T, t: t, plate: [1100, 40, 680, 440], cargoA: 0, deck: 3 });
       g.hr('sec', 1100, 40, 680, 440, fbd);
@@ -1417,7 +1448,7 @@ window.SLIDES = [];
         g.t(e[1], x + w / 2, y - hb - 24, { sz: 23, w: 700, c: cc, al: 'center', a: A });
         g.t(e[2] ? 'b ≥ 0.92 B: counts' : 'b < 0.92 B: no credit', x + w / 2, y + 30, { sz: 20, c: g.c.muted, al: 'center', a: A });
       });
-      TEX(g, 'ss92', 1000, 690, { sz: 30, al: 'center', a: A, hr: 'eq:ss92' });
+      TEX(g, 'ss92', 1495, 592, { sz: 28, al: 'center', a: A, hr: 'eq:ss92' });
     },
     eq: [{ h: TX('lll'), hl: 'lll' }, { h: TX('fdef'), hl: 'fdef' }, { h: TX('ss92'), hl: 'ss92' }, { h: 'Regulation 3: length, perpendiculars, amidships, breadth, moulded depth, freeboard (from the upper edge of the deck line to the upper edge of the related load line), freeboard deck, superstructure (side plating not inboard of the shell by more than 4 % of B).', note: 1 }],
     why: 'Every number in the freeboard rules is tied to three definitions: the length L, the freeboard deck and what counts as a superstructure.',
