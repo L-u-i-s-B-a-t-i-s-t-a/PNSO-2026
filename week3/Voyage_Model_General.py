@@ -102,12 +102,18 @@ VOL = K_VOL * L * B * D
 GT = (0.2 + 0.02 * math.log10(VOL)) * VOL               # gross tonnage
 
 # ---- Cargo on board on each leg ---------------------------------------------------------------------
-on_board = []
-teu = 0
+# The ship arrives at the first port with the cargo for the ports ahead; the least amount that lets every
+# port discharge what it should is A0. With one main loading port this is just what the first port discharges.
+assert sum(LOAD) == sum(DISCH), "all cargo loaded must be discharged"
+A0, cum = 0, 0
 for i in range(n):
-    teu = teu - DISCH[i] + LOAD[i] if i > 0 else LOAD[0]
+    A0 = max(A0, DISCH[i] - cum)
+    cum += LOAD[i] - DISCH[i]
+on_board = []
+teu = A0
+for i in range(n):
+    teu = teu - DISCH[i] + LOAD[i]
     on_board.append(teu)
-assert on_board[-1] == DISCH[0], "the cargo on the last leg must equal what the first port discharges"
 
 # ---- Legs -------------------------------------------------------------------------------------------
 Q = {"LNG": 0.0, "VLSFO": 0.0, "MGO": 0.0}              # t of each fuel
