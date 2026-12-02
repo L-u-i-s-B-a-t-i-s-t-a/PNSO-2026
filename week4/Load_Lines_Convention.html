@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta charset="utf-8">
 <title>Load Lines Convention</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -1063,8 +1064,14 @@ window.SLIDES = [];
     c.restore();
     var hb = R(-5.5, 0, Lm + 5.5, D); out.hull = hb; out.holds = R(30, 1.6, 143, D); out.er = R(8, 1.6, 30, D); out.db = R(8, 0, 143, 1.6);
     /* erections and hatchways */
-    var eA = (o.ere || 0) * a0, ER = [[Lm - 3.5, D, Lm + 5.5, D + 2.6, 'fc'], [14, D, 28, D + 14, 'dh'], [16, D + 14, 24, D + 17, 'wh'], [4, D, 14, D + 3, 'cs']];
+    var eA = (o.ere || 0) * a0, ER = [[14, D, 28, D + 14, 'dh'], [16, D + 14, 24, D + 17, 'wh'], [4, D, 14, D + 3, 'cs']];
     ER.forEach(function (r) { var q = R(r[0], r[1], r[2], r[3]); g.box(q[0], q[1], q[2], q[3], { f: eA > 0 ? g.alpha(cEn, .30) : g.alpha(g.c.hull, .7), s: eA > 0 ? cEn : g.c.ghost, lw: 2, r: 0, a: Math.max(eA, .9 * a0) }); out[r[4]] = q; });
+    /* forecastle: the bow profile carried up above the weather deck, with flare */
+    var fcP = [[Lm - 11.2, D], [Lm - 11.2, D + 2.6], [Lm + 8.1, D + 2.6], [Lm + 5.5, D]].map(function (q) { return S(q[0], q[1]); });
+    g.path(fcP, { close: true, f: eA > 0 ? g.alpha(cEn, .30) : g.alpha(g.c.hull, .55 * a0), s: false });
+    g.path(fcP, { close: true, c: g.c.ink, lw: 3, a: a0 });
+    var bw0 = S(Lm - 11.2, D + 3.6), bw1 = S(Lm + 8.6, D + 3.6); g.ln(bw0[0], bw0[1], bw1[0], bw1[1], { c: g.c.ghost, lw: 1.5, a: .8 * a0 });
+    out.fc = R(Lm - 11.2, D, Lm + 8.1, D + 2.6);
     if (eA > 0) ER.forEach(function (r) { var q = R(r[0], r[1], r[2], r[3]); g.box(q[0], q[1], q[2], q[3], { f: g.alpha(cEn, .34), s: cEn, lw: 2, r: 0, a: eA }); });
     /* deckhouse windows */
     for (i = 0; i < 5; i++) for (var j = 0; j < 4; j++) { var w = S(15.5 + j * 3.2, D + 2 + i * 2.8); g.box(w[0], w[1] - 6, 14, 6, { f: g.c.ink, r: 1, a: .35 * a0 }); }
@@ -1317,7 +1324,7 @@ window.SLIDES = [];
     live: function (S) { return [['Applies to', 'international voyages', 'f'], ['Excepted', 'new ships L < 24 m; warships; fishing vessels; pleasure yachts not in trade'], ['Certificate', 'International Load Line Certificate', 'a'], ['Validity', 'up to 5 years; annual surveys'], ['Items shown', Math.min(7, Math.round(S.v.cs)) + ' of 7']]; },
     draw: function (g, S) {
       var cs = S.v.cs, ap = ease(S.v.ap), X0 = 90, Y0 = 530, s = 7;
-      var o = PROF(g, X0, Y0, s, { hull: 0, cargo: 0, ere: 0, box: 0, wl: 1 }); var P = o.S, D = F0.p.D, Lm = F0.p.Lpp;
+      var o = PROF(g, X0, Y0, s, { hull: 0, cargo: 0, ere: 0, box: 0 }); var P = o.S, D = F0.p.D, Lm = F0.p.Lpp; var w0 = P(-12, F0.p.T), w1 = P(Lm + 10, F0.p.T); g.ln(w0[0], w0[1], w1[0], w1[1], { c: g.c.sea, lw: 3, dash: [14, 8] }); g.t('summer load line', w0[0], w0[1] + 26, { sz: 18, c: g.c.sea });
       g.hr('prof', 60, 120, 1180, 460);
       var A = function (i) { return clamp(cs - i, 0, 1); }, col = g.c.aft;
       var tag = function (i, x, y, al) { var a = A(i); if (a <= 0) return; g.dot(x, y, 17, { f: col, a: a }); g.t(String(i + 1), x, y + 8, { sz: 21, w: 700, c: '#fff', al: 'center', a: a }); };
