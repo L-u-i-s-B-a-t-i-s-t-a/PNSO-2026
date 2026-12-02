@@ -1400,7 +1400,7 @@ window.SLIDES = [];
       var lab = function (t, x, y, col, al, a, sz) { sz = sz || 18; var w = g.tw(t, { sz: sz, w: 700 }) + 12, x0 = al === 'right' ? x - w + 6 : x - 6; g.box(x0, y - sz - 2, w, sz + 10, { f: 'rgba(255,255,255,.88)', r: 4, a: a }); g.t(t, x, y, { sz: sz, w: 700, c: col, al: al || 'left', a: a }); };
       var wl85 = function (P, x0, x1, a) { var p0 = P(x0, d1), p1 = P(x1, d1); g.ln(p0[0], p0[1], p1[0], p1[1], { c: g.c.fore, lw: 2.5, dash: [12, 7], a: a }); };
       if (l85 > 0) {
-        wl85(P, -12, Lm + 10, l85); var e = P(Lm + 10, d1); lab('waterline at 0.85 D', P(Lm - 30, 0)[0], e[1] + 30, g.c.fore, 'right', l85, 19);
+        wl85(P, -12, Lm + 10, l85); var e = P(Lm + 10, d1); lab('waterline at 0.85 D = 11.34 m above the keel (not the load line)', P(Lm - 30, 0)[0], e[1] + 30, g.c.fore, 'right', l85, 19);
         /* extension lines from the exact end points down to the dimensions */
         var pa = P(xA, d1), pf = P(xF, d1), pr = P(0, d1), y1 = Y0 + 34, y2 = Y0 + 80;
         [[pa, y1], [pf, y2], [pr, y2]].forEach(function (q) { g.ln(q[0][0], q[0][1], q[0][0], q[1] + 14, { c: g.c.ghost, lw: 1.2, dash: [4, 4], a: l85 }); });
@@ -1414,6 +1414,7 @@ window.SLIDES = [];
         g.box(x, y, w, h, { f: g.c.panel, r: 0 }); var oo = PROF(g, Xi, Yi, sc, { hull: 0, cargo: 0, ere: 0, box: 0 }); var Q = oo.S;
         var t0 = Q(xc - 40, P0.T), t1 = Q(xc + 40, P0.T); g.ln(t0[0], t0[1], t1[0], t1[1], { c: g.c.sea, lw: 2, dash: [6, 5] });
         wl85(Q, xc - 40, xc + 40, 1); c.restore(); g.box(x, y, w, h, { s: g.c.rule, lw: 1.5, r: 6 }); g.t(title, x + 12, y + 26, { sz: 19, w: 700, c: g.c.muted });
+        g.t('0.85 D, 11.34 m', x + w - 10, Q(0, .85 * P0.D)[1] - 8, { sz: 16, w: 700, c: g.c.fore, al: 'right' }); g.t('load line, 9.42 m', x + w - 10, Q(0, P0.T)[1] + 20, { sz: 16, c: g.c.sea, al: 'right' });
         return Q;
       };
       var A = Math.max(.25, l85), Qa = inset(70, 430, 470, 330, 4, 'Stern, to scale');
@@ -1452,7 +1453,7 @@ window.SLIDES = [];
     },
     eq: [{ h: TX('lll'), hl: 'lll' }, { h: TX('fdef'), hl: 'fdef' }, { h: TX('ss92'), hl: 'ss92' }, { h: 'Regulation 3: length, perpendiculars, amidships, breadth, moulded depth, freeboard (from the upper edge of the deck line to the upper edge of the related load line), freeboard deck, superstructure (side plating not inboard of the shell by more than 4 % of B).', note: 1 }],
     why: 'Every number in the freeboard rules is tied to three definitions: the length L, the freeboard deck and what counts as a superstructure.',
-    pts: ['L: the greater of 96 % of the waterline length at 0.85 D and stem to rudder stock on that waterline.', 'Freeboard: amidships, from the upper edge of the deck line to the upper edge of the load line.', 'Superstructure: on the freeboard deck, side to side or set in by at most 4 % of B.'],
+    pts: ['L is measured on ONE waterline: the horizontal waterline 0.85 D above the top of the keel (11.34 m for Baseline A), not the load line (9.42 m). On it, L is the greater of 96 % of its length and the distance from the fore side of the stem to the rudder stock axis.', 'Freeboard: amidships, from the upper edge of the deck line to the upper edge of the load line.', 'Superstructure: on the freeboard deck, side to side or set in by at most 4 % of B.'],
     q: 'A ship has a raked keel. Why does the Convention measure the length on a waterline parallel to the design waterline rather than to the keel?',
     more: '<p>Regulation 3 defines the length L as 96 % of the total length on a waterline at 85 % of the least moulded depth measured from the top of the keel, or the length from the fore side of the stem to the axis of the rudder stock on that waterline, if greater. In ships designed with a rake of keel, the waterline is parallel to the designed waterline. The same length is used by the Tonnage Convention.</p><p>The freeboard deck is normally the uppermost complete deck exposed to weather and sea, which has permanent means of closing all openings in its weather part, and below which all openings in the sides of the ship are fitted with permanent means of watertight closing. The freeboard is the distance measured vertically downwards amidships from the upper edge of the deck line to the upper edge of the related load line. A superstructure is a decked structure on the freeboard deck, extending from side to side of the ship or with the side plating not inboard of the shell plating more than 4 % of the breadth.</p>',
     src: ''
