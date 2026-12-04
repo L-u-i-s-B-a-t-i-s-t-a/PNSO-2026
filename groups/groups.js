@@ -12,10 +12,13 @@ var PROJECT_REFS = [
 // SP_RESOURCES: tools and resources for all groups, shown in the Groups section (Tools and resources) only; hidden: true keeps an entry off the site; stamp: "..." writes a stamp across its items, which stay clickable.
 var SP_RESOURCES = [
   { id: "skeleton", t: "Project Skeleton (Baseline A)",
-    x: "A ready-to-run start for your design program, set to the Baseline A brief. Run main.py first, then make it your ship.",
+    x: "A ready-to-run start for your design program, set to the Baseline A brief. Run main.py first, then make it your ship. Items 2 and 3 add Stage 4, the stability check.",
     items: [
       { k: "1 · Download", t: "Project folder · hold_capacity (zip)", file: "groups/common/hold_capacity.zip?v=20261128-2020", note: "unzip and run python main.py", released: true },
-      { k: "or · By hand", t: "README · build and run it by hand", file: "groups/common/hold_capacity/README.txt?v=20261128-2020", note: "file by file", released: true }
+      { k: "or · By hand", t: "README · build and run it by hand", file: "groups/common/hold_capacity/README.txt?v=20261128-2020", note: "file by file", released: true },
+      { k: "2 · Stage 4", t: "Code · stage4.py, the stability check (GM, ballast tanks)", file: "groups/common/hold_capacity_stage4/stage4.py?v=20261204", note: "read it", released: true },
+      { k: "3 · Download", t: "Project folder with Stage 4 · hold_capacity (zip)", file: "groups/common/hold_capacity_stage4.zip?v=20261204", note: "Stages 1-3 unchanged; new main.py; run python main.py", released: true },
+      { k: "or · By hand", t: "README · the project with Stage 4, by hand", file: "groups/common/hold_capacity_stage4/README.txt?v=20261204", note: "file by file", released: true }
     ] },
   { id: "lackenby", t: "Lackenby Shift and Stretch",
     x: "Reshaping a parent hull to a new CP and LCB, then scaling it. Prepares Demo 8 and D8.",
