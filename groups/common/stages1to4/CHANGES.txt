@@ -1,0 +1,30 @@
+STAGES 1 TO 4: WHAT CHANGED FROM THE STAGES 1-3 RELEASE (28 Nov)
+Ship and Ocean Systems Design 2026 · T. Santos, L. Batista · project skeleton, Baseline A
+
+UNCHANGED (byte for byte the files of the Stages 1-3 release)
+    stage1.py, stage2.py, stage3.py, deadweight.py, make_hull.py, KCS_offsets.csv
+
+ADAPTED
+    inputs.py   the 75 lines of the Stages 1-3 release are unchanged. Two blocks are added at the end:
+                "STAGE 4. STABILITY" (GM_MIN, the KG shares, VCG_BOX, ARRIVAL, the slack tank, the ballast tanks,
+                BALLAST_MODE, TOL_BALLAST, MAX_BALLAST_ROUNDS) and "STAGE 4. FREEBOARD" (the type B estimate).
+    main.py     the Stages 1-3 loop is the same code, now in a function, close_share(s_H, ballast). The only addition:
+                the ballast found by Stage 4 can be added to the deadweight (DWT = cargo + fuel + stores + ballast).
+                After Stages 1-3, main.py runs Stage 4. If the ship needs ballast, it is put in the deadweight and
+                the ship is closed again (new draught, displacement, C_B, power, light ship, hull and tanks), until
+                the ballast moves less than TOL_BALLAST. Then the freeboard is checked at the final draught.
+                Every share ends as STABLE, BALLASTED or REJECTED (with the two ways out: containers ashore, or one
+                more row in Stage 1).
+                Two tables: Stages 1-3 (the same numbers as the Stages 1-3 release) and Stage 4.
+                It runs in about 20 s.
+    README.txt  the file list and the run instructions, for ten files.
+
+NEW
+    stage4.py     the stability check, in seven numbered sections that follow the stability presentation:
+                  KM, KG, one loading condition (departure and arrival), the ballast tanks, the check,
+                  the ways out, the report.
+    freeboard.py  the freeboard estimate of Freeboard_Basic.py, as a function.
+    CHANGES.txt   this file.
+
+CHECK (the defaults, Baseline A): Stages 1-3 as before (least power s_H = 0.300, 11,414 kW, but GM -2.91 m).
+Stage 4: least power among the accepted ships s_H = 0.500, 11,989 kW, ballast 449 t; without ballast s_H = 0.433.

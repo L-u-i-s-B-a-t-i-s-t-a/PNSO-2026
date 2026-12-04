@@ -21,11 +21,11 @@ The project is one folder with ten files. Python finds the files of a project be
         inputs.py: the same, with two blocks added at the end (STAGE 4. STABILITY and STAGE 4. FREEBOARD).
         main.py: the same Stages 1-3 loop (now the function close_share), then Stage 4: the ballast goes into the
                  deadweight and the ship is closed again until the ballast settles; then the freeboard; two tables.
-        stage4.py, freeboard.py: new.
+        stage4.py, freeboard.py: new. CHANGES.txt lists every change.
 
 
 WAY 1: THE ZIP (simplest)
-  1. Download hold_capacity_stage4.zip from the Groups section (Tools and resources, Project Skeleton).
+  1. Download Stages1to4.zip from the Groups section (Tools and resources, Project Skeleton).
   2. Unzip it where you keep your project work. You get the folder hold_capacity with the ten files.
   3. Run main.py (see "RUN IT" below).
 
@@ -40,7 +40,7 @@ WAY 2: BY HAND, file by file (to see how a project is put together)
        Careful on Windows: Notepad may save "main.py.txt". Show the file extensions, or use VS Code or Spyder.
   3. Fill each file: open its address below in the browser (it shows as plain text), select all, copy, paste into
        your empty file, save. The addresses all start with
-           https://raw.githubusercontent.com/L-u-i-s-B-a-t-i-s-t-a/PNSO-2026/main/groups/common/hold_capacity_stage4/
+           https://raw.githubusercontent.com/L-u-i-s-B-a-t-i-s-t-a/PNSO-2026/main/groups/common/stages1to4/
        and end with the file name:   main.py   inputs.py   stage1.py   stage2.py   stage3.py   stage4.py
        freeboard.py   deadweight.py
        make_hull.py and KCS_offsets.csv are long: SAVE them from the same addresses (right click > Save as, keep
