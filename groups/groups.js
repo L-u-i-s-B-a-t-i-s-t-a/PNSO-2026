@@ -306,5 +306,33 @@ var GROUPS = {
       }
     ],
     "notes": []
+  },
+  "G9": {
+    "ids": [
+      "123325",
+      "120695",
+      "104164"
+    ],
+    "baseline": "A",
+    "sps": [
+      "SP05 Parametric Hull",
+      "SP07 Stability"
+    ],
+    "inputs": [
+      {
+        "t": "0.5 Project Scope Sheet",
+        "x": "your deliverables, studies and drawings, and specializations",
+        "file": "groups/G9/0.5_Project_Scope_Sheet_G9.pdf?v=20261204-1340",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "0.4 Datasheet Template",
+        "x": "the one-page A4 datasheet of your ship, part of D10",
+        "file": "groups/G9/0.4_Datasheet_Template_G9.pdf",
+        "released": false
+      }
+    ],
+    "notes": []
   }
 };
