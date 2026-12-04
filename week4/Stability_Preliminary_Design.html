@@ -926,10 +926,13 @@ window.SLIDES = [];
       g.ln(X(-hB), Z(Dd), X(hB), Z(Dd), { c: g.c.ink, lw: 3 });
       [-1, 1].forEach(function (sd) { g.ln(X(sd * (hB - wd)), Z(Dd), X(sd * (hB - wd)), Z(zc), { c: g.c.ink, lw: 3 }); });
       g.box(X(-(hB - wd) - 0.3), Z(zcov), (2 * (hB - wd) + 0.6) * s, (zcov - zc) * s, { f: g.c.muted, r: 1 });
-      /* the containers: 9 rows x 5 tiers in the hold, 10 rows x 4 tiers on deck */
+      /* the containers (Stage 2 for this ship): 9 rows x 5 tiers in the hold, at b_c + g_BF; 11 rows x 5 tiers on deck, at deck_pitch */
       var CA = .25 + .75 * b;
       for (var k = 0; k < 5; k++) for (var j = 0; j < 9; j++) g.box(X(-9 * pitch / 2 + j * pitch + (pitch - bw) / 2), Z(hdb + (k + 1) * bh), bw * s, bh * s - 1.5, { f: g.alpha(C.box2, .22), s: C.box2, lw: 1, r: 0, a: CA });
-      for (k = 0; k < 4; k++) for (j = 0; j < 10; j++) g.box(X(-10 * pitch / 2 + j * pitch + (pitch - bw) / 2), Z(zcov + (k + 1) * bh), bw * s, bh * s - 1.5, { f: g.alpha(C.box, .28), s: C.box, lw: 1, r: 0, a: CA });
+      var dp = 2.464;   /* deck_pitch of inputs.py: the deck stack spans the full beam, 11 rows */
+      for (k = 0; k < 5; k++) for (j = 0; j < 11; j++) g.box(X(-11 * dp / 2 + j * dp + (dp - bw) / 2), Z(zcov + (k + 1) * bh), bw * s, bh * s - 1.5, { f: g.alpha(C.box, .28), s: C.box, lw: 1, r: 0, a: CA });
+      g.t('11 rows on deck, the full beam', X(0), Z(zcov + 5 * bh) - 10, { sz: 16, c: C.box, al: 'center', a: CA }); g.t('9 rows in the hold, between the wing tanks', X(0), Z(0) + 44, { sz: 15, c: C.box2, al: 'center', a: CA });
+      [-1, 1].forEach(function (sd) { var xc = X(sd * 5 * dp); g.box(xc - 0.5 * s, Z(zcov), 1.0 * s, (zcov - Dd) * s, { f: g.c.muted, r: 0, a: CA }); });   /* pedestals for the outer rows, on the deck */
       g.ln(X(-hB - 3), Z(SH.T), X(hB + 3), Z(SH.T), { c: C.B, lw: 2 }); g.t('T ' + fmt(SH.T, 2), X(hB + 3), Z(SH.T) - 6, { sz: 16, c: C.B, al: 'right' });
       g.t('double bottom', X(0), Z(0) + 22, { sz: 15, c: C.bal, al: 'center' }); g.t('wing tanks', X(hB) + 6, Z(3), { sz: 15, c: C.bal });
       /* the weights as discs at their heights: area proportional to the mass */
