@@ -18,6 +18,21 @@ The project is one folder with ten files (and this README). Python finds the fil
 
 
 
+UPDATE 3, 4 DECEMBER 2026: THE HOLD LENGTH, BUILT FROM ITS PARTS (no change in the results)
+  Until now the bay was a fixed input, bay = 6.55 m, and a hold (two 20 ft bays) was 13.10 m. The cell guides were
+  in it only implicitly: two boxes of 6.058 m, a clearance g_LB = 0.115 m at each end and g_LF = 0.180 m between
+  them make 12.53 m, and the 0.57 m left over was the room for the transverse bulkhead, without a name.
+  Now the hold is built from its parts, and the bulkhead has its own input:
+      hold_len = 2 l_c + 2 g_LB + g_LF + t_BH        bay = hold_len / 2
+  t_BH = 0.574 m gives back exactly the 6.55 m bay, so every result of the earlier releases is unchanged (checked:
+  the output of main.py is the same, character for character). A real box or corrugated bulkhead takes 0.8 to
+  1.2 m: with t_BH = 1.0 a hold is 13.53 m, and the ship about 0.4 m longer per hold.
+  Changed, each marked "ADDED (update 3)", "ADAPTED (update 3)" or "MOVED (update 3)":
+    inputs.py    Stage 1. D: g_LB, g_LF, l_c moved here from Stage 3. B; t_BH, hold_len added; bay computed
+  The stage files are not touched: they read I.bay as before. Stage 3 still uses g_LB, g_LF and l_c for the
+  hatch-coaming steel, eq. (6). Lashing bridges on deck are not modelled (a 1 300 TEU feeder usually has none).
+
+
 UPDATE 2, 4 DECEMBER 2026: THE BALLAST CONDITIONS (a correction for completeness)
   Stage 4 checked GM in two loading conditions only, both at FULL LOAD: departure and arrival. A stability booklet
   also has the BALLAST conditions, so they are added, for completeness:

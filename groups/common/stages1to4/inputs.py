@@ -34,7 +34,16 @@ C_B_assumed = 0.68                             # assumed block coefficient: k_U,
 # ==== STAGE 1. D. FROM TABLES AND STANDARDS ============================================================================
 g_BC, g_BF = 0.15, 0.08                        # beam gaps, Table 2.9.2 (lower values)
 b_c, h_c = 2.438, 2.896                        # high-cube container: width, height
-gap, bay = 0.013, 6.55                         # gap added to each tier; length of one bay
+gap = 0.013                                    # gap added to each tier (m)
+# ADAPTED (update 3): the bay is no longer a fixed input of 6.55 m. It is built from its parts. One hold is two
+# 20 ft bays in one set of cell guides, plus the space for one transverse bulkhead:
+#     hold_len = 2 l_c + 2 g_LB + g_LF + t_BH        bay = hold_len / 2
+g_LB, g_LF, l_c = 0.115, 0.180, 6.058          # cell-guide clearances at the hold ends and between the two boxes;
+                                               # 20 ft container length (m). MOVED here from Stage 3. B (update 3)
+t_BH = 0.574           # ADDED (update 3): length taken by one transverse bulkhead, per hold (m). 0.574 gives back the
+                       # 6.55 m bay of the earlier releases; a real box or corrugated bulkhead takes 0.8 to 1.2 m
+hold_len = 2 * l_c + 2 * g_LB + g_LF + t_BH    # ADDED (update 3): length of one hold, 13.10 m
+bay = hold_len / 2                             # ADAPTED (update 3): length of one bay, 6.55 m
 
 # ==== STAGE 2. THE HULL FORM (make_hull.py) ============================================================================
 LCB = -1.0             # centre of buoyancy, per cent of L from midship (+ forward); the KCS has about -0.7
@@ -60,7 +69,7 @@ DWT = None             # set by main.py from deadweight.py in every round (Stage
 
 # ==== STAGE 3. B. FROM THE REFERENCE SHIP AND THE MANUAL (sections 6.1 to 6.6) =========================================
 C_N = 403.0                       # Admiralty constant of the reference ship (Manual 6.1)
-g_LB, g_LF, l_c = 0.115, 0.180, 6.058          # guide clearances and 20 ft container length (m)
+# g_LB, g_LF, l_c: MOVED to Stage 1. D (update 3); Stage 3 still uses them for the hatch coamings, eq. (6)
 C_ST, C_1 = 0.093, 0.25           # Schneekluth steel constant; C_BD constant (Manual 6.3)
 K_OT, R_frac = 0.36, 0.02         # outfit, t per m2; reserve margin (Manual 6.5)
 C_DH = [57, 55, 52, 53, 40]       # deckhouse weights, kp per m3, layers I-IV and wheelhouse (Manual 6.3)
