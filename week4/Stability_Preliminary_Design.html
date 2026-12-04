@@ -1108,7 +1108,7 @@ window.SLIDES = [];
       var ax = g.axes({ x: 1010, y: 50, w: 830, h: 250, x0: 0, x1: 3600, y0: -0.8, y1: 0.8, xt: [0, 1000, 2000, 3000], yt: [-0.8, -0.4, 0, 0.4, 0.8], xf: function (v) { return fmt(v, 0); }, yf: function (v) { return fmt(v, 1); }, xl: 'water ballast [t], one dot per tank pair', yl: '', sz: 17 });
       MIX(g, [{ m: TM('GM') }, ' [m]'], 960, 24, { sz: 17, c: g.c.muted, a: B2 });
       g.ln(ax.fx(0), ax.fy(0.3), ax.fx(3600), ax.fy(0.3), { c: C.M, lw: 2, dash: [8, 6], a: B2 }); MIX(g, [{ m: TM('GM_{min}=0.30') }], ax.fx(3600), ax.fy(0.3) + 24, { sz: 17, c: C.M, al: 'right', a: B2 });
-      g.ln(ax.fx(1294), ax.fy(-0.8), ax.fx(1294), ax.fy(0.8), { c: C.bal, lw: 2, dash: [6, 5], a: Math.max(.15, ease(b)) }); g.t('10 DB pairs', ax.fx(1294) - 8, ax.fy(-0.62), { sz: 17, w: 700, c: C.bal, al: 'right', a: Math.max(.15, ease(b)) }); g.t('lower wing →', ax.fx(1294) + 8, ax.fy(-0.62), { sz: 17, w: 700, c: C.bal, a: Math.max(.15, ease(c)) });
+      g.ln(ax.fx(1294), ax.fy(-0.8), ax.fx(1294), ax.fy(0.8), { c: C.bal, lw: 2, dash: [6, 5], a: Math.max(.15, ease(b)) }); g.t('10 DB pairs', ax.fx(1294) - 8, ax.fy(0.68), { sz: 17, w: 700, c: C.bal, al: 'right', a: Math.max(.15, ease(b)) }); g.t('lower wing →', ax.fx(1294) + 8, ax.fy(0.68), { sz: 17, w: 700, c: C.bal, a: Math.max(.15, ease(c)) });
       [[1, C.B, 'departure'], [2, C.G, 'arrival']].forEach(function (q) {
         var pts = BALT.slice(0, nf + 1).map(function (r) { return [ax.fx(r[0]), ax.fy(r[q[0]])]; }); pts.push([ax.fx(W), ax.fy(q[0] === 1 ? GD : GA)]);
         g.path(pts, { c: q[1], lw: 3, a: B2 });
@@ -1117,6 +1117,14 @@ window.SLIDES = [];
         g.dot(ax.fx(W), ax.fy(q[0] === 1 ? GD : GA), 8, { f: q[1], s: '#ffffff', lw: 2, a: B2 });
         g.t(q[2], ax.fx(W) + 12, ax.fy(q[0] === 1 ? GD : GA) + (q[0] === 1 ? -10 : 22), { sz: 17, w: 700, c: q[1], a: B2 }); });
       if (c > .95) { var cA = clamp((c - .95) / .05, 0, 1); g.dot(ax.fx(2764), ax.fy(0.37), 12, { s: C.M, lw: 4, a: cA }); g.t('14 pairs, 2,764 t: arrival decides', ax.fx(3600) - 6, ax.fy(-0.45), { sz: 17, w: 700, c: C.M, al: 'right', a: cA }); }
+      /* which pair is being filled: a strip of the pairs along the ballast axis, numbered as in the views */
+      var sy0 = ax.fy(-0.8) - 26;
+      for (var q2 = 0; q2 < 16; q2++) { var w0 = BALT[q2][0], w1 = BALT[q2 + 1][0], fq = clamp(n - q2, 0, 1), lvq = TK[q2][1], xa = ax.fx(w0), xb = ax.fx(w1);
+        g.box(xa + 1, sy0, xb - xa - 2, 18, { f: fq > 0 ? C.bal : null, s: C.bal, lw: 1, r: 2, a: fq > 0 ? .3 + .6 * fq : B2 * .6 });
+        if (xb - xa > 15) g.t(String(q2 + 1), (xa + xb) / 2, sy0 + 14, { sz: 12, w: 700, c: fq > .5 ? '#ffffff' : C.bal, al: 'center', a: B2 }); }
+      if (n > 0 && n < 14.001) { var ci = Math.min(Math.ceil(n - 1e-6), 16) - 1, tq = TK[Math.max(0, ci)], xm = ax.fx(W);
+        g.ln(xm, ax.fy(GA) + 10, xm, sy0, { c: C.Z, lw: 1.5, dash: [3, 4], a: B2 });
+        g.t('pair ' + (ci + 1) + ': ' + (tq[1] === 'DB' ? 'double bottom' : 'lower wing') + ', hold ' + tq[0].split(' ')[1] + ', ' + fmt(tq[5], 0) + ' t', Math.min(xm + 8, ax.fx(3600) - 4), sy0 - 8, { sz: 16, w: 700, c: C.Z, al: xm + 8 > ax.fx(2500) ? 'right' : 'left', a: B2 }); }
       g.hr('cap', ax.fx(0), 40, ax.fx(1294) - ax.fx(0) + 10, 280, b > 0 && c === 0 ? ease(b) : 0);
       g.hr('curve', 990, 30, 870, 300, Math.max(ease(b), ease(c)));
       /* side view and top view, true to scale (8 px per metre), the same tanks */
