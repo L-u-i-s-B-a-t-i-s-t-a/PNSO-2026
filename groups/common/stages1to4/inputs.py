@@ -74,7 +74,8 @@ TOL_CB, TOL_T = 0.003, 0.05       # MOVED if the closed C_B or T differ more tha
 SHOW_PASSES = False    # True: print every pass of the draught loop
 SHOW_ROUNDS = False    # True: print every round of every share (long); False: one line per share and the table
 
-# ==== STAGE 4. STABILITY (stage4.py, main.py) ==========================================================================
+# ==== STAGE 4. STABILITY (stage4.py, main.py) ==== ADDED with Stage 4: the lines above are those of the Stages 1-3 release
+# ==========================================================================
 GM_MIN = 0.30          # m, minimum GM at departure and arrival (Papanikolaou 2.18.7: not less than about 0.30-0.35 m;
                        # the IS Code 2008 minimum is 0.15 m)
 GM_HIGH = 0.60         # m, upper end of Table 2.39 for container ships: above it the ship is stiff (only a note)
@@ -91,6 +92,11 @@ BALLAST_MODE = "add_to_dwt"   # "add_to_dwt": ballast is deadweight, Stage 3 clo
                               # "keep_draught": the ship keeps its draught; the same weight of containers stays ashore
 TOL_BALLAST = 20.0     # t: the ballast has settled when it moves less than this between rounds
 MAX_BALLAST_ROUNDS = 10        # rounds Stage 4 -> Stage 3; a loop must have a limit
+
+# ==== MAIN. THE CANDIDATES (main.py) ==================================================================================
+# ADDED with Stage 4: main.py sweeps these (add_row, add_tier) versions for every share, 4 x N_SHARES candidates.
+# They replace, in main.py only, the line "add_row, add_tier = 1, 1" of Stage 1 above (stage1.py run alone still uses it).
+COMBOS = [(0, 0), (0, 1), (1, 0), (1, 1)]
 
 # ==== STAGE 4. FREEBOARD (freeboard.py): ICLL 1966/88, type B, as Freeboard_Basic.py ==================================
 FB_TYPE = "B"          # "A": liquid cargo in bulk only; "B": all other ships

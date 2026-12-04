@@ -1,7 +1,7 @@
-HOLD-CAPACITY PROJECT, WITH STAGE 4 (STABILITY): HOW TO MAKE THE PROJECT BY HAND
+HOLD-CAPACITY PROJECT, STAGES 1 TO 4: WHAT CHANGED, AND HOW TO MAKE THE PROJECT BY HAND
 Ship and Ocean Systems Design 2026 · T. Santos, L. Batista · project skeleton, Baseline A
 
-The project is one folder with ten files. Python finds the files of a project because they are in the SAME folder:
+The project is one folder with ten files (and this README). Python finds the files of a project because they are in the SAME folder:
 "import stage1" in main.py opens stage1.py next to it. No installation, no packages of your own; only numpy.
 
     hold_capacity/
@@ -16,12 +16,74 @@ The project is one folder with ten files. Python finds the files of a project be
         make_hull.py       the hull from the KCS parent (the Week 3 file)
         KCS_offsets.csv    the parent hull, read by make_hull.py
 
-    WHAT IS NEW AGAINST THE STAGES 1-3 SKELETON
-        stage1.py, stage2.py, stage3.py, deadweight.py, make_hull.py, KCS_offsets.csv: unchanged.
-        inputs.py: the same, with two blocks added at the end (STAGE 4. STABILITY and STAGE 4. FREEBOARD).
-        main.py: the same Stages 1-3 loop (now the function close_share), then Stage 4: the ballast goes into the
-                 deadweight and the ship is closed again until the ballast settles; then the freeboard; two tables.
-        stage4.py, freeboard.py: new. CHANGES.txt lists every change.
+
+
+WHAT CHANGED FROM THE PREVIOUS RELEASE (Stages 1 to 3, with main.py and make_hull.py, 28 Nov)
+  In short: the files of Stages 1 to 3 are not touched. Stage 4 is added as two new files; inputs.py gets new blocks
+  at its end; main.py is adapted to run Stage 4 and to try four versions of every ship. In inputs.py and main.py every
+  adaptation is marked with a comment that starts with ADDED or ADAPTED.
+
+  UNCHANGED, byte for byte: stage1.py, stage2.py, stage3.py, deadweight.py, make_hull.py, KCS_offsets.csv.
+
+  NEW FILES
+    stage4.py     The stability check of one closed ship (the stability presentation, Part 3). In seven numbered
+                  sections: 1 KM from the hull (the approximate formulas only as a check); 2 KG, weight by weight;
+                  3 GM of one loading condition, at departure (all fuel and stores) and at arrival (10 % left, one
+                  slack tank); 4 the ballast tanks (below); 5 the check: fill the tanks until GM >= GM_MIN;
+                  6 the ways out when ballast is not enough; 7 the printed report.
+    freeboard.py  The freeboard estimate of the Week 4 program Freeboard_Basic.py, made into a function, so that
+                  main.py can check the draught of every ship against the load line.
+
+  ADAPTED FILES
+    inputs.py     The 75 lines of the previous release are unchanged. Three blocks are added at the end:
+                  STAGE 4. STABILITY: the minimum GM, the heights of the weight groups, the centre of gravity of a
+                     container, the arrival condition, the slack tank, the ballast tanks, the ballast mode;
+                  MAIN. THE CANDIDATES: COMBOS, the four (add_row, add_tier) versions that main.py tries;
+                  STAGE 4. FREEBOARD: the inputs of the freeboard estimate.
+                  The line "add_row, add_tier = 1, 1" of Stage 1 stays: python stage1.py alone still uses it, but
+                  main.py now replaces it by each version of COMBOS in turn.
+    main.py       1. The loop of Stages 1 to 3 (hull, count, deadweight, close by draught, until NOT MOVED) is the same
+                     code, moved into a function, close_share(s_H, ballast). The only change inside it: the ballast
+                     found by Stage 4 is added to the deadweight (it is 0 the first time).
+                  2. After Stages 1 to 3, Stage 4 checks the ship. If it needs ballast, the ballast is deadweight:
+                     DWT = cargo + fuel + stores + ballast, and the ship is closed AGAIN with Stages 2 and 3. It comes
+                     out deeper and heavier, with a new C_B, power, light ship, hull and tanks; Stage 4 checks it again,
+                     until the ballast changes by less than TOL_BALLAST (20 t). This is the loop that corrects the
+                     displacement for the ballast.
+                  3. The freeboard is checked at the draught the ship ends with.
+                  4. Every ship ends as STABLE (no ballast needed), BALLASTED (the ballast settled and the freeboard
+                     is enough) or REJECTED: "tanks" (all the tanks full are not enough), "freeboard" (too deep with
+                     the ballast) or "hull" (Stages 2 and 3 cannot close it). A rejected ship is reported without
+                     ballast, with two ways out: leave containers ashore and keep the draught, or add rows (Stage 1).
+                  5. Four versions of every ship: the previous release ran 10 shares in the hold with one more row
+                     and one more tier (add_row = add_tier = 1). Now each share is tried with no extra row or tier,
+                     an extra tier, an extra row, and both: 4 x 10 = 40 candidates. Candidates that give the same ship
+                     are marked.
+                  6. The tables: Stages 1-3 as before (now 40 lines; version 1 1 gives exactly the old table), then
+                     Stage 4, then the count of candidates rejected and accepted and the least power among the
+                     accepted ships.
+    README.txt    This file.
+
+
+HOW THE BALLAST TANKS ARE MADE (stage4.py, make_tanks)
+  The tanks are not drawn by hand: they are made from the hull of make_hull.py, around every hold. A hold is two bays
+  long (one 40 ft container). Beside and under each hold there are three PAIRS of tanks, one on each side:
+      DB     the double bottom, under the hold: from the keel to the tank top, h_DB = 0.8 m high,
+             as wide as the hull is at that height (the hull's half-breadth)
+      LOW    the lower wing tank, in the double hull beside the hold: from the tank top up to half the way to the deck,
+             w_DH = 2.1 m wide (less where the hull is narrower, near the ends)
+      HIGH   the upper wing tank: from half the way up to the deck D, w_DH wide
+  For each tank: the breadth is the mean of the hull's half-breadth (or of w_DH) at 5 stations along the hold and at
+  3 heights in the tank; the mass of water is
+      2 sides x length x breadth x height x TANK_NET (0.97: frames and girders take 3 %) x 1.025 t/m3
+  and its centre of gravity is at the mid-height of the tank.
+  The FILLING ORDER is fixed: all the DB pairs first (lowest, they lower G the most for each tonne), then all the LOW
+  pairs, then the HIGH pairs; at each level, from the middle hold outwards, so that the trim hardly changes. The tanks
+  are always FULL, so they add no free surface. Stage 4 fills the pairs one at a time, in that order, and stops at the
+  first number of pairs that gives GM >= GM_MIN at departure AND at arrival. That is the ballast.
+  The double bottom is narrow at the ends of the ship and only 0.8 m high: for the 9-row Baseline A ship all ten DB
+  pairs hold only about 1,300 t, so the wing tanks are needed. When the ship is closed again with the ballast, it has
+  a new hull, so the tanks are made again from it.
 
 
 WAY 1: THE ZIP (simplest)
@@ -66,9 +128,10 @@ RUN IT
   Google Colab: upload the ten files (the folder icon on the left, then the upload button), then run a cell with
              !python main.py
   numpy missing? In a terminal: pip install numpy (in Colab it is already there).
-  main.py runs the whole design for 10 shares of containers in the hold (0.30 to 0.50), checks the stability of every
-  ship, and prints two tables (Stages 1-3, then Stage 4); it takes about 20 s.
-  SHOW_ROUNDS = True in inputs.py prints every round, the Stage 4 report and the ballast rounds. Compare what you get with the CHECK lines at the top of main.py. Same numbers: the project is built right.
+  main.py runs the whole design for 40 candidates (4 versions x 10 shares of containers in the hold, 0.30 to 0.50),
+  checks the stability and the freeboard of every ship, and prints the tables; it takes about 30 s.
+  SHOW_ROUNDS = True in inputs.py prints every round, the Stage 4 report and the ballast rounds.
+  Compare what you get with the CHECK lines at the top of main.py. Same numbers: the project is built right.
 
 
 IF IT DOES NOT RUN
