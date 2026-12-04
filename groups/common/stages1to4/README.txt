@@ -18,6 +18,25 @@ The project is one folder with ten files (and this README). Python finds the fil
 
 
 
+UPDATE 2, 4 DECEMBER 2026: THE BALLAST CONDITIONS (a correction for completeness)
+  Stage 4 checked GM in two loading conditions only, both at FULL LOAD: departure and arrival. A stability booklet
+  also has the BALLAST conditions, so they are added, for completeness:
+    BALLAST DEPARTURE   no containers, all the ballast tank pairs full, all the fuel and stores
+    BALLAST ARRIVAL     the same, with the ARRIVAL share of fuel and stores (one slack gas-oil tank each side)
+  They are INFORMATION ONLY: they never reject a ship. Only the two full-load conditions decide STABLE, BALLASTED
+  or REJECTED, as before, so every result of the release of 4 December is unchanged. The ship in ballast is much
+  lighter than loaded, so its draught and KM come from the hull itself (make_hull.hydrostatics), not from the
+  small-change formula of the loaded conditions. GM is checked against GM0_IS = 0.15 m, the IS Code minimum.
+  Changed, each marked "ADDED (update 2)":
+    inputs.py    one line: GM0_IS = 0.15
+    stage4.py    section 3b, at_draught() and in_ballast(); check() stores s4["bal_dep"], s4["bal_arr"];
+                 report() prints the two ballast conditions
+    main.py      Table 2 has two more columns: GMb (the lower GM of the two ballast conditions) and Tb (the
+                 draught in ballast, departure)
+  For Baseline A, GM in ballast is 3.4 to 7.8 m (a light, stiff ship) and the draught 5.6 to 6.6 m.
+  Stages 1 to 3 are still not touched.
+
+
 WHAT CHANGED FROM THE PREVIOUS RELEASE (Stages 1 to 3, with main.py and make_hull.py, 28 Nov)
   In short: the files of Stages 1 to 3 are not touched. Stage 4 is added as two new files; inputs.py gets new blocks
   at its end; main.py is adapted to run Stage 4 and to try four versions of every ship. In inputs.py and main.py every

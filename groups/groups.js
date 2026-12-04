@@ -16,9 +16,9 @@ var SP_RESOURCES = [
     items: [
       { k: "1 · Download", t: "Project folder · hold_capacity (zip)", file: "groups/common/hold_capacity.zip?v=20261128-2020", note: "unzip and run python main.py", released: true },
       { k: "or · By hand", t: "README · build and run it by hand", file: "groups/common/hold_capacity/README.txt?v=20261128-2020", note: "file by file", released: true },
-      { k: "2 · Stage 4", t: "Code · stage4.py, the stability check (GM, ballast tanks)", file: "groups/common/stages1to4/stage4.py?v=20261204-1100", note: "read it", released: true },
-      { k: "3 · Download", t: "Project folder, Stages 1 to 4 · Stages1to4.zip", file: "groups/common/Stages1to4.zip?v=20261204-1100", note: "unzip and run python main.py", released: true },
-      { k: "4 · Read", t: "README · what changed from the Stages 1-3 release, how the ballast tanks are made, and how to build it by hand", file: "groups/common/stages1to4/README.txt?v=20261204-1100", note: "read it first", released: true }
+      { k: "2 · Stage 4", t: "Code · stage4.py, the stability check (GM, ballast tanks)", file: "groups/common/stages1to4/stage4.py?v=20261204-1945", note: "read it", released: true },
+      { k: "3 · Download", t: "Project folder, Stages 1 to 4 · Stages1to4.zip", file: "groups/common/Stages1to4.zip?v=20261204-1945", note: "unzip and run python main.py", released: true },
+      { k: "4 · Read", t: "README · what changed from the Stages 1-3 release, how the ballast tanks are made, and how to build it by hand", file: "groups/common/stages1to4/README.txt?v=20261204-1945", note: "read it first", released: true }
     ] },
   { id: "lackenby", t: "Lackenby Shift and Stretch",
     x: "Reshaping a parent hull to a new CP and LCB, then scaling it. Prepares Demo 8 and D8.",

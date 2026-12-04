@@ -85,6 +85,7 @@ VCG_BOX = 0.45         # centre of gravity of a container, share of its height a
 KG_LNG = 0.60          # LNG tanks aft, share of D (ASSUMED: type C tanks over the tank top)
 KG_STORES = 0.60       # water, stores, crew, share of D (ASSUMED)
 ARRIVAL = 0.10         # share of fuel and stores left at arrival
+GM0_IS = 0.15          # m, IS Code minimum initial GM, checked in the two BALLAST conditions (information only)   # ADDED (update 2)
 FS_L, RHO_GO = 10.0, 0.85   # one slack gas-oil double-bottom tank each side at arrival: length (m), density (t/m3)
 TANK_NET = 0.97        # share of a ballast tank's moulded volume that holds water (frames, girders) (ASSUMED)
 RHO_BW = 1.025         # t/m3, sea water ballast

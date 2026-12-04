@@ -9,9 +9,11 @@ WHAT IT DOES (Papanikolaou 2026, sections 2.15.2 and 2.18; the stability present
     1. KM    from the hull of make_hull.py (its own KB + BM); the approximate formulas only as a check
     2. KG    sum of W z / sum of W: light ship by groups (shares of D_S), containers tier by tier (bottom up, the
              centre at VCG_BOX of the container height), LNG, gas oil and stores at their tank heights
-    3. GM  = KM - KG - free surface, in two loading conditions:
-             DEPARTURE  all the fuel and stores, tanks full (no free surface)
-             ARRIVAL    ARRIVAL share of them left, one slack gas-oil tank each side (free surface)
+    3. GM  = KM - KG - free surface, in two loading conditions, which DECIDE:
+             DEPARTURE  full load: all the containers, all the fuel and stores, tanks full (no free surface)
+             ARRIVAL    full load: ARRIVAL share of the fuel and stores left, one slack gas-oil tank each side
+       and, for completeness, two BALLAST conditions, INFORMATION ONLY (they never reject a ship):   # ADDED (update 2)
+             BALLAST DEPARTURE / ARRIVAL   no containers, all the ballast tank pairs full; checked GM >= GM0_IS
     4. CHECK GM >= GM_MIN in both. If short: fill the BALLAST TANK PAIRS one at a time, in their order (make_tanks:
              lowest first, from the middle of the ship outwards), always full, until GM >= GM_MIN in both
     5. WAYS OUT when ballast cannot do it: containers off the top (keep_draught), or a wider ship (rows_for)
@@ -24,7 +26,7 @@ from math import ceil, sqrt
 import inputs as I
 from stage1 import L_AP, L_ER
 from stage2 import rows_in_hold, rows_on_deck, tiers_visible
-from make_hull import hull_y
+from make_hull import hull_y, hydrostatics          # hydrostatics: ADDED (update 2), for the ballast conditions
 
 
 # ==== 1. KM =========================================================================================================
@@ -133,6 +135,34 @@ def both(ship, hull, hold_t, deck_t, ballast=(), boxes_off=0):
             condition(ship, hull, hold_t, deck_t, ballast, I.ARRIVAL, boxes_off))
 
 
+# ==== 3b. THE BALLAST CONDITIONS (information only) =================================================== ADDED (update 2)
+def at_draught(hull, Delta):
+    """Draught and KM of the hull for a displacement far from its own (the ship in ballast is much lighter):
+    1.030 x volume (as in Stage 3), waterline by waterline of make_hull, between two waterlines by interpolation."""
+    x, y, z, L, B = hull["x"], hull["y"], hull["z"], hull["L"], hull["B"]
+    prev = None
+    for T in z[z > 0.5]:
+        h = hydrostatics(x, y, z, L, B, T)
+        if 1.030 * h["V"] >= Delta:
+            if prev is None:
+                return T, h["KM"]
+            f = (Delta - 1.030 * prev[1]["V"]) / (1.030 * (h["V"] - prev[1]["V"]))
+            return prev[0] + f * (T - prev[0]), prev[1]["KM"] + f * (h["KM"] - prev[1]["KM"])
+        prev = (T, h)
+    return float("nan"), float("nan")
+
+
+def in_ballast(ship, hull, hold_t, deck_t, tanks):
+    """The two BALLAST conditions: no containers, all the tank pairs full, the fuel and stores at departure and arrival.
+    The ship is far lighter than loaded, so its draught and KM come from the hull itself (at_draught)."""
+    out = []
+    for share in (1.0, I.ARRIVAL):
+        c = condition(ship, hull, hold_t, deck_t, tanks, share, boxes_off=ship["N_H"] + ship["N_D"])
+        T, KM = at_draught(hull, c["Delta"])
+        out.append(dict(c, T=T, KM=KM, GM=KM - c["KG"] - c["FS"], ok=KM - c["KG"] - c["FS"] >= I.GM0_IS))
+    return out
+
+
 # ==== 4. THE BALLAST TANKS ==========================================================================================
 def make_tanks(ship, hull):
     """The ballast tank pairs (port + starboard), made from the hull. Under and beside each hold (2 bays):
@@ -185,6 +215,7 @@ def check(ship, hull, verbose=True):
               ballast_in=ship.get("ballast", 0.0), ok=n_need == 0, fits=n_need is not None,
               KM_hull=h["KM"], KB_f=KB_f, BM_f=BM_f, dB_share=beam_for(worst["GM"], worst["KG"], KB_f),
               unplaced=max(0, ship["N_H"] + ship["N_D"] - dep0["boxes"]))
+    s4["bal_dep"], s4["bal_arr"] = in_ballast(ship, hull, hold_t, deck_t, tanks)        # ADDED (update 2): information
     if verbose:
         report(ship, hull, s4)
     return s4
@@ -240,6 +271,10 @@ def report(ship, hull, s4):
     print("         ballast tanks, in filling order: " + ";  ".join(f"{t['name']} {t['mass']:.0f} t" for t in tk))
     if s4["unplaced"]:
         print(f"         {s4['unplaced']} containers have no slot: left ashore in this check")
+    for name, c in (("ballast departure", s4["bal_dep"]), ("ballast arrival", s4["bal_arr"])):     # ADDED (update 2)
+        print(f"         {name:<18} {c['Delta']:8.0f} t  T {c['T']:5.2f}  KM {c['KM']:5.2f}  KG {c['KG']:5.2f}  "
+              f"FS {c['FS']:4.2f}  GM {c['GM']:5.2f} m  " + ("OK" if c["ok"] else f"below {I.GM0_IS:.2f} m")
+              + "   (no containers, all tanks full: information only)")
     gm = min(dep["GM"], arr["GM"])
     if s4["ok"]:
         print(f"         GM >= {I.GM_MIN:.2f} m in both conditions: STABLE, no ballast")

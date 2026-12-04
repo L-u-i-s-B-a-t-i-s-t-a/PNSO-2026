@@ -230,7 +230,9 @@ if __name__ == "__main__":
     # ==== TABLE 2: Stage 4 ==========================================================================================
     print(LINE)
     print(f"STAGE 4: STABILITY AND FREEBOARD (GM_MIN {I.GM_MIN:.2f} m, ballast mode {I.BALLAST_MODE})")
-    print("  r t  s_H   rows tiers    B      D  GM0[m]  ballast      T  T_max   power  GM[m]  status")
+    print("  r t  s_H   rows tiers    B      D  GM0[m]  ballast      T  T_max   power  GM[m]  GMb[m]  Tb[m]  status")
+    # GMb, Tb: the two BALLAST conditions (no containers, all tanks full), the lower GM and the departure draught:
+    # information only, they never reject a ship                                              ADDED (update 2)
     ok = []
     for q in closed:
         r = q["r"]
@@ -240,7 +242,8 @@ if __name__ == "__main__":
             gm = min(r["fall"]["dep_keep"]["GM"], r["fall"]["arr_keep"]["GM"])
         tmax = f"{r['fb']['T_max']:6.2f}" if r["fb"] and r["status"] != "REJECTED" else "     -"
         print(f"  {q['ar']} {q['at']}  {q['s_H']:.3f} {s['n_R']:4d} {s['n_T']:2d}+{s['n_TD']:<2d} {s['B']:6.2f} {s['D']:6.2f} "
-              f"{q['gm0']:7.2f} {s['ballast']:8.0f} {s['T']:6.2f} {tmax} {s['P']:7.0f} {gm:6.2f}  {r['status']}"
+              f"{q['gm0']:7.2f} {s['ballast']:8.0f} {s['T']:6.2f} {tmax} {s['P']:7.0f} {gm:6.2f} "
+              f"{min(s4['bal_dep']['GM'], s4['bal_arr']['GM']):7.2f} {s4['bal_dep']['T']:6.2f}  {r['status']}"
               + (f" ({r['why']})" if r["why"] else "") + (f"  = {q['same']}" if q["same"] else ""))
         if r["status"] == "KEEP_DRAUGHT":
             fa = r["fall"]
