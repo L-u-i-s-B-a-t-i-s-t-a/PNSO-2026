@@ -12,13 +12,13 @@ var PROJECT_REFS = [
 // SP_RESOURCES: tools and resources for all groups, shown in the Groups section (Tools and resources) only; hidden: true keeps an entry off the site; stamp: "..." writes a stamp across its items, which stay clickable.
 var SP_RESOURCES = [
   { id: "skeleton", t: "Project Skeleton (Baseline A)",
-    x: "A ready-to-run start for your design program, set to the Baseline A brief. Run main.py first, then make it your ship. Items 2 to 4 add Stage 4, the stability check: the Stages 1-3 files are unchanged, inputs.py gets new blocks, main.py adds the stability loop and tries 40 candidate ships (see the README).",
+    x: "A ready-to-run start for your design program, set to the Baseline A brief. Run main.py first, then make it your ship. Items 2 to 4: version 5.0, the whole Baseline A program, with Baseline A frozen in baseline_A.json (see the README).",
     items: [
       { k: "1 · Download", t: "Project folder · hold_capacity (zip)", file: "groups/common/hold_capacity.zip?v=20261128-2020", note: "unzip and run python main.py", released: true },
       { k: "or · By hand", t: "README · build and run it by hand", file: "groups/common/hold_capacity/README.txt?v=20261128-2020", note: "file by file", released: true },
-      { k: "2 · Stage 4", t: "Code · stage4.py, the stability check (GM, ballast tanks)", file: "groups/common/stages1to4/stage4.py?v=20261204-1945", note: "read it", released: true },
-      { k: "3 · Download", t: "Project folder, Stages 1 to 4 · Stages1to4.zip", file: "groups/common/Stages1to4.zip?v=20261204-1945", note: "unzip and run python main.py", released: true },
-      { k: "4 · Read", t: "README · what changed from the Stages 1-3 release, how the ballast tanks are made, and how to build it by hand", file: "groups/common/stages1to4/README.txt?v=20261204-1945", note: "read it first", released: true }
+      { k: "2 · Download", t: "Project folder v5.0 · Stages1to4_v5.0.zip", file: "groups/common/Stages1to4_v5.0.zip?v=20261205-v50", note: "unzip and run python main.py", released: true },
+      { k: "3 · Read", t: "README v5.0 · how to build, run and check it", file: "groups/common/stages1to4_v5.0/README.txt?v=20261205-v50", note: "read it first", released: true },
+      { k: "4 · Read", t: "CHANGELOG · what changed since v4.3", file: "groups/common/stages1to4_v5.0/CHANGELOG.txt?v=20261205-v50", note: "release notes", released: true }
     ] },
   { id: "lackenby", t: "Lackenby Shift and Stretch",
     x: "Reshaping a parent hull to a new CP and LCB, then scaling it. Prepares Demo 8 and D8.",
