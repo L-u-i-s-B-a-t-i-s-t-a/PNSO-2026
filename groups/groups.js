@@ -144,16 +144,16 @@ var GROUPS = {
         "fresh": true
       },
       {
-        "t": "SP01 Longitudinal Strength, program v1.0 (zip)",
-        "x": "SP01 on Baseline B by the BV rules NR467 (July 2026) and NR615. Needs Python 3.12. Unzip, open the folder baseline_B and double-click RUN_SP01_Windows.bat (Mac: RUN_SP01_Mac.command); about 1 minute later your draft report D9_SP01 opens, with the method, the rules used and your tasks. Then design your own midship section in specializations/my_section.xlsx and run again: every member you give is checked. Read the README first",
-        "file": "groups/G1/Baseline_B_SP01_v1.0.zip?v=20261208-sp01b",
+        "t": "SP01 Longitudinal Strength, program v1.1 (zip)",
+        "x": "SP01 on Baseline B by the BV rules NR467 (July 2026) and NR615. Needs Python 3.12. Unzip, open the folder baseline_B and double-click RUN_SP01_Windows.bat (Mac: RUN_SP01_Mac.command); about 1 minute later your draft report D9_SP01 opens, with the method, the rules used and your tasks. Then design your own midship section in specializations/my_section.xlsx and run again: every member you give is checked. Read the README first. v1.1 (8 Dec): the permissible still-water moment and shear force are drawn over the cargo length only (engine-room to collision bulkhead), and all four conditions are visible in the plot; the results are otherwise unchanged",
+        "file": "groups/G1/Baseline_B_SP01_v1.1.zip?v=20261208-sp01c",
         "released": true,
         "fresh": true
       },
       {
         "t": "SP01 program, README (how to run it)",
         "x": "the five steps: Python 3.12, double-click, your results, your section in my_section.xlsx, your spacings and steels in my_inputs.py",
-        "file": "groups/G1/Baseline_B_SP01_v1.0_README.txt?v=20261208-sp01",
+        "file": "groups/G1/Baseline_B_SP01_v1.1_README.txt?v=20261208-sp01c",
         "released": true,
         "fresh": true
       }
