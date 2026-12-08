@@ -217,6 +217,20 @@ var GROUPS = {
         "x": "the one-page A4 datasheet of your ship, part of D10",
         "file": "groups/G3/0.4_Datasheet_Template_G3.pdf",
         "released": false
+      },
+      {
+        "t": "SP01 Longitudinal Strength, program v1.0 (zip)",
+        "x": "SP01 on Baseline A by the BV rules NR467 (July 2026) and NR615. Runs on Python 3.10 to 3.14. First set the double bottom h_DB = B/20 in inputs.py (our email of 8 Dec). Unzip and copy the folder specializations into your program folder hold_capacity, beside main.py; then double-click RUN_SP01_Windows.bat (Mac: open run_sp01.py with IDLE and press F5). About 2 minutes later your draft report D9_SP01 opens, with the method, the rules used and your tasks. Then design your own midship section in specializations/my_section.xlsx (plates strake by strake, bulb flats HP) and run again: every member you give is checked. Read the README first",
+        "file": "groups/G3/Baseline_A_SP01_v1.0.zip?v=20261208-sp01a",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP01 program, README (how to run it)",
+        "x": "the seven steps: Python, the double bottom, where to put the folder, how to run it, your results, your section in my_section.xlsx, your spacings and steels in my_inputs.py",
+        "file": "groups/G3/Baseline_A_SP01_v1.0_README.txt?v=20261208-sp01a",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": []
@@ -271,6 +285,20 @@ var GROUPS = {
         "x": "the one-page A4 datasheet of your ship, part of D10",
         "file": "groups/G5/0.4_Datasheet_Template_G5.pdf",
         "released": false
+      },
+      {
+        "t": "SP01 Longitudinal Strength, program v1.0 (zip)",
+        "x": "SP01 on Baseline A by the BV rules NR467 (July 2026) and NR615. Runs on Python 3.10 to 3.14. First set the double bottom h_DB = B/20 in inputs.py (our email of 8 Dec). Unzip and copy the folder specializations into your program folder hold_capacity, beside main.py; then double-click RUN_SP01_Windows.bat (Mac: open run_sp01.py with IDLE and press F5). About 2 minutes later your draft report D9_SP01 opens, with the method, the rules used and your tasks. Then design your own midship section in specializations/my_section.xlsx (plates strake by strake, bulb flats HP) and run again: every member you give is checked. Read the README first",
+        "file": "groups/G5/Baseline_A_SP01_v1.0.zip?v=20261208-sp01a",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP01 program, README (how to run it)",
+        "x": "the seven steps: Python, the double bottom, where to put the folder, how to run it, your results, your section in my_section.xlsx, your spacings and steels in my_inputs.py",
+        "file": "groups/G5/Baseline_A_SP01_v1.0_README.txt?v=20261208-sp01a",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": []

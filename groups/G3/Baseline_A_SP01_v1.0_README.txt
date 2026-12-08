@@ -1,0 +1,42 @@
+SP01 LONGITUDINAL STRENGTH ON BASELINE A: HOW TO RUN IT
+Ship and Ocean Systems Design 2026 · T. Santos, L. Batista
+
+SP01 runs on YOUR program folder (hold_capacity, from Stages1to4_v5.1.zip): it reads your inputs.py and your
+baseline_A.json, so it checks the ship your program gives.
+
+1. Python, once: any of 3.10, 3.11, 3.12, 3.13 or 3.14 (if you already have one of them, use it), from
+   https://www.python.org/downloads/ (Windows: on the first screen of the installer, tick "Add python.exe to PATH").
+
+2. The double bottom, once (as in our email of 8 December): in hold_capacity/inputs.py, line 29, change h_DB from
+   0.8 to B/20 of your ship (1.35 for Baseline A), save, and run python report.py again (about 16 minutes).
+   SP01 stops with a message if h_DB is below B/20.
+
+3. Unzip this file and copy the folder "specializations" INTO your folder hold_capacity, beside main.py.
+
+4. Run SP01, in the folder hold_capacity/specializations:
+       Windows:   double-click RUN_SP01_Windows.bat
+                  (if Windows says "protected your PC": More info, then Run anyway)
+       Mac:       right-click run_sp01.py > Open With > IDLE, then press F5 (or menu Run > Run Module)
+                  (IDLE comes with Python; this also works on Windows if the double-click does not)
+   The first run installs numpy, scipy, matplotlib, python-docx and openpyxl (internet needed, once only).
+   SP01 then runs for about 2 minutes and opens your draft report.
+   If nothing works: open a terminal in that folder and type   python run_sp01.py   (Mac: python3 run_sp01.py)
+
+5. Your results are in hold_capacity/specializations/results/
+       D9_SP01_draft.docx     the draft of your SP01 chapter, with the gaps for you to fill
+       SP01_*.csv             every table (open with Excel)
+       fig_SP01_*.png         the figures, among them the midship section and the stress at every point
+       SP01_assumed.csv       every input marked ASSUMED, with why
+
+6. Your own section: open specializations/my_section.xlsx in Excel. The grey columns are the program's section; in
+   the yellow columns put your own values (blank = the program's value):
+       sheet "plates":         your plate thickness in mm, strake by strake (plates of at most 12 x 3 m)
+       sheet "longitudinals":  a bulb flat: web height and thickness only (e.g. 220 and 10 for HP 220 x 10);
+                               a T-bar: all four (web height and thickness, flange breadth and thickness)
+   Save, CLOSE Excel, and double-click again: each of your members is checked (PASS or FAIL, and why) in the draft.
+
+7. Spacings and steels: open specializations/my_inputs.py with a text editor (Notepad, TextEdit), remove the # in
+   front of the line you change, put your value, save, and double-click again.
+
+If something goes wrong, the window says what happened: send us a screenshot of it.
+Do not move or rename the files in specializations/.
