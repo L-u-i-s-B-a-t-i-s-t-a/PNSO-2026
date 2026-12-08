@@ -146,7 +146,7 @@ var GROUPS = {
       {
         "t": "SP01 Longitudinal Strength, program v1.0 (zip)",
         "x": "SP01 on Baseline B by the BV rules NR467 (July 2026) and NR615. Needs Python 3.12. Unzip, open the folder baseline_B and double-click RUN_SP01_Windows.bat (Mac: RUN_SP01_Mac.command); about 1 minute later your draft report D9_SP01 opens, with the method, the rules used and your tasks. Then design your own midship section in specializations/my_section.xlsx and run again: every member you give is checked. Read the README first",
-        "file": "groups/G1/Baseline_B_SP01_v1.0.zip?v=20261208-sp01",
+        "file": "groups/G1/Baseline_B_SP01_v1.0.zip?v=20261208-sp01b",
         "released": true,
         "fresh": true
       },
