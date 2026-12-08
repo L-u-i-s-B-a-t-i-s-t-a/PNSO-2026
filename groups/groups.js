@@ -107,6 +107,27 @@ var GROUPS = {
         "file": "groups/G1/Baseline_B_First_Approach_Feeder_TS_2511.xlsx",
         "released": true,
         "fresh": true
+      },
+      {
+        "t": "Baseline B program, version B1.1 · Baseline_B_v1.1.zip",
+        "x": "the whole Baseline B program, built on the Baseline A program (Stages1to4 v5.1): the same files, loop and design(x), with your ship: the battery stack amidships, two centreline cranes, deck bays over the machinery space, the azimuth thrusters at the transom. Stages 1 to 4, the week, costs and rules, the D6 choice of the least battery that completes both loops in one week, and Baseline B frozen in baseline_B.json. Unzip and run python main.py; read the README first",
+        "file": "groups/G1/Baseline_B_v1.1.zip?v=20261208-b11",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "README B1.1 · how to read, build, run and check the Baseline B program",
+        "x": "the files, the arrangement the program builds, the order to read the code, the findings to read before using the numbers, Baseline B, and the by-hand route file by file (every file is also in groups/G1/baseline_B_v1.1/)",
+        "file": "groups/G1/baseline_B_v1.1/README.txt?v=20261208-b11",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "CHANGELOG B1.1 · what is different from Baseline A",
+        "x": "release notes: file by file, what changed from the Baseline A program, and the results",
+        "file": "groups/G1/baseline_B_v1.1/CHANGELOG.txt?v=20261208-b11",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": [
