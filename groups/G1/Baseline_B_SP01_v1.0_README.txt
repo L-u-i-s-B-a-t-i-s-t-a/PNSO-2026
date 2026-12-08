@@ -1,0 +1,28 @@
+SP01 LONGITUDINAL STRENGTH ON BASELINE B: HOW TO RUN IT
+Ship and Ocean Systems Design 2026 · T. Santos, L. Batista · group 1
+
+1. Python 3.12, once: https://www.python.org/downloads/ (Windows: on the first screen of the installer, tick
+   "Add python.exe to PATH").
+
+2. Unzip this file, open the folder baseline_B and double-click:
+       Windows:   RUN_SP01_Windows.bat
+       Mac:       RUN_SP01_Mac.command        (the first time: right-click it, then Open, then Open again)
+   The first run installs numpy, scipy, matplotlib, python-docx and openpyxl (internet needed, once only).
+   SP01 then runs for about 1 minute and opens your draft report.
+
+3. Your results are in baseline_B/specializations/results/
+       D9_SP01_draft.docx     the draft of your SP01 chapter, with the gaps for you to fill
+       SP01_*.csv             every table (open with Excel)
+       fig_SP01_*.png         the figures, among them the midship section
+       SP01_assumed.csv       every input marked ASSUMED, with why
+
+4. Your own section: open baseline_B/specializations/my_section.xlsx in Excel. The grey columns are the program's
+   section; in the yellow columns put your own plate thicknesses (sheet "plates") and profiles (sheet
+   "longitudinals": web height and thickness, flange breadth and thickness, in mm). Blank = the program's value.
+   Save, CLOSE Excel, and double-click again: each of your members is checked (PASS or FAIL, and why) in the draft.
+
+5. Spacings and steels: open baseline_B/specializations/my_inputs.py with a text editor (Notepad, TextEdit), remove
+   the # in front of the line you change, put your value, save, and double-click again.
+
+If something goes wrong, the window says what happened: send us a screenshot of it.
+Do not move or rename the files in baseline_B/specializations/.
