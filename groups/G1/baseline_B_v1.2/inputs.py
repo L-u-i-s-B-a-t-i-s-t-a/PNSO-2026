@@ -2,7 +2,7 @@
 THE ARRANGEMENT: the battery set stacked amidships in an open-top hold, from the tank top to BATT_DECK_TIERS above the
 deck; TWO cranes on the centreline on transverse foundations: the aft one at the forward end of the machinery space,
 the forward one in a gap just forward of the battery stack; cargo on deck over the machinery space (N_MR_DECK_BAYS);
-the azimuth thruster room at the transom, its deck kept free.
+the azimuth thruster room at the transom, with the aft deck bay partly over it.
 
 This is the only file you need to change for your own ship. main.py, the stage files and the other modules read it.
 
@@ -36,9 +36,12 @@ N_TD_MAX = 2           # most deck tiers (GA: two; lashing and the GM)
 # ==== STAGE 1. B. THE ENDS OF THE SHIP (m), from the GA ==============================================================
 # Aft block: the azimuth thruster room at the transom + the machinery space (motors, converters, switchboards). Deck
 # bays of cargo stand over the machinery space (N_MR_DECK_BAYS); the aft crane's foundation closes it forward.
-L_AP_m = 3.6           # aft peak: the AZIMUTH THRUSTER ROOM at the transom (GA: bulkhead 3.6 m from the AP). Its deck
-                       # is kept free of containers: the stern mooring station and the hatches to lift the azimuth
-                       # units out (ASSUMED; check the thruster maker's removal envelope)
+L_AP_m = 3.6           # aft peak: the AZIMUTH THRUSTER ROOM at the transom (GA: bulkhead 3.6 m from the AP)
+MR_DECK_OVER_AP = True # True: the aft deck bay may stand over the thruster room, up to AFT_CLEAR from the AP (the
+                       # arrangement of Baseline B: a shorter ship). The thrusters are then lifted out through hatches
+                       # under that bay, with its containers off; the stern mooring station is beside and under it.
+                       # False: the thruster-room deck is kept free and the machinery space is longer
+AFT_CLEAR = 0.3        # m kept clear forward of the AP for the stern rail (ASSUMED)
 L_MR_MIN = 12.6        # machinery space, least length (GA: 3.6 to 16.2 m)
 L_CRANE_m = 3.5        # m, the gap a centreline crane foundation takes along the ship (transverse girder) (ASSUMED)
 # Forward block: auxiliary machinery space (gensets and bow thruster) and the fore peak, under the forward house
@@ -190,8 +193,8 @@ BATT_BH = 0.6          # m, the extra watertight (A-60) bulkhead that closes the
 BATT_DECK_TIERS = 2    # battery tiers above the hold tiers, in open-top cell guides above the deck
 BATT_AFT_BAYS = None   # cargo bays aft of the battery stack (even); None: half the holds, rounded up
 N_MR_DECK_BAYS = 2     # deck bays of cargo over the machinery space, on raised covers, between the aft crane's
-                       # foundation and the thruster room's bulkhead; the machinery space is made long enough for them
-                       # (a design variable of optimize.py: MR_BAYS_RANGE)
+                       # foundation and AFT_CLEAR (or the thruster room's bulkhead); the machinery space is made long
+                       # enough for them (a design variable of optimize.py: MR_BAYS_RANGE)
 VCG_BAT = 0.45         # centre of gravity of a battery container, share of its height (ASSUMED)
 KW_BAT_AUX = 1.5       # kW per battery container: cooling, HVAC, battery management (ASSUMED)
 
@@ -396,7 +399,8 @@ PORT_T_MAX = {p: None for p in PORT_POS}
 V_OP_RANGE = [7.0, 7.5, 8.0, 8.5, 8.75, 9.0, 9.5, 10.0]   # kn, the operating speeds tried
 H_CO_RANGE = [1.0, 1.6, 2.0]                         # m, the coaming heights tried (they set D)
 OPT_SHARES = [0.25]    # the share of the sweep (s_H moves nothing in Baseline B: Stage 2 sets the bays)
-MR_BAYS_RANGE = [1, 2]       # deck bays over the machinery space (the machinery space grows to take them)
+MR_BAYS_RANGE = [2]          # deck bays over the machinery space: 2, the chosen arrangement of Baseline B ([1, 2] to
+                             # let D6 choose; with 1 the ship is 0.7 m shorter and carries 14 TEU less on deck)
 BATT_AFT_RANGE = [4, 6]   # cargo bays aft of the battery stack (the position of the stack)
 HM_RANGE = {"Fn": (0.0, 0.30), "C_P": (0.55, 0.75), "L/B": (5.0, 7.5), "B/T": (2.4, 4.0)}   # Holtrop-Mennen's data
                        # (ASSUMED as general cargo ships; to check in Holtrop 1984): information, not a constraint

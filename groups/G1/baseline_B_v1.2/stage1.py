@@ -7,7 +7,8 @@
 What differs from Baseline A (Hold_Capacity_B_Stages_1_2_3.py, the first student program):
   * rows and tiers are CHOSEN (N_ROWS, N_TIERS + the versions add_row, add_tier): the statistics of the manual are for
     ships of 300 TEU and more, and are printed as a comparison only
-  * the aft block is the azimuth thruster room at the transom and the machinery space, with deck bays of cargo over it
+  * the aft block is the azimuth thruster room at the transom and the machinery space, with deck bays of cargo over
+    them (MR_DECK_OVER_AP)
     (N_MR_DECK_BAYS) and the aft crane's foundation at its forward end
   * the battery stack is an open-top hold in the middle of the cargo length, between two cargo blocks, with the forward
     crane's foundation just forward of it: L = aft block + cargo bays + battery block + forward block
@@ -58,7 +59,8 @@ def batt_x(n_B, L):
 
 def mr_deck_x(L):
     """x (aft ends) of the deck bays over the machinery space, from the aft crane's foundation (L_CRANE_m at the
-    forward end of the machinery space) aft; never over the thruster room (L_ER makes room for them)."""
+    forward end of the machinery space) aft; over the thruster room too if MR_DECK_OVER_AP (L_ER makes room for
+    them)."""
     return [L_AP(L) + L_ER(L) - I.L_CRANE_m - (j + 1) * I.bay for j in range(I.N_MR_DECK_BAYS)]
 
 
@@ -82,8 +84,10 @@ def L_AP(L):
 
 def L_ER(L):
     """Machinery space, m (the name L_ER is kept from Baseline A): the least machinery space, or longer if the deck
-    bays over it and the aft crane's foundation need it."""
-    return max(I.L_MR_MIN, I.N_MR_DECK_BAYS * I.bay + I.L_CRANE_m)
+    bays over it and the aft crane's foundation need it; with MR_DECK_OVER_AP the bays may also use the thruster
+    room's deck, up to AFT_CLEAR from the AP."""
+    over_ap = I.L_AP_m - I.AFT_CLEAR if I.MR_DECK_OVER_AP else 0.0
+    return max(I.L_MR_MIN, I.N_MR_DECK_BAYS * I.bay + I.L_CRANE_m - over_ap)
 
 
 def L_FP(L):

@@ -1,6 +1,14 @@
 CHANGELOG, Baseline B program
 Ship and Ocean Systems Design 2026 · T. Santos, L. Batista · Baseline B (group 1)
 
+B1.2 (8 Dec 2026), replaces B1.1: two deck bays aft
+  The arrangement chosen for Baseline B: TWO deck bays of cargo over the machinery space, the aft one partly over the
+  thruster room (new inputs MR_DECK_OVER_AP = True and AFT_CLEAR = 0.3 m; stage1.L_ER). MR_BAYS_RANGE = [2]: D6 keeps
+  this arrangement (192 candidates). Files changed: inputs.py, stage1.py, optimize.py (docstring), report.py (version),
+  README.txt; checks/reference_B1.2.txt replaces reference_B1.1.txt.
+  Results moved: L 86.0 -> 86.7 m, 148 -> 162 slots (deck 94 -> 108), 26 battery containers (same), V_OP 8.0 kn
+  (same), RFR 1,064 -> 1,065 EUR/TEU, trim at departure 1.3 -> 1.8 m by the stern.
+
 B1.1 (8 Dec 2026), first release to the group
   Built on the Baseline A program (Stages1to4 v5.1): the same files, the same loop, the same design(x), the same D6,
   report.py and frozen baseline (baseline_B.json, read through baseline.py). It replaces, as the program of the

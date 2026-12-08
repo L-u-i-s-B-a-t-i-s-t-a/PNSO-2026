@@ -1,4 +1,4 @@
-BASELINE B PROGRAM (B1.1), AZORES FEEDER: HOW TO READ IT, BUILD IT, RUN IT AND CHECK IT
+BASELINE B PROGRAM (B1.2), AZORES FEEDER: HOW TO READ IT, BUILD IT, RUN IT AND CHECK IT
 Ship and Ocean Systems Design 2026 · T. Santos, L. Batista · Baseline B (group 1)
 
 This is the Baseline A program (Stages1to4 v5.1) made for Baseline B: the same files, the same loop, the same
@@ -28,24 +28,25 @@ it. main.py needs only numpy; report.py also needs matplotlib for the figures: p
         KCS_offsets.csv    the parent hull, read by make_hull.py
         economics.py       the week, tonnage, building cost, electricity, battery sets, RFR and NPV
         compliance.py      why EEDI, CII, ETS and FuelEU do not apply; energy per TEU-nm; ECA; draught at each call
-        optimize.py        D6: the least battery that completes both loops in one week (384 candidates)
+        optimize.py        D6: the least battery that completes both loops in one week (192 candidates)
         review.py          hydrostatics, GZ to 10 deg, tanks, weights and trim, the electric load
-        report.py          D6, then Baseline B written out: results/ and baseline_B.json (about 15 min)
+        report.py          D6, then Baseline B written out: results/ and baseline_B.json (about 9 min)
         baseline.py        the read-only door to baseline_B.json; variant() for a study
         baseline_B.json    Baseline B, frozen (written by report.py; in the zip)
         CHANGELOG.txt      what changed in each release, and whether the results moved
         checks/
             check_baseline.py    runs main.py and compares it with the reference run
-            reference_B1.1.txt   what main.py prints with the defaults, as published
+            reference_B1.2.txt   what main.py prints with the defaults, as published
 
 WHAT CHANGED: see CHANGELOG.txt.
 
 
 THE ARRANGEMENT THE PROGRAM BUILDS (from aft to forward)
-  Azimuth thruster room at the transom (L_AP_m): its deck is kept free of containers, for the stern mooring station
-      and the hatches to lift the thrusters out.
-  Machinery space (L_ER): motors, converters, switchboards; N_MR_DECK_BAYS deck bays of cargo stand over it, on raised
-      covers. Its forward end is the foundation of the AFT CRANE, on the centreline (a gap of L_CRANE_m).
+  Azimuth thruster room at the transom (L_AP_m) and machinery space (L_ER): motors, converters, switchboards.
+      N_MR_DECK_BAYS = 2 deck bays of cargo stand over them, on raised covers, from AFT_CLEAR forward of the AP: the
+      aft one partly over the thruster room (MR_DECK_OVER_AP). The thrusters are lifted out through hatches under that
+      bay, with its containers off. The forward end of the machinery space is the foundation of the AFT CRANE, on the
+      centreline (a gap of L_CRANE_m).
   Cargo bays aft of the batteries (BATT_AFT_BAYS): holds of two bays, with deck tiers above.
   The BATTERY STACK amidships: an open-top hold closed by an extra bulkhead (BATT_BH), the battery containers stacked
       in cell guides from the tank top, the hold's rows and tiers + BATT_DECK_TIERS above the deck; no hatch covers.
@@ -95,7 +96,7 @@ HOW TO READ IT
                                      tonnage; building cost (nine groups); electricity; battery sets; RFR and NPV
      compliance.py  run()            why EEDI, CII, ETS and FuelEU do not apply; energy per TEU-nm; ECA; draughts
      freeboard.py   freeboard()      the ICLL type B summer freeboard against D - T
-     optimize.py    sweep(), choose()   384 candidates, the constraints and their margins (stability, capacity, the
+     optimize.py    sweep(), choose()   192 candidates, the constraints and their margins (stability, capacity, the
                                      week, crane lift, walkway, crane reach), the least battery; the battery the week
                                      costs at each speed; Pareto; the sensitivity (tornado)
      review.py                       the checks of Baseline B: hydrostatics, GZ, tanks, weights and trim, electric load
@@ -115,33 +116,37 @@ HOW TO READ IT
      - The long print lines only format what was computed above them: skip them on a first reading.
 
 
-FINDINGS TO READ BEFORE USING THE NUMBERS (B1.1)
+FINDINGS TO READ BEFORE USING THE NUMBERS (B1.2)
   1. The week is not kept at 7 kn. With the route of inputs.py (great circle x 1.10: loop 1 442 nm, loop 2 441 nm,
      transit 97 nm, 980 nm a week) and the port hours (two cranes at every call, the swap at the hubs beside the cargo
      work), a cycle at 7 kn takes 184 h. D6 therefore takes V_OP = 8.0 kn, the least speed of its grid that keeps the
      week. The route, the cargo per call and the crane rates are ASSUMED: your group measures them (STU-D1.1).
-  2. One loop + transit is a large battery: 26 containers (72.8 MWh nominal, 51.3 MWh usable, 650 t) at 8.0 kn; 23 at
+  2. One loop + transit is a large battery: 26 containers (72.8 MWh nominal, 51.4 MWh usable, 650 t) at 8.0 kn; 24 at
      7 kn.
   3. The binding constraints of Baseline B are the walkway (h_CO = 2.0 m exactly), the week (+1.2 %) and the crane
-     reach (+3.9 %). Over the 384 candidates: walkway 225 fail, crane reach 222, stability 92, the week 72.
+     reach (+3.9 %). Over the 192 candidates: walkway 108 fail, crane reach 96, stability 53, the week 34.
   4. The crane jib is ASSUMED at 21 m: the farthest stack of Baseline B is 20.2 m from its crane. Check it with the
      crane maker, with the crane masses.
   5. The ship is short and wide for Holtrop-Mennen (L/B 4.9, B/T 4.4): reported as information, not a constraint. A
      PSV-type parent hull would change the counts of the forebody.
-  6. Trim: 1.3 m by the stern at departure. Reported, not a constraint (as Baseline A); a design task.
+  6. Trim: 1.8 m by the stern at departure (the two deck bays aft add to it). Reported, not a constraint (as
+     Baseline A); a design task.
+  7. The aft deck bay stands partly over the thruster room (MR_DECK_OVER_AP): to lift a thruster out, that bay is
+     emptied and its covers opened. Check the thruster maker's removal envelope and where the stern mooring goes.
+     MR_DECK_OVER_AP = False keeps that deck free: the ship is then 3.5 m longer.
 
-THE BASELINE (baseline_B.json, D6 of B1.1)
-  x = {s_H 0.25, add_row 1, add_tier 1, h_CO 2.0 m, V_OP 8.0 kn, batt_aft 4, mr_bays 1}: 6 cargo bays (4 aft of the
-  batteries), 5 rows x 3 tiers in the hold + 2 tiers on deck, 1 deck bay over the machinery space: 148 slots
-  (54 hold, 94 deck); battery stack of 2 bays, 46 slots; cranes at 14.5 m and 57.9 m from the AP.
-  L 86.0, B 17.61, D 7.80, T 3.98 m, C_B 0.610, 3,790 t (light ship 1,803 t, deadweight 1,987 t); GM 2.02 m at
-  departure; 2 motors, 1,269 kW installed, trial 12.33 kn, top 12.72 kn; 26 battery containers; gensets 2 x 500 kWe;
-  week 160.0 h; GT 3,043; price 17.5 M EUR without the battery sets, battery sets 11.4 M EUR a year; RFR 1,064 EUR
+THE BASELINE (baseline_B.json, D6 of B1.2)
+  x = {s_H 0.25, add_row 1, add_tier 1, h_CO 2.0 m, V_OP 8.0 kn, batt_aft 4, mr_bays 2}: 6 cargo bays (4 aft of the
+  batteries), 5 rows x 3 tiers in the hold + 2 tiers on deck, 2 deck bays over the machinery space and thruster
+  room: 162 slots (54 hold, 108 deck); battery stack of 2 bays, 46 slots; cranes at 15.2 m and 58.6 m from the AP.
+  L 86.7, B 17.61, D 7.80, T 3.96 m, C_B 0.612, 3,809 t (light ship 1,821 t, deadweight 1,988 t); GM 2.03 m at
+  departure; 2 motors, 1,273 kW installed, trial 12.33 kn, top 12.72 kn; 26 battery containers; gensets 2 x 500 kWe;
+  week 160.0 h; GT 3,072; price 17.5 M EUR without the battery sets, battery sets 11.4 M EUR a year; RFR 1,065 EUR
   per TEU carried; 0.96 kWh per TEU-nm.
 
 
 WAY 1: THE ZIP (simplest)
-  1. Download Baseline_B_v1.1.zip from your group page.
+  1. Download Baseline_B_v1.2.zip from your group page.
   2. Unzip it where you keep your project work. You get the folder baseline_B with the eighteen files, the README, the
      CHANGELOG, the folder checks and baseline_B.json, Baseline B frozen (read it with baseline.py).
   3. Run main.py (see "RUN IT" below).
@@ -157,11 +162,11 @@ WAY 2: BY HAND, file by file (to see how a project is put together)
        Careful on Windows: Notepad may save "main.py.txt". Show the file extensions, or use VS Code or Spyder.
   3. Fill each file: open its address below in the browser (it shows as plain text), select all, copy, paste into
        your empty file, save. The addresses all start with
-           https://raw.githubusercontent.com/L-u-i-s-B-a-t-i-s-t-a/PNSO-2026/main/groups/G1/baseline_B_v1.1/
+           https://raw.githubusercontent.com/L-u-i-s-B-a-t-i-s-t-a/PNSO-2026/main/groups/G1/baseline_B_v1.2/
        and end with the file name. make_hull.py and KCS_offsets.csv are long: SAVE them from the same addresses
        (right click > Save as, keep the name), do not copy and paste them. Save baseline_B.json the same way.
   4. Optional, to check your copy: make a folder checks inside baseline_B and save into it, from the same addresses
-       with checks/ before the name, check_baseline.py and reference_B1.1.txt (see CHECK YOUR COPY).
+       with checks/ before the name, check_baseline.py and reference_B1.2.txt (see CHECK YOUR COPY).
 
   Build it in the order of the imports, and test as you go (every stage file also runs alone):
        inputs.py                      (nothing to run: only numbers)
@@ -177,9 +182,9 @@ WAY 2: BY HAND, file by file (to see how a project is put together)
        economics.py   -> python economics.py       the same ship, closed, then its economics
        compliance.py  -> python compliance.py      the same ship, closed, then its compliance
        main.py        -> python main.py            everything, in rounds
-       optimize.py    -> python optimize.py        D6: 384 candidates, the choice of Baseline B (about 13 min)
+       optimize.py    -> python optimize.py        D6: 192 candidates, the choice of Baseline B (about 7 min)
        review.py      -> python review.py          Baseline B: hull, GZ, tanks, weights, trim, electric
-       report.py      -> python report.py          D6 and every result file of Baseline B (about 15 min; needs
+       report.py      -> python report.py          D6 and every result file of Baseline B (about 9 min; needs
                                                    matplotlib for the figures)
        baseline.py    -> python baseline.py        checks baseline_B.json and prints its datasheet
 
@@ -198,7 +203,7 @@ RUN IT
 
 CHECK YOUR COPY (checks/check_baseline.py)
   python checks/check_baseline.py     (from the folder baseline_B)
-  It runs main.py and compares what it prints with checks/reference_B1.1.txt, the run as published.
+  It runs main.py and compares what it prints with checks/reference_B1.2.txt, the run as published.
     PASS                  identical, character for character: your copy is complete and unchanged
     PASS by number        only rounding: numbers moved by one unit of their last printed digit (another machine)
     FAIL                  the results differ: it lists the numbers that moved, with the relative difference
@@ -207,7 +212,7 @@ CHECK YOUR COPY (checks/check_baseline.py)
 
 
 RESULTS AND THE FROZEN BASELINE (report.py, baseline.py)
-  python report.py      runs D6 (384 candidates), closes the chosen Baseline B and writes, in the folder results/,
+  python report.py      runs D6 (192 candidates), closes the chosen Baseline B and writes, in the folder results/,
                         one CSV per deliverable (D1_design_basis, D3_ship_model, D3_weights, D3_power, D3_speed_power,
                         D4_voyage, D4_finance, D6_candidates, D6_by_speed, D6_tornado, D7_compliance, D8_hydrostatics,
                         D8_capacity, D8_offsets, D10_datasheet) and seven figures (fig_*.png); then baseline_B.json:

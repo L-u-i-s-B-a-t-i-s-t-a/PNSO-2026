@@ -8,7 +8,7 @@
 The method: a full sweep of the discrete grid, a feasibility filter, a ranking (as Baseline A).
     GRID         x = {s_H, add_row, add_tier, h_CO, V_OP, batt_aft, mr_bays}: OPT_SHARES x COMBOS x H_CO_RANGE
                  x V_OP_RANGE x BATT_AFT_RANGE (cargo bays aft of the battery stack) x MR_BAYS_RANGE (deck bays over
-                 the machinery space): 384 candidates
+                 the machinery space): 192 candidates with the ranges of inputs.py
     CLOSE        main.design(x), then main.evaluate(r): the ship, its economics and its compliance
     CONSTRAINTS  each with its margin (feasible when every margin >= 0):
                    stability and freeboard   Stage 4 accepts it (STABLE, BALLASTED); margin (GM - GM_MIN) / GM_MIN

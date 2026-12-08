@@ -38,7 +38,7 @@ import review
 import stage4
 from make_hull import export_offsets
 
-VERSION = "B1.1"
+VERSION = "B1.2"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "results")
 JSON_FILE = os.path.join(HERE, "baseline_B.json")
