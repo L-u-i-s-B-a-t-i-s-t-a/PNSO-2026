@@ -135,6 +135,13 @@ var GROUPS = {
         "file": "groups/G1/Baseline_B_B1.3_simplified_GA.png?v=20261208-b13",
         "released": true,
         "fresh": true
+      },
+      {
+        "t": "Baseline B B1.3, draft report (Word)",
+        "x": "the draft report that report_doc.py writes from the B1.3 run, in the order of your scope sheet, D1 to D10: the methods, the tables and figures of Baseline B, and gaps on tinted bands for what your group writes. The same file results/Baseline_B_draft_report.docx that python report.py gives you",
+        "file": "groups/G1/Baseline_B_B1.3_draft_report.docx?v=20261208-b13",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": [
