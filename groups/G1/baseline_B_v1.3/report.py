@@ -20,6 +20,7 @@ WHAT IT WRITES
                                     slots tier by tier;  D8_offsets.csv the hull offsets (make_hull.export_offsets)
     results/D10_datasheet.csv       one value per line
     results/fig_*.png               battery against speed, Pareto, tornado, GZ, electric load, trim, speed-power
+    results/Baseline_B_draft_report.docx   the draft report in Word, by report_doc.py from the files above
     baseline_B.json                 everything computed, frozen, with its SHA-256: baseline.py reads it
 Nothing here changes a number: it runs optimize.py, main.design, main.evaluate and review.run and writes what they give.
 """
@@ -38,7 +39,7 @@ import review
 import stage4
 from make_hull import export_offsets
 
-VERSION = "B1.2"
+VERSION = "B1.3"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "results")
 JSON_FILE = os.path.join(HERE, "baseline_B.json")
@@ -203,7 +204,7 @@ def capacity(r):
     s4 = r["s4"]
     return ([("hold", k + 1, n, z, x) for k, (n, z, x) in enumerate(s4["hold_t"])]
             + [("deck", k + 1, n, z, x) for k, (n, z, x) in enumerate(s4["deck_t"])]
-            + [("battery cells", k + 1, n, z, x) for k, (n, z, x) in enumerate(stage4.battery_tiers(r["ship"]))])
+            + [("battery cells", k + 1, n, z, x) for k, (n, z, x) in enumerate(stage4.battery_tiers(r["ship"], r["hull"]))])
 
 
 def datasheet(r, ev, best):
@@ -447,6 +448,12 @@ def main_run():
         json.dump(dict(sha256=checksum(content), content=content), f, indent=1, sort_keys=True)
     print(f"WRITTEN  {len(os.listdir(OUT))} files in results/ and baseline_B.json "
           f"(SHA-256 {checksum(content)[:16]}...)")
+    try:                                                # the draft report, from what was written
+        import report_doc
+    except ImportError:
+        print("NOT WRITTEN  the draft report needs python-docx: pip install python-docx, then python report_doc.py")
+    else:
+        print(f"WRITTEN  results/{os.path.basename(report_doc.write())}, the draft report (Word)")
 
 
 if __name__ == "__main__":

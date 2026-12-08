@@ -18,7 +18,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REFERENCE = "reference_B1.2.txt"      # the stored run of Baseline B 1.2; a release
+REFERENCE = "reference_B1.3.txt"      # the stored run of Baseline B 1.3; a release
                                       # that changes the results stores a new one
 TOL = 0.001                           # 0.1 %: larger relative differences are flagged
 SHOW = 40                             # at most this many differences are printed

@@ -109,30 +109,30 @@ var GROUPS = {
         "fresh": true
       },
       {
-        "t": "Baseline B program, version B1.2 · Baseline_B_v1.2.zip",
-        "x": "the whole Baseline B program, built on the Baseline A program (Stages1to4 v5.1): the same files, loop and design(x), with your ship: the battery stack amidships, two centreline cranes, two deck bays aft over the machinery space and the thruster room, the azimuth thrusters at the transom. Stages 1 to 4, the week, costs and rules, the D6 choice of the least battery that completes both loops in one week, and Baseline B frozen in baseline_B.json. Unzip and run python main.py; read the README first",
-        "file": "groups/G1/Baseline_B_v1.2.zip?v=20261208-b12",
+        "t": "Baseline B program, version B1.3 · Baseline_B_v1.3.zip",
+        "x": "the whole Baseline B program, built on the Baseline A program (Stages1to4 v5.1): the same files, loop and design(x), with your ship: the battery stack amidships, two centreline cranes, two deck bays aft over the machinery space and the thruster room, the azimuth thrusters at the transom. Stages 1 to 4, the week, costs and rules, the D6 choice of the least battery that completes both loops in one week, Baseline B frozen in baseline_B.json, and report_doc.py, which writes the draft of your report in Word, in the order of your scope sheet. Unzip and run python main.py; read the README first",
+        "file": "groups/G1/Baseline_B_v1.3.zip?v=20261208-b13",
         "released": true,
         "fresh": true
       },
       {
-        "t": "README B1.2 · how to read, build, run and check the Baseline B program",
-        "x": "the files, the arrangement the program builds, the order to read the code, the findings to read before using the numbers, Baseline B, and the by-hand route file by file (every file is also in groups/G1/baseline_B_v1.2/)",
-        "file": "groups/G1/baseline_B_v1.2/README.txt?v=20261208-b12",
+        "t": "README B1.3 · how to read, build, run and check the Baseline B program",
+        "x": "the files, the arrangement the program builds, the order to read the code, the findings to read before using the numbers, Baseline B, and the by-hand route file by file (every file is also in groups/G1/baseline_B_v1.3/)",
+        "file": "groups/G1/baseline_B_v1.3/README.txt?v=20261208-b13",
         "released": true,
         "fresh": true
       },
       {
-        "t": "CHANGELOG B1.2 · what is different from Baseline A, and from B1.1",
+        "t": "CHANGELOG B1.3 · what is different from Baseline A, and from B1.1",
         "x": "release notes: file by file, what changed from the Baseline A program, and the results",
-        "file": "groups/G1/baseline_B_v1.2/CHANGELOG.txt?v=20261208-b12",
+        "file": "groups/G1/baseline_B_v1.3/CHANGELOG.txt?v=20261208-b13",
         "released": true,
         "fresh": true
       },
       {
-        "t": "Baseline B B1.2, simplified general arrangement",
+        "t": "Baseline B B1.3, simplified general arrangement",
         "x": "profile, main deck and a section through the battery stack of Baseline B, drawn by the program: the two deck bays aft, the cranes with their reach, the battery stack with the containers loaded, the freeboard",
-        "file": "groups/G1/Baseline_B_B1.2_simplified_GA.png?v=20261208-b12",
+        "file": "groups/G1/Baseline_B_B1.3_simplified_GA.png?v=20261208-b13",
         "released": true,
         "fresh": true
       }

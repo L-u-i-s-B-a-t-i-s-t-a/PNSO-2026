@@ -1,4 +1,4 @@
-BASELINE B PROGRAM (B1.2), AZORES FEEDER: HOW TO READ IT, BUILD IT, RUN IT AND CHECK IT
+BASELINE B PROGRAM (B1.3), AZORES FEEDER: HOW TO READ IT, BUILD IT, RUN IT AND CHECK IT
 Ship and Ocean Systems Design 2026 · T. Santos, L. Batista · Baseline B (group 1)
 
 This is the Baseline A program (Stages1to4 v5.1) made for Baseline B: the same files, the same loop, the same
@@ -8,9 +8,10 @@ battery containers (2.8 MWh, 25 t each), open-top battery cells, two azimuth thr
 operating at 7 kn (Rev. 1), gensets for the mainland trip at 7 kn, two island loops and the Ponta Delgada - Praia da
 Vitoria transit every week, the batteries sized for one loop plus the transit.
 
-The project is one folder with eighteen files, this README, a CHANGELOG, baseline_B.json and a folder of checks. Python
+The project is one folder with nineteen files, this README, a CHANGELOG, baseline_B.json and a folder of checks. Python
 finds the files of a project because they are in the SAME folder: "import stage1" in main.py opens stage1.py next to
-it. main.py needs only numpy; report.py also needs matplotlib for the figures: pip install numpy matplotlib.
+it. main.py needs only numpy; report.py also needs matplotlib for the figures, and report_doc.py python-docx for the
+draft report: pip install numpy matplotlib python-docx.
 
     baseline_B/
         main.py            the control file: it assembles the stages. This is the file you RUN (about 40 s)
@@ -31,12 +32,13 @@ it. main.py needs only numpy; report.py also needs matplotlib for the figures: p
         optimize.py        D6: the least battery that completes both loops in one week (192 candidates)
         review.py          hydrostatics, GZ to 10 deg, tanks, weights and trim, the electric load
         report.py          D6, then Baseline B written out: results/ and baseline_B.json (about 9 min)
+        report_doc.py      the draft report of Baseline B, in Word, from results/ (the order of your scope sheet)
         baseline.py        the read-only door to baseline_B.json; variant() for a study
         baseline_B.json    Baseline B, frozen (written by report.py; in the zip)
         CHANGELOG.txt      what changed in each release, and whether the results moved
         checks/
             check_baseline.py    runs main.py and compares it with the reference run
-            reference_B1.2.txt   what main.py prints with the defaults, as published
+            reference_B1.3.txt   what main.py prints with the defaults, as published
 
 WHAT CHANGED: see CHANGELOG.txt.
 
@@ -103,7 +105,7 @@ HOW TO READ IT
 
   4. THE TOOLS: you can use them without reading them.
      make_hull.py   the hull from the KCS parent: the Lackenby shift for C_B and LCB, then stretched to L, B, T
-     report.py, baseline.py          results/ and baseline_B.json; Baseline B for a study
+     report.py, report_doc.py, baseline.py   results/, baseline_B.json and the draft report; Baseline B for a study
      checks/check_baseline.py        does your copy give the reference run?
 
   WHILE READING
@@ -116,7 +118,7 @@ HOW TO READ IT
      - The long print lines only format what was computed above them: skip them on a first reading.
 
 
-FINDINGS TO READ BEFORE USING THE NUMBERS (B1.2)
+FINDINGS TO READ BEFORE USING THE NUMBERS (B1.3)
   1. The week is not kept at 7 kn. With the route of inputs.py (great circle x 1.10: loop 1 442 nm, loop 2 441 nm,
      transit 97 nm, 980 nm a week) and the port hours (two cranes at every call, the swap at the hubs beside the cargo
      work), a cycle at 7 kn takes 184 h. D6 therefore takes V_OP = 8.0 kn, the least speed of its grid that keeps the
@@ -124,7 +126,7 @@ FINDINGS TO READ BEFORE USING THE NUMBERS (B1.2)
   2. One loop + transit is a large battery: 26 containers (72.8 MWh nominal, 51.4 MWh usable, 650 t) at 8.0 kn; 24 at
      7 kn.
   3. The binding constraints of Baseline B are the walkway (h_CO = 2.0 m exactly), the week (+1.2 %) and the crane
-     reach (+3.9 %). Over the 192 candidates: walkway 108 fail, crane reach 96, stability 53, the week 34.
+     reach (+3.9 %). Over the 192 candidates: walkway 107 fail, crane reach 92, stability 57, the week 34.
   4. The crane jib is ASSUMED at 21 m: the farthest stack of Baseline B is 20.2 m from its crane. Check it with the
      crane maker, with the crane masses.
   5. The ship is short and wide for Holtrop-Mennen (L/B 4.9, B/T 4.4): reported as information, not a constraint. A
@@ -135,19 +137,19 @@ FINDINGS TO READ BEFORE USING THE NUMBERS (B1.2)
      emptied and its covers opened. Check the thruster maker's removal envelope and where the stern mooring goes.
      MR_DECK_OVER_AP = False keeps that deck free: the ship is then 3.5 m longer.
 
-THE BASELINE (baseline_B.json, D6 of B1.2)
+THE BASELINE (baseline_B.json, D6 of B1.3)
   x = {s_H 0.25, add_row 1, add_tier 1, h_CO 2.0 m, V_OP 8.0 kn, batt_aft 4, mr_bays 2}: 6 cargo bays (4 aft of the
   batteries), 5 rows x 3 tiers in the hold + 2 tiers on deck, 2 deck bays over the machinery space and thruster
   room: 162 slots (54 hold, 108 deck); battery stack of 2 bays, 46 slots; cranes at 15.2 m and 58.6 m from the AP.
-  L 86.7, B 17.61, D 7.80, T 3.96 m, C_B 0.612, 3,809 t (light ship 1,821 t, deadweight 1,988 t); GM 2.03 m at
+  L 86.7, B 17.61, D 7.80, T 3.96 m, C_B 0.612, 3,809 t (light ship 1,821 t, deadweight 1,988 t); GM 1.95 m at
   departure; 2 motors, 1,273 kW installed, trial 12.33 kn, top 12.72 kn; 26 battery containers; gensets 2 x 500 kWe;
   week 160.0 h; GT 3,072; price 17.5 M EUR without the battery sets, battery sets 11.4 M EUR a year; RFR 1,065 EUR
   per TEU carried; 0.96 kWh per TEU-nm.
 
 
 WAY 1: THE ZIP (simplest)
-  1. Download Baseline_B_v1.2.zip from your group page.
-  2. Unzip it where you keep your project work. You get the folder baseline_B with the eighteen files, the README, the
+  1. Download Baseline_B_v1.3.zip from your group page.
+  2. Unzip it where you keep your project work. You get the folder baseline_B with the nineteen files, the README, the
      CHANGELOG, the folder checks and baseline_B.json, Baseline B frozen (read it with baseline.py).
   3. Run main.py (see "RUN IT" below).
 
@@ -155,18 +157,18 @@ WAY 1: THE ZIP (simplest)
 WAY 2: BY HAND, file by file (to see how a project is put together)
   1. Make an empty folder and name it baseline_B.
        Windows: right click > New > Folder.   macOS: Finder > File > New Folder.   VS Code: File > Open Folder.
-  2. Make the eighteen files in that folder, with exactly these names (lower case, .py at the end):
+  2. Make the nineteen files in that folder, with exactly these names (lower case, .py at the end):
        main.py, inputs.py, stage1.py, stage2.py, stage3.py, stage4.py, battery.py, deadweight.py, power.py,
-       freeboard.py, economics.py, compliance.py, optimize.py, review.py, report.py, baseline.py, make_hull.py,
-       KCS_offsets.csv
+       freeboard.py, economics.py, compliance.py, optimize.py, review.py, report.py, report_doc.py, baseline.py,
+       make_hull.py, KCS_offsets.csv
        Careful on Windows: Notepad may save "main.py.txt". Show the file extensions, or use VS Code or Spyder.
   3. Fill each file: open its address below in the browser (it shows as plain text), select all, copy, paste into
        your empty file, save. The addresses all start with
-           https://raw.githubusercontent.com/L-u-i-s-B-a-t-i-s-t-a/PNSO-2026/main/groups/G1/baseline_B_v1.2/
+           https://raw.githubusercontent.com/L-u-i-s-B-a-t-i-s-t-a/PNSO-2026/main/groups/G1/baseline_B_v1.3/
        and end with the file name. make_hull.py and KCS_offsets.csv are long: SAVE them from the same addresses
        (right click > Save as, keep the name), do not copy and paste them. Save baseline_B.json the same way.
   4. Optional, to check your copy: make a folder checks inside baseline_B and save into it, from the same addresses
-       with checks/ before the name, check_baseline.py and reference_B1.2.txt (see CHECK YOUR COPY).
+       with checks/ before the name, check_baseline.py and reference_B1.3.txt (see CHECK YOUR COPY).
 
   Build it in the order of the imports, and test as you go (every stage file also runs alone):
        inputs.py                      (nothing to run: only numbers)
@@ -186,6 +188,8 @@ WAY 2: BY HAND, file by file (to see how a project is put together)
        review.py      -> python review.py          Baseline B: hull, GZ, tanks, weights, trim, electric
        report.py      -> python report.py          D6 and every result file of Baseline B (about 9 min; needs
                                                    matplotlib for the figures)
+       report_doc.py  -> python report_doc.py      the draft report in Word from results/ (seconds; needs
+                                                   python-docx: pip install python-docx)
        baseline.py    -> python baseline.py        checks baseline_B.json and prints its datasheet
 
 
@@ -193,7 +197,7 @@ RUN IT
   VS Code:   File > Open Folder > baseline_B; open main.py; the Run button (top right).
   Spyder:    open main.py; Run > Configuration per file > "Execute in the file's folder" (default); Run (F5).
   Terminal:  cd baseline_B      then      python main.py
-  Google Colab: upload the eighteen files (the folder icon on the left, then the upload button), then run a cell with
+  Google Colab: upload the nineteen files (the folder icon on the left, then the upload button), then run a cell with
              !python main.py
   main.py runs the whole design for 20 candidates (4 versions x 5 shares of TEU in the hold, 0.25 to 0.45) at
   V_OP = 7 kn (Rev. 1), checks the stability and the freeboard of every ship, works out the economics of the accepted
@@ -203,7 +207,7 @@ RUN IT
 
 CHECK YOUR COPY (checks/check_baseline.py)
   python checks/check_baseline.py     (from the folder baseline_B)
-  It runs main.py and compares what it prints with checks/reference_B1.2.txt, the run as published.
+  It runs main.py and compares what it prints with checks/reference_B1.3.txt, the run as published.
     PASS                  identical, character for character: your copy is complete and unchanged
     PASS by number        only rounding: numbers moved by one unit of their last printed digit (another machine)
     FAIL                  the results differ: it lists the numbers that moved, with the relative difference
@@ -211,12 +215,20 @@ CHECK YOUR COPY (checks/check_baseline.py)
   your changes did.
 
 
-RESULTS AND THE FROZEN BASELINE (report.py, baseline.py)
+RESULTS, THE DRAFT REPORT AND THE FROZEN BASELINE (report.py, report_doc.py, baseline.py)
   python report.py      runs D6 (192 candidates), closes the chosen Baseline B and writes, in the folder results/,
                         one CSV per deliverable (D1_design_basis, D3_ship_model, D3_weights, D3_power, D3_speed_power,
                         D4_voyage, D4_finance, D6_candidates, D6_by_speed, D6_tornado, D7_compliance, D8_hydrostatics,
                         D8_capacity, D8_offsets, D10_datasheet) and seven figures (fig_*.png); then baseline_B.json:
                         everything computed, with its SHA-256. Quote these files in your report.
+                        Last, results/Baseline_B_draft_report.docx (report_doc.py): the draft of your report, in
+                        the order of your scope sheet, D1 to D10, one heading per STU item: the method in one line
+                        with its references, the tables and figures of the run, short sentences with the results,
+                        and gaps [in brackets, on a tinted band] for what your group writes: the discussion, and
+                        what the program does not give (reference ships, port limits, validation, battery safety,
+                        the flowchart, the drawings). Edit it in Word; replace each gap and remove its band.
+  python report_doc.py  writes the draft report again from results/ and baseline_B.json, in a few seconds (after a
+                        change of report_doc.py, or if python-docx was missing when report.py ran).
   python baseline.py    checks that baseline_B.json is the file report.py wrote and prints its datasheet.
   In a specialization:  from baseline import load, variant
                         B = load()                                 the Baseline numbers, read only

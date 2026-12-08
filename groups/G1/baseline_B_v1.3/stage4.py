@@ -172,18 +172,27 @@ def tiers(hull, n_B, n_R, n_T, n_TD, tank_bays=0):
     return hold, deck
 
 
-def battery_tiers(ship):
-    """The battery containers, tier by tier from the bottom of their cells: list of (boxes, z, x). The open-top hold
-    amidships, from the tank top: the hold's tiers and BATT_DECK_TIERS above the deck."""
-    base = I.h_DB
-    n_t = ship["n_T"] + I.BATT_DECK_TIERS
-    per = ship["batt_slots"] // n_t
+def battery_tiers(ship, hull):
+    """The battery containers, tier by tier from the bottom of their cells, filled from the bottom up: list of
+    (boxes, z, x). The open-top hold amidships, from the tank top: in the hold's tiers the rows that fit the hull at
+    that height (as stage2.battery_slots), then the hold's rows in BATT_DECK_TIERS tiers above the deck."""
+    base, TH = I.h_DB, I.h_c + I.gap
+    n_R, n_bb = ship["n_R"], ship["n_bb"]
+    x0 = ship["x_batt"]
     left, out = ship["N_BAT"], []
-    x = ship["x_batt"] + ship["n_bb"] * I.BATT_BAY_H / 2
-    for t in range(n_t):
-        n = min(left, per)
+    x = x0 + n_bb * I.BATT_BAY_H / 2
+    for t in range(ship["n_T"] + I.BATT_DECK_TIERS):
+        z0 = base + t * TH
+        if t < ship["n_T"]:
+            slots = 0
+            for k in range(n_bb):
+                xs = [x0 + I.BATT_BAY_H * k + 0.3 + (I.BATT_BAY_H - 0.6) * q / 4 for q in range(5)]
+                slots += pairs(rows_in_hold(hull, xs, z0, min(z0 + I.h_c, ship["D"])), n_R)
+        else:
+            slots = n_R * n_bb
+        n = min(left, slots)
         left -= n
-        out.append((n, base + t * (I.h_c + I.gap) + I.VCG_BAT * I.h_c, x))
+        out.append((n, z0 + I.VCG_BAT * I.h_c, x))
     return out
 
 
@@ -212,7 +221,7 @@ def condition(ship, hull, hold_t, deck_t, ballast=(), share=1.0, boxes_off=0):
     extra = max(0, n_D - sum(t[0] for t in deck_t))     # deck containers with no slot on deck go to the hold
     pH, zH, xH = fill(hold_t, n_H + extra)
     pD, zD, xD = fill(deck_t, n_D)
-    bt = battery_tiers(ship)
+    bt = battery_tiers(ship, hull)
     n_b = sum(n for n, _, _ in bt)
     rows = rows + [("containers in the hold", pH * I.t_per_TEU, zH, xH),
                    ("containers on deck", pD * I.t_per_TEU, zD, xD),

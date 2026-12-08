@@ -1,6 +1,17 @@
 CHANGELOG, Baseline B program
 Ship and Ocean Systems Design 2026 · T. Santos, L. Batista · Baseline B (group 1)
 
+B1.3 (8 Dec 2026), replaces B1.2: the draft report in Word
+  New: report_doc.py, the draft report of Baseline B in Word (results/Baseline_B_draft_report.docx), in the order of
+  the scope sheet of group 1, D1 to D10, from baseline_B.json and results/; report.py calls it at its end
+  (python-docx needed). Its machinery (tables, equations, gaps) is the one of Baseline A's report_doc.py.
+  Corrected: stage4.battery_tiers now fills the battery hold tier by tier with the slots that fit the hull at each
+  height (6, 10, 10 for Baseline B, from the tank top); B1.2 spread the containers evenly (9, 9, 8), more than the
+  bottom tier holds. It now takes the hull: battery_tiers(ship, hull) (stage4, report.py, specializations/loads.py).
+  Results moved: the battery KG rises 0.5 m, GM at departure 2.03 -> 1.95 m; Baseline B unchanged (26 battery
+  containers at 8.0 kn, L 86.7 m, RFR 1,065 EUR/TEU). D6 failures: stability 53 -> 57, walkway 108 -> 107,
+  crane reach 96 -> 92. Reference run: checks/reference_B1.3.txt.
+
 B1.2 (8 Dec 2026), replaces B1.1: two deck bays aft
   The arrangement chosen for Baseline B: TWO deck bays of cargo over the machinery space, the aft one partly over the
   thruster room (new inputs MR_DECK_OVER_AP = True and AFT_CLEAR = 0.3 m; stage1.L_ER). MR_BAYS_RANGE = [2]: D6 keeps
