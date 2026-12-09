@@ -370,6 +370,34 @@ var GROUPS = {
         "x": "the one-page A4 datasheet of your ship, part of D10",
         "file": "groups/G4/0.4_Datasheet_Template_G4.pdf",
         "released": false
+      },
+      {
+        "t": "SP05 Student guide: your role, the method, the range and the steps",
+        "x": "read it first: what SP05 is for, your two tools (the Hull Explorer and the program's results), the method (Lackenby shift of the KCS), the validity range including the LCB, what you will find on Baseline A, and the steps to the delivery",
+        "file": "groups/common/sp05/SP05_Guide.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP05 Video: the logic, the method and how to use the Hull Explorer (5.1 min, narrated)",
+        "x": "the method (Lackenby shift of the KCS to your C_B and LCB, then the stretch to L, B, T, D), its validity range, the Holtrop-Mennen power against the KCS model test, and the Hull Explorer step by step",
+        "file": "groups/common/sp05/SP05_How_To_narrated.mp4?v=20261209-sp05",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP05 Hull Explorer: your own hull, its hydrostatics, power, containers and lines (web page)",
+        "x": "nothing to install: give your hull C_B, LCB, L, B, T and D; the page builds it from the KCS and gives the hydrostatics, the Holtrop-Mennen power and an indicative MCR, the containers counted bay by bay (k_U), a flag on every value outside the method's range, the lines and a 3D view against Baseline A, and the offsets as a CSV file for DWG-SP05.1. Same equations as the SP05 program",
+        "file": "groups/common/sp05/SP05_Hull_Explorer_Baseline_A.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP05 results of the program on Baseline A (zip)",
+        "x": "the SP05 program run by us on Baseline A and on the optimum at LCB -2 %: the tables of STU-SP05.1 to .6, the figures, the assumed inputs and your draft report D9_SP05. Nothing to install",
+        "file": "groups/common/sp05/SP05_Baseline_A_results.zip?v=20261209-sp05",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": []
@@ -598,6 +626,34 @@ var GROUPS = {
         "file": "groups/common/sp07/SP07_Baseline_A_results.zip?v=20261209-sp07b",
         "released": true,
         "fresh": true
+      },
+      {
+        "t": "SP05 Student guide: your role, the method, the range and the steps",
+        "x": "read it first: what SP05 is for, your two tools (the Hull Explorer and the program's results), the method (Lackenby shift of the KCS), the validity range including the LCB, what you will find on Baseline A, and the steps to the delivery",
+        "file": "groups/common/sp05/SP05_Guide.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP05 Video: the logic, the method and how to use the Hull Explorer (5.1 min, narrated)",
+        "x": "the method (Lackenby shift of the KCS to your C_B and LCB, then the stretch to L, B, T, D), its validity range, the Holtrop-Mennen power against the KCS model test, and the Hull Explorer step by step",
+        "file": "groups/common/sp05/SP05_How_To_narrated.mp4?v=20261209-sp05",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP05 Hull Explorer: your own hull, its hydrostatics, power, containers and lines (web page)",
+        "x": "nothing to install: give your hull C_B, LCB, L, B, T and D; the page builds it from the KCS and gives the hydrostatics, the Holtrop-Mennen power and an indicative MCR, the containers counted bay by bay (k_U), a flag on every value outside the method's range, the lines and a 3D view against Baseline A, and the offsets as a CSV file for DWG-SP05.1. Same equations as the SP05 program",
+        "file": "groups/common/sp05/SP05_Hull_Explorer_Baseline_A.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP05 results of the program on Baseline A (zip)",
+        "x": "the SP05 program run by us on Baseline A and on the optimum at LCB -2 %: the tables of STU-SP05.1 to .6, the figures, the assumed inputs and your draft report D9_SP05. Nothing to install",
+        "file": "groups/common/sp05/SP05_Baseline_A_results.zip?v=20261209-sp05",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": []
@@ -742,6 +798,34 @@ var GROUPS = {
         "t": "SP07 results of the program on Baseline A (zip)",
         "x": "the SP07 program run by us on Baseline A: the tables of STU-SP07.1 to .7 (consumables, tanks, conditions, ballast plan, strength, IS criteria, ballast water), the figures, the assumed inputs and your draft report D9_SP07_draft.docx. Nothing to install",
         "file": "groups/common/sp07/SP07_Baseline_A_results.zip?v=20261209-sp07b",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP05 Student guide: your role, the method, the range and the steps",
+        "x": "read it first: what SP05 is for, your two tools (the Hull Explorer and the program's results), the method (Lackenby shift of the KCS), the validity range including the LCB, what you will find on Baseline A, and the steps to the delivery",
+        "file": "groups/common/sp05/SP05_Guide.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP05 Video: the logic, the method and how to use the Hull Explorer (5.1 min, narrated)",
+        "x": "the method (Lackenby shift of the KCS to your C_B and LCB, then the stretch to L, B, T, D), its validity range, the Holtrop-Mennen power against the KCS model test, and the Hull Explorer step by step",
+        "file": "groups/common/sp05/SP05_How_To_narrated.mp4?v=20261209-sp05",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP05 Hull Explorer: your own hull, its hydrostatics, power, containers and lines (web page)",
+        "x": "nothing to install: give your hull C_B, LCB, L, B, T and D; the page builds it from the KCS and gives the hydrostatics, the Holtrop-Mennen power and an indicative MCR, the containers counted bay by bay (k_U), a flag on every value outside the method's range, the lines and a 3D view against Baseline A, and the offsets as a CSV file for DWG-SP05.1. Same equations as the SP05 program",
+        "file": "groups/common/sp05/SP05_Hull_Explorer_Baseline_A.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP05 results of the program on Baseline A (zip)",
+        "x": "the SP05 program run by us on Baseline A and on the optimum at LCB -2 %: the tables of STU-SP05.1 to .6, the figures, the assumed inputs and your draft report D9_SP05. Nothing to install",
+        "file": "groups/common/sp05/SP05_Baseline_A_results.zip?v=20261209-sp05",
         "released": true,
         "fresh": true
       }

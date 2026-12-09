@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP05 Student Guide</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#555,#aaa);--rule:light-dark(#ddd,#333);--red:light-dark(#e4002b,#ff5a72)}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0}
+main{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 60px}
+h1{font-size:34px;line-height:1.1;margin:0 0 6px;border-top:6px solid var(--ink);padding-top:12px}
+h2{font-size:21px;margin:34px 0 8px;border-top:2px solid var(--ink);padding-top:8px}
+.lede{color:var(--mute);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}
+.wrap{overflow-x:auto}code{font-size:14px}ol li,ul li{margin-bottom:6px}
+.box{border-left:4px solid var(--red);padding:6px 14px;margin:14px 0}
+</style></head><body><main>
+<h1>SP05 Parametric Hull Shape Generation: student guide</h1>
+<p class="lede">Groups 4, 7 and 9 · Baseline A, the 1,300 TEU dual-fuel feeder · Ship and Ocean Systems Design 2026 · T. Santos, L. Batista</p>
+<p>SP05 makes the hull a design variable: your hull is generated from a parent, the KCS, by Lackenby's shift of its stations to your C<sub>B</sub> and LCB and a stretch to your L, B, T and D; you check the generator, explore a family of hulls, count the containers each one really carries, see what the hull does to the whole ship, state the limits of the method, and draw the lines of the hull you choose (STU-SP05.1 to .5, DWG-SP05.1). <b>Nothing to install</b>: it runs in your browser.</p>
+<h2>Your role</h2>
+<p>You act as the <b>hull form team</b>: you own the shape of the hull and the numbers it gives the rest of the design (the volume, the coefficients, KB and BM, the effective power, the containers). You answer to the project: <b>which hull, why, and how far can its numbers be trusted?</b> Each group chooses its own hull.</p>
+<p class="lede">Watch first: the SP05 video on your group page.</p>
+<h2>Your tools</h2>
+<ul>
+<li><b>SP05 Hull Explorer</b> (a web page): give your hull six numbers (C<sub>B</sub>, LCB, L, B, T, D). The page builds it from the KCS, gives its hydrostatics (∇, C<sub>P</sub>, C<sub>M</sub>, C<sub>WP</sub>, KB, BM, beside the formulas they replace), its resistance and effective power by Holtrop-Mennen with its own form, P<sub>B</sub> and an indicative MCR, the containers counted bay by bay in the holds and on deck with the counted k<sub>U</sub>, flags every value outside the method's range, draws the body plan, the sectional area curve, the waterlines and a 3D view against Baseline A's hull, and exports the offsets of your hull and your numbers as CSV files. It runs the same equations as the SP05 program and the Baseline A program: on test hulls it agrees with them to the last digit.</li>
+<li><b>SP05 results of the program</b> (<code>SP05_Baseline_A_results.zip</code>): the KCS check and its model test, the hull family across C<sub>B</sub> and LCB, L/B and B/T, the LCB swept on the whole ship, the D6 optimum with the LCB limited, the range table, the figures, the assumed inputs and your draft report <code>D9_SP05_draft.docx</code>.</li>
+<li>Optional: <code>make_hull.py</code> in your Stages 1 to 4 program does the same in Python.</li>
+</ul>
+<h2>What you will find on Baseline A</h2>
+<ul>
+<li><b>The parent checks out</b>: the KCS from its offsets is within 0.4 % of the published volume and C<sub>B</sub>, 1.4 % in LCB.</li>
+<li><b>Holtrop-Mennen against the model test</b>: on the KCS at 24 kn it gives about 1,950 kN, against about 1,630 kN from the KCS model test taken to full scale by the ITTC 1978 method (C<sub>T</sub> = 3.711 × 10<sup>−3</sup>, KRISO; form factor 0.13). About 20 % more. Discuss it.</li>
+<li><b>Baseline A is outside the method</b>: C<sub>B</sub> 0.627 (range 0.64 to 0.71), B/T 3.92 (2.5 to 3.5), and an LCB of −4 % (no further aft than −2 %). At −4 % the fore body is fined so much that the hull has a small step at midship, near the bilge.</li>
+<li><b>The LCB on the whole ship</b>: swept from 0 to −4 % on Baseline A, the MCR keeps falling as the LCB moves aft. That is an artefact: Holtrop-Mennen does not see the flow separating ahead of the propeller. This is why the method stops at 2 % aft. With D6 run again and the LCB limited to −2 %, the optimum is a ship of the same hull dimensions with more of the cargo in the holds (s<sub>H</sub> 0.367): MCR 9,620 kW, 1,472 TEU, RFR 493.7 €/TEU, against Baseline A's 9,451 kW, 1,456 TEU and 491.8 €/TEU at −4 %.</li>
+<li><b>The counted k<sub>U</sub></b> on Baseline A's hull is 0.646 against 0.713 from the formula 0.5 C<sub>B</sub> + 0.4 of Stage 1: the bilge takes two of the nine rows of the lowest tier even at midship, and the end holds lose most of theirs (the foremost hold carries one box across).</li>
+</ul>
+<div class="box"><b>Your hull, not Baseline A's.</b> Choose your hull inside the method's range, build it on the page and report it: its numbers, its range table and its lines. Groups 7 and 9: your SP07 runs on Baseline A's hull; say in the report which hull each result belongs to.</div>
+<h2>The checks, each with its criterion</h2>
+<div class="wrap"><table>
+<tr><th>deliverable</th><th>check</th><th>criterion</th></tr>
+<tr><td>STU-SP05.1</td><td>the KCS from its offsets</td><td>∇, C<sub>B</sub>, LCB against the published particulars (230 m, C<sub>B</sub> 0.6505, ∇ 52,030 m³)</td></tr>
+<tr><td>STU-SP05.1</td><td>each hull hits its targets</td><td>|C<sub>B</sub> − target| ≤ 0.001, |LCB − target| ≤ 0.05 % L; ∇ = C<sub>B</sub> L B T</td></tr>
+<tr><td>STU-SP05.2</td><td>Holtrop check on the KCS</td><td>R<sub>T</sub> by Holtrop-Mennen against the model test at full scale (ITTC 1978), with the difference stated</td></tr>
+<tr><td>STU-SP05.3</td><td>the count on each hull</td><td>hold and deck TEU, bay by bay; counted k<sub>U</sub> against 0.5 C<sub>B</sub> + 0.4</td></tr>
+<tr><td>STU-SP05.4</td><td>coupling</td><td>the optimum at LCB −2 % against Baseline A at −4 %: MCR, TEU, RFR</td></tr>
+<tr><td>STU-SP05.5</td><td>the range of the method</td><td>C<sub>B</sub> 0.64 to 0.71; L/B 5.5 to 7.5; B/T 2.5 to 3.5; LCB −2 to 0 % (Papanikolaou 2026, 3.1.2, Table 3.1)</td></tr>
+<tr><td>DWG-SP05.1</td><td>the lines plan</td><td>body plan, half-breadth plan, sectional area curve and a 3D view of your hull; the parent and the transformation stated</td></tr>
+</table></div>
+<h2>The steps</h2>
+<ol>
+<li><b>Read the program's results</b>: the KCS check and its model test, the range table. → STU-SP05.1, .5</li>
+<li><b>Open the Hull Explorer</b>: it starts on Baseline A's hull. Press <i>The parent: KCS</i> to see the parent itself. → STU-SP05.1</li>
+<li><b>Build your family</b> inside the range: change C<sub>B</sub> and LCB, then L/B and B/T; note P<sub>E</sub>, the TEU and k<sub>U</sub> each time (export your numbers). The program's family is in the zip. → STU-SP05.2, .3</li>
+<li><b>Compare with the whole ship</b>: the LCB sweep and the D6 optimum with the LCB limited (in the zip and at the foot of the page). → STU-SP05.4</li>
+<li><b>Choose your hull</b>, inside the range, and say why: power, containers, stability (KB + BM), the limits. → STU-SP05.4, .5</li>
+<li><b>Export its offsets</b> and draw the lines plan and a 3D view. → DWG-SP05.1</li>
+<li><b>Fill every gap</b> of <code>D9_SP05_draft.docx</code> and follow the guided questions at the foot of the page.</li>
+</ol>
+<h2>What to deliver</h2>
+<p>In your project ZIP by <b>13 December</b>: the completed D9 SP05 report with your hull's numbers and the CSV files you used, and DWG-SP05.1. Presentation on 18 December.</p>
+<p class="lede">If the page shows something odd, send us a screenshot.</p>
+<h2>References</h2>
+<ul>
+<li>Lackenby, H. (1950). On the systematic geometrical variation of ship forms. Trans. INA 92, 289-316.</li>
+<li>Papanikolaou, A. (2026). Ship Design: Methodologies of Preliminary Design, 2nd ed. Springer. Sections 3.1.2 and 4.3.</li>
+<li>Holtrop, J. and Mennen, G. G. J. (1982). An approximate power prediction method. ISP 29(335); Holtrop, J. (1984). ISP 31(363).</li>
+<li>Kim, W. J., Van, S. H. and Kim, D. H. (2001). Measurement of flows around modern commercial ship models. Experiments in Fluids 31 (the KCS).</li>
+<li>Kim, J. (2015). Report of the results for KCS resistance and self-propulsion (Case 2-1). Tokyo 2015 Workshop on CFD in Ship Hydrodynamics, NMRI.</li>
+<li>Han, S. et al. (2025). Temperature-induced errors in ITTC model-ship extrapolation. J. Mar. Sci. Eng. 13(7), 1203.</li>
+<li>ITTC (2017). 1978 ITTC Performance Prediction Method, 7.5-02-03-01.4.</li>
+</ul>
+</main></body></html>
