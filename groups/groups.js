@@ -269,9 +269,9 @@ var GROUPS = {
         "fresh": true
       },
       {
-        "t": "SP12 Video: the logic, the concepts, and how to use the LNG Explorer (6.2 min, narrated)",
-        "x": "your role; the loading limit of IGF 6.8.1, the holding time of 6.9.1.1, the four tank types, the IGF checks and the hazardous zones; then the Explorer step by step",
-        "file": "groups/common/sp12/SP12_How_To_narrated.mp4?v=20261209-sp12",
+        "t": "SP12 Video: the logic, the concepts, and how to use the LNG Explorer (8.1 min, narrated)",
+        "x": "three things to know about LNG storage, the eight steps, your role; the loading limit of IGF 6.8.1, the holding time of 6.9.1.1, the four tank types, the IGF checks and the hazardous zones; then the Explorer step by step",
+        "file": "groups/common/sp12/SP12_How_To_narrated.mp4?v=20261209-sp12b",
         "released": true,
         "fresh": true
       },
