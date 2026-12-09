@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP11 Student Guide</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#555,#aaa);--rule:light-dark(#ddd,#333);--red:light-dark(#e4002b,#ff5a72)}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0}
+main{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 60px}
+h1{font-size:34px;line-height:1.1;margin:0 0 6px;border-top:6px solid var(--ink);padding-top:12px}
+h2{font-size:21px;margin:34px 0 8px;border-top:2px solid var(--ink);padding-top:8px}
+.lede{color:var(--mute);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}
+.wrap{overflow-x:auto}code{font-size:14px}ol li,ul li{margin-bottom:6px}
+.box{border-left:4px solid var(--red);padding:6px 14px;margin:14px 0}
+</style></head><body><main>
+<h1>SP11 Neural Network Surrogate Model: student guide</h1>
+<p class="lede">Group 4 &middot; Baseline A, the 1,300 TEU dual-fuel feeder &middot; Ship and Ocean Systems Design 2026 &middot; T. Santos, L. Batista</p>
+<p><b>The objective of SP11 is a surrogate of your own ship model (D3).</b> A surrogate is a fast stand-in for a calculation: you run your model on many designs, a small neural network learns the pattern, and you then use the network instead of the model, inside the range where it was trained. You train a network with one hidden layer, build the same network in Excel and train it with Solver, and compare it with a linear and a quadratic regression, inside and outside the range (STU-SP11.1 to .3). The question to answer is: when can the network stand in for the model, and when can you not trust it?</p>
+<p><b>Holtrop-Mennen is the example, not the aim.</b> The page starts with a Holtrop-Mennen dataset so you can see everything work, and it is the fallback the scope sheet allows if you have no model of your own. For your report, use the output of <i>your</i> model: resistance of your hull (SP05), the power, the weight, the cost, or any output of D3 that you would want to evaluate thousands of times in D6. <b>Nothing to install</b>: the explorer runs in your browser.</p>
+<h2>Your role</h2>
+<p>You act as the <b>surrogate-modelling team</b>: you decide what the network learns, how big it is, and where the project may use it instead of the full model (D6).</p>
+<h2>Your project: SP05 feeds SP11, and SP11 feeds D6</h2>
+<p>Group 4 has two specializations that fit together. <b>SP05</b> gives you a parametric hull: from C<sub>B</sub>, LCB, L, B and T it builds the hull and computes its resistance and power. <b>SP11</b> teaches a network to reproduce that calculation, so that the D6 optimiser can ask for thousands of hulls without running it each time. The chain is:</p>
+<ol>
+<li><b>Fix the range with SP05.</b> Use the validity range of the SP05 method: C<sub>B</sub> 0.64 to 0.71, LCB &minus;2 to 0 % (Baseline A is at &minus;4 %, outside), B/T and L/B around Baseline A. Write the range down: it is also the range where the network may be used.</li>
+<li><b>Produce the table of hulls.</b> One row per hull: the five inputs of the page (Fn, C<sub>B</sub>, L/B, B/T, LCB) and one output, the resistance coefficient C<sub>T</sub> &times; 1000 (or the power from your SP05 hull). Two ways, and say in the report which one you used:
+<ul>
+<li><b>A. The page&rsquo;s own Holtrop-Mennen generator</b> (source 1, with your SP05 ranges typed in). Hundreds of rows in one click. Limit: it uses a <b>simple hull</b> (C<sub>M</sub> 0.98, small bulb, no transom), not your SP05 hull, so its numbers differ from the SP05 explorer by a roughly constant offset.</li>
+<li><b>B. Your SP05 hulls.</b> Enter a hull in the SP05 Hull Explorer and press <i>Your numbers (CSV)</i>. The file lists, in the column &ldquo;your hull&rdquo;, C<sub>B</sub>, LCB, L, B, T and the resistance <code>RT</code> and effective power <code>PE</code> at the design speed. Type one row of your own table from it: the inputs (C<sub>B</sub>, L/B, B/T, LCB, and L if you vary it) and the output (<code>RT</code> or <code>PE</code>). The speed is fixed in the explorer, so leave Fn out of the table. Repeat for at least 20 hulls (the page needs 20 rows; 30 or more is better), spread over the range, and paste the table into the page as <b>your own CSV</b> (last column = output). This is the true surrogate of your SP05 hull, but the explorer handles one hull at a time, so it takes work and care to spread the points. The 20 hulls of the family files in <code>SP05_Baseline_A_results.zip</code> can serve as a start, not as a complete set.</li>
+</ul></li>
+<li><b>Train and test.</b> Train on route A or B, test inside the range, and test outside it (STU-SP11.1 to .3).</li>
+<li><b>Check A against SP05.</b> If you used route A, run the 20 hulls of the SP05 family files through the trained network and compare with the SP05 numbers. The gap is a finding for the report: it shows what the simple hull leaves out, and whether the network would still rank the hulls in the right order.</li>
+<li><b>Use it in D6.</b> State which hull variables the optimiser may vary with the network, the range, and when you go back to the full SP05 calculation: outside the range, near the optimum, and for the final design, which is always re-computed with the full model.</li>
+</ol>
+<p class="box">What this means for the report: a network trained on the simple hull is a surrogate of Holtrop-Mennen, not of your hull. Say so, quantify the gap with step 4, or use route B for the hulls you will really optimise.</p>
+<h2>Your tools</h2>
+<ul>
+<li><b>SP11 Surrogate Explorer</b> (a web page). Source 1: Holtrop-Mennen, with ranges you set. Source 2: <b>your own CSV</b>, from your own ship model: one row per design, inputs first, the output in the last column. It splits training and test, trains the network (about 2 s), fits the two regressions, shows the errors inside and outside the range, tries 1 to 12 neurons, and predicts <b>your design</b> with a warning when it lies outside the training range. It exports your dataset, the weights, an <b>Excel workbook made for your data and your number of neurons</b>, and a Python script for the same network. Its Holtrop-Mennen, network and regressions agree with the SP11 program to the last digit when given the program's weights; the page trains with its own random starts, so its trained numbers differ from the program's in the third digit.</li>
+<li><b>SP11 results of the program</b> (<code>SP11_Baseline_A_results.zip</code>): the dataset, the errors, the Baseline A check point, the Excel workbook with the trained weights, the parity figure and your draft report <code>D9_SP11_draft.docx</code>.</li>
+</ul>
+<h2>What you will find on Baseline A</h2>
+<ul>
+<li><b>The data.</b> 400 rows of Holtrop-Mennen at Latin-hypercube samples of the five dimensionless inputs (Fn 0.15&ndash;0.26, C<sub>B</sub> 0.60&ndash;0.72, L/B 5.5&ndash;7.5, B/T 2.5&ndash;4.2, LCB &minus;3 to +1 %), 300 for training and 100 for the test, and 60 rows outside the range (Fn 0.26&ndash;0.30, C<sub>B</sub> 0.72&ndash;0.76). The output is C<sub>T</sub> = R<sub>T</sub>/(&frac12;&rho;SV&sup2;) &times; 1000, which has no scale: the same network serves any length.</li>
+<li><b>Inside the range the network is better than the regressions.</b> Test RMSE of C<sub>T</sub> &times; 1000 (program, 6 neurons, 43 weights): network 0.013, quadratic 0.042, linear 0.091. The network is about three times better than the quadratic and seven times better than the linear.</li>
+<li><b>Outside the range nobody is good.</b> RMSE 0.60 for the network, 0.50 for the quadratic and 1.04 for the linear (7.6 to 20 % mean error): the network is <b>not</b> better there, and the page shows the crosses leaving the line. With other seeds the network and the quadratic swap places: do not report one run as the answer; report what several runs say.</li>
+<li><b>How many neurons?</b> The training error keeps falling; the test error stops improving. On the page's data, 8 to 12 neurons are about as good, 1 to 4 clearly worse. More neurons mean more weights (6 inputs per neuron): 43 weights for 300 rows is comfortable, 100 for 100 rows would not be.</li>
+<li><b>Baseline A is outside the training range.</b> Its LCB is &minus;4 %, the data go from &minus;3 to +1 %, so at Baseline A the three models extrapolate in that variable. At that point the program gives C<sub>T</sub> &times; 1000 2.459 (Holtrop-Mennen), 2.452 (network), 2.478 (linear), 2.423 (quadratic): all close, but that is luck, not evidence. The method itself (the parent hull and Holtrop-Mennen) is meant for an LCB no further aft than about &minus;2 %. Say so in your report.</li>
+</ul>
+<div class="box"><b>Your data, not Baseline A's.</b> The page does everything on any numeric table. The easiest way to use your own ship: run your D3 ship model on a few hundred designs (a loop in your code, or the SP05 explorer for hulls), write one CSV with your inputs and one output, and paste it into the page. Choose inputs that are dimensionless where you can, say why, and keep some rows <i>outside</i> the training range for the extrapolation test (the second box). <b>What the page does not do:</b> its Holtrop-Mennen hull is the program's simple one (C<sub>M</sub> 0.98, a small bulb, no transom), not your SP05 hull; for your hull's resistance, bring your own data.</div>
+<h2>The Excel network (STU-SP11.2)</h2>
+<ol>
+<li>In the page, press <b>Excel workbook</b>. It holds your rows (Raw), the scaling to [&minus;1, 1] (Scaling), the scaled training rows (Data), the weights (Weights), the network as formulas (Net) and its errors on the test and outside rows (Eval).</li>
+<li>The weights come as the page's trained values. To <b>train with Solver yourself</b>, replace them by random numbers between &minus;0.5 and 0.5. Data &gt; Solver: minimise the SSE cell of Net, by changing the weight cells of Weights, GRG Nonlinear, with Multistart if you have it. Solver finds local minima: run it from several starting points and keep the best.</li>
+<li>Read the two RMSE in Eval and compare them with the page and with Python. The SSE of Excel has no penalty on the weights; the page adds a small one (10<sup>&minus;5</sup>).</li>
+</ol>
+<h2>The same network in Python</h2>
+<p>The page writes the script for your data: it reads the dataset CSV, scales, trains with scipy&rsquo;s L-BFGS and five restarts, prints the three errors, and lists the weights the page found. Save the dataset CSV and the script in one folder and run it (numpy and scipy). The script uses the exact gradient, so it is as fast as the page.</p>
+<h2>Questions for your SP11 report</h2>
+<ol>
+<li>Why these inputs and ranges? What would change with L, B, T and V instead of dimensionless groups? Why C<sub>T</sub> and not R<sub>T</sub>?</li>
+<li>How many neurons, and what does the test error against neurons say? How many weights against how many rows?</li>
+<li>Excel with Solver: the SSE you reach, how many restarts, and how it compares with the page and Python.</li>
+<li>The network against the two regressions inside and outside the range: where is each best, and what does it tell you about trusting a surrogate?</li>
+<li>Baseline A and your own design: inside the training range or not? What do the three models say, and what do you do about it?</li>
+<li>Which model goes into D6, for which variables and range, and what would make you run the full model instead?</li>
+</ol>
+<h2>What to deliver</h2>
+<p>In your project ZIP by 13 December: the SP11 report (<code>D9_SP11_draft.docx</code>, completed with your own numbers), the dataset CSV, your Excel workbook and the Python script you used, and the figures. State which numbers come from the page, which from your own model, and which are ASSUMED.</p>
+<p class="lede">Sources: Bishop, C. M. (2006), <i>Pattern Recognition and Machine Learning</i>, chapter 5; Holtrop and Mennen (1982), ISP 29(335); McKay, Beckman and Conover (1979), Technometrics 21(2) (Latin hypercube); Papanikolaou (2026), <i>Ship Design: Methodologies of Preliminary Design</i>, 2nd ed.</p>
+</main></body></html>

@@ -398,6 +398,27 @@ var GROUPS = {
         "file": "groups/common/sp05/SP05_Baseline_A_results.zip?v=20261209-sp05",
         "released": true,
         "fresh": true
+      },
+      {
+        "t": "SP11 Student guide: your role, the link with your SP05 hull, the steps and the deliverables",
+        "x": "read it first: what a surrogate model is for, how your SP05 hull feeds the network and the network feeds D6, your tools, the Excel and Python versions, the questions for your report",
+        "file": "groups/common/sp11/SP11_Guide.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP11 Surrogate Explorer: train a neural network on your own model's results (web page)",
+        "x": "nothing to install: a Holtrop-Mennen example dataset or your own CSV; trains a one-hidden-layer network, compares it with a linear and a quadratic regression inside and outside the range, tries 1 to 12 neurons, predicts your design with an out-of-range warning, and exports the dataset, the weights, an Excel workbook for Solver and a Python script",
+        "file": "groups/common/sp11/SP11_Surrogate_Explorer_Baseline_A.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP11 results of the program on Baseline A (zip)",
+        "x": "the SP11 program run by us on Baseline A: the dataset, the errors of network and regressions, the Baseline A check point, the Excel workbook with trained weights, the parity figure and your draft report D9_SP11_draft.docx. Nothing to install",
+        "file": "groups/common/sp11/SP11_Baseline_A_results.zip?v=20261209-sp11",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": []
