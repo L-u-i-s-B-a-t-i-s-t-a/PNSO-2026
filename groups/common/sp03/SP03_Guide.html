@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP03 Student Guide</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#555,#aaa);--rule:light-dark(#ddd,#333);--red:light-dark(#e4002b,#ff5a72)}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0}
+main{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 60px}
+h1{font-size:34px;line-height:1.1;margin:0 0 6px;border-top:6px solid var(--ink);padding-top:12px}
+h2{font-size:21px;margin:34px 0 8px;border-top:2px solid var(--ink);padding-top:8px}
+.lede{color:var(--mute);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}
+.wrap{overflow-x:auto}code{font-size:14px}ol li,ul li{margin-bottom:6px}
+.box{border-left:4px solid var(--red);padding:6px 14px;margin:14px 0}
+a{color:var(--red)}
+</style></head><body><main>
+<h1>SP03 Electrical Load Balance: student guide</h1>
+<p class="lede">Group 6 · Baseline A · Ship and Ocean Systems Design 2026 · T. Santos, L. Batista</p>
+<p>In SP03 you size the ship's electric power plant: the generators that run it in every condition, and the emergency source that keeps it safe when they stop. You justify it in an electrical load balance report (STU-SP03.1 to .5) and one drawing, the one-line diagram (DWG-SP03.1), as listed in your 0.5 Project Scope Sheet.</p>
+
+<h2>Your role in the project</h2>
+<p>Your group is the <b>electrical team</b> of the design office. You own three decisions and must defend each one: (1) the load table: every consumer, its power and how it is used in each condition; (2) the generating plant: number, rating and make of the gensets, with the shaft generator; (3) the emergency source and its transitional supply.</p>
+<p>You answer one question to the project: <b>is there enough power in every condition, with one set stopped, and in an emergency?</b> And you report back the gensets' mass (STU-D3.2), their gas oil per voyage (STU-D4.1) and the shaft-generator (PTO) load, which your own SP02 uses. The tools compute; the choices and their reasons are yours.</p>
+<p class="lede">Watch first: the SP03 video on your group page (your role, the logic, the concepts, then the workbook and the program step by step).</p>
+
+<h2>Your tools</h2>
+<ul>
+<li><b>my_loads.xlsx</b>, your load balance (Excel): written by the program at its first run, then yours. Sheet <i>loads</i>: one row per consumer, with units, kW and its basis, and the units in service and load factor in each condition. Sheet <i>groups</i>: the twelve consumer groups, each with a simultaneity factor per condition, and the design margin. Sheet <i>plant</i>: your gensets and emergency generator from a maker's project guide, with a <b>live check</b> that updates as you type. <b>This is where you design.</b></li>
+<li><b>The SP03 program</b> (<code>Baseline_A_SP03_v1.0.zip</code>): reads your workbook, checks the plant with every criterion stated, gives the energy and fuel per voyage, the emergency source and the comparison with the Baseline, and writes your draft report <code>D9_SP03_draft.docx</code>. <b>This is your record.</b></li>
+</ul>
+<div class="box">What we expect: a load table you can defend number by number (maker's data or a physical formula), a plant you chose from a real catalogue, and every check passed or explained.</div>
+
+<h2>The method and its reference</h2>
+<p>The load balance follows <b>Sarrico (2020)</b>, <i>Assessment of Ship Electric Power Consumption</i>, MSc thesis, Instituto Superior Técnico. The load of a condition is</p>
+<p style="text-align:center"><i>P</i><sub>condition</sub> = Σ<sub>groups</sub> <i>k</i><sub>s</sub> × Σ<sub>consumers</sub> <i>P</i><sub>nominal</sub> × <i>n</i><sub>service</sub> × <i>k</i><sub>L</sub>,&nbsp;&nbsp;&nbsp; <i>k</i><sub>L</sub> = (%load × <i>t</i><sub>operation</sub>) / (100 × 24)</p>
+<ul>
+<li><b>Load factor</b> <i>k</i><sub>L</sub>: the mean power of a running consumer over a day divided by its rating (eq. 3.82).</li>
+<li><b>Simultaneity factor</b> <i>k</i><sub>s</sub>: one per group and condition, Sarrico's Tables 43–45 (after NBR 7567:1982); e.g. deck equipment 0.4 at sea, 0.8 manoeuvring, 1 in cargo and port.</li>
+<li><b>Consumers</b>: pumps ρ<i>gQH</i>/η, fans <i>Q</i>Δ<i>p</i>/η, winches <i>Fv</i>/η and the bow thruster from its thrust; HVAC per m³ of superstructure (Tables 31, 33), lighting from deck areas and lux (Tables 34–37), galley, laundry and bridge from the crew and Sarrico's catalogue values (Tables 38–42).</li>
+<li><b>Benchmark</b>: Sarrico validated the method on a 610 TEU feeder (6 000 kW four-stroke, 17 crew) to within 4 % in every condition: 905, 1 471, 467 and 176 kW at sea, manoeuvring, cargo and port. Baseline A, twice its size with reefers plugged in port: 1 037, 1 942, 978 and 861 kW. The draft states the limits of the method; read them before changing the factors.</li>
+</ul>
+<h2>The checks, each with its criterion</h2>
+<div class="wrap"><table>
+<tr><th>check</th><th>criterion</th></tr>
+<tr><td>one set stopped (SOLAS II-1/41)</td><td>(n − 1) × P ≥ the largest load the gensets carry, design margin included</td></tr>
+<tr><td>load per running set, each condition</td><td>40 % ≤ load / (running sets × P) ≤ 85 %</td></tr>
+<tr><td>sets needed</td><td>running sets in every condition ≤ installed sets</td></tr>
+<tr><td>shaft generator at sea (information)</td><td>PTO carries up to 90 % × 800 = 720 kW; the gensets give the rest</td></tr>
+<tr><td>emergency generator (SOLAS II-1/43)</td><td>rating ≥ 1.1 × the emergency load, for 18 h; a 30 min transitional source</td></tr>
+</table></div>
+
+<h2>The steps</h2>
+<ol>
+<li><b>Run the program once.</b> Copy the folder <code>specializations</code> of the zip into your <code>hold_capacity</code> (beside the SP02 files). Windows: double-click <code>RUN_SP03_Windows.bat</code>; Mac: <code>run_sp03.py</code> in IDLE, F5. → STU-SP03.1</li>
+<li><b>Read the starting point</b>: the load per condition, the governing one, the program's plant and emergency generator. → STU-SP03.2</li>
+<li><b>Make the load table yours</b> in <code>my_loads.xlsx</code>: check every consumer, add what is missing, write the basis of each number; set the simultaneity factors and the design margin. Save, close Excel. → STU-SP03.1, .2</li>
+<li><b>Choose your plant</b> from a maker's project guide (dual-fuel gensets for this ship), in the sheet <i>plant</i>; watch the live check. → STU-SP03.3</li>
+<li><b>Run again</b> and read the checks; iterate steps 3 to 5 until every check passes or is explained. → STU-SP03.3, .4</li>
+<li><b>Compare</b> with the Baseline's first estimate and explain the differences. → STU-SP03.5</li>
+<li><b>Agree the PTO load with your SP02</b>: SP03 writes it in <code>results/SP03_shared.json</code>; run SP02 again after SP03.</li>
+<li><b>Draw the one-line diagram</b>: main switchboard in two sections with the bus tie, generators, PTO/PTI, large consumers, transformer and low-voltage board, emergency switchboard with its generator and UPS, interconnector, shore connection. → DWG-SP03.1</li>
+<li><b>Write the report</b> from <code>D9_SP03_draft.docx</code>; <b>deliver</b> it with <code>my_loads.xlsx</code>, the <code>results</code> folder and the drawing in your project ZIP by 13 December.</li>
+</ol>
+<p class="lede">Questions: ask in class or by e-mail. If the program stops, send us a screenshot of its window.</p>
+</main></body></html>

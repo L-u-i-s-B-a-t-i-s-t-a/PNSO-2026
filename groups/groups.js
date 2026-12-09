@@ -396,6 +396,34 @@ var GROUPS = {
         "file": "groups/G6/Baseline_A_SP02_v1.0_README.txt?v=20261209-sp02",
         "released": true,
         "fresh": true
+      },
+      {
+        "t": "SP03 Student guide: the method, the checks and the steps",
+        "x": "read it first: your role, your two tools (the workbook my_loads.xlsx and the program), the method of Sarrico (2020) with its benchmark, every check with its criterion, and the steps from the first run to the delivery",
+        "file": "groups/common/sp03/SP03_Guide.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP03 Video: the logic, the concepts, and how to use the workbook and the program (9 min, narrated)",
+        "x": "your role in the project; where SP03 sits; the concepts (operating conditions, load factor and simultaneity per group and condition, the power of each consumer, the genset loading window, one set stopped, the shaft generator shared with SP02, the emergency source, the one-line diagram); then the workbook sheets loads, groups and plant with its live check, an example that fails, the checks and your report",
+        "file": "groups/common/sp03/SP03_How_To_narrated.mp4?v=20261209-sp03",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP03 Electrical Load Balance, program v1.0 (zip)",
+        "x": "SP03 on Baseline A: the load balance in four conditions (Sarrico 2020: twelve groups, simultaneity per condition), the generator plant with one set stopped (SOLAS II-1/41), the emergency source (SOLAS II-1/43), the PTO load shared with SP02; writes my_loads.xlsx at the first run (then yours) and your draft report D9_SP03. Any Python 3.10 to 3.14. Copy the folder specializations into hold_capacity beside the SP02 files, then double-click RUN_SP03_Windows.bat (Mac: open run_sp03.py with IDLE and press F5). Read the README first",
+        "file": "groups/G6/Baseline_A_SP03_v1.0.zip?v=20261209-sp03",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP03 program, README (how to run it)",
+        "x": "quick start, where to put the folder, how to run it, the workbook my_loads.xlsx, your results, your inputs",
+        "file": "groups/G6/Baseline_A_SP03_v1.0_README.txt?v=20261209-sp03",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": []

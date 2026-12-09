@@ -1,0 +1,36 @@
+SP03 ELECTRICAL LOAD BALANCE ON BASELINE A: HOW TO RUN IT
+Ship and Ocean Systems Design 2026 · T. Santos, L. Batista · group 6
+
+QUICK START
+   1. Unzip this file and copy the files of its folder "specializations" into hold_capacity/specializations
+      (beside the SP02 files), beside main.py. If Windows asks to replace my_inputs.py or requirements, say yes:
+      the new my_inputs.py holds the SP02 and the SP03 inputs (copy back any line you had changed).
+   2. Windows: double-click specializations/RUN_SP03_Windows.bat.  Mac: open specializations/run_sp03.py with IDLE,
+      press F5. The first time it prepares itself (a few minutes, internet needed); then your report opens.
+   3. The first run writes my_loads.xlsx, your load balance. Change it in Excel, SAVE, CLOSE Excel, run again.
+   Any Python 3.10 to 3.14 works, Anaconda included.
+
+SP03 runs on YOUR program folder (hold_capacity, Stages1to4_v5.1 with h_DB = 1.35): it reads your ship.
+
+1. my_loads.xlsx, your load balance (created at the first run from the program's table; from then on it is
+   yours and the program reads it):
+     sheet "loads":   one row per consumer: units installed, kW each and its basis (maker data or a physical
+                      formula), and for each condition (sea, manoeuvring, cargo, port) the units in service and the
+                      load factor. Yellow cells are yours; grey cells are formulas. Add rows for new consumers
+                      (a new group gets simultaneity 1 in every condition unless you add it in sheet "groups").
+     sheet "groups":  the simultaneity factor of each group in each condition (Sarrico 2020), and the
+                      design margin; totals by formula.
+     sheet "plant":   your gensets (maker and model, rating, number, mass of one set), the emergency generator,
+                      and the source (project guide, page). Blank = the program's choice. Below: a LIVE CHECK of
+                      the plant as you type. The program repeats every check, with its criterion, in the draft.
+   To start again from the program's table: delete my_loads.xlsx and run again.
+
+2. Your results are in hold_capacity/specializations/results/
+       D9_SP03_draft.docx       the draft of your SP03 chapter, with the gaps for you to fill
+       SP03_3_checks.csv        every check with its criterion and PASS / FAIL
+       SP03_*.csv, fig_SP03_*   every table and figure
+       SP03_shared.json         the shaft-generator load at sea: SP02 reads it for its engine check
+
+3. Other inputs (genset load limits, cargo share of the berth time ...): specializations/my_inputs.py.
+
+If something goes wrong, the window says what happened: send us a screenshot of it.
