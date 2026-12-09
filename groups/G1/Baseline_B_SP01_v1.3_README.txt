@@ -1,0 +1,39 @@
+SP01 LONGITUDINAL STRENGTH ON BASELINE B: HOW TO RUN IT
+Ship and Ocean Systems Design 2026 · T. Santos, L. Batista · group 1
+
+QUICK START (3 steps)
+   1. Have Python (3.10 to 3.14, Anaconda is fine). No Python? python.org/downloads; on Windows tick "Add python.exe to PATH".
+   2. Unzip this file into a new folder.
+   3. Windows: double-click baseline_B/RUN_SP01_Windows.bat.  Mac: open baseline_B/run_sp01.py with IDLE, press F5.
+   The first time it prepares itself (a few minutes, internet needed); then your report opens. That is all.
+   Everything below is detail.
+
+1. Python, once: any of 3.10, 3.11, 3.12, 3.13 or 3.14 (Anaconda too; if you already have one, use it), from
+   https://www.python.org/downloads/ (Windows: on the first screen of the installer, tick "Add python.exe to PATH").
+
+2. Unzip this file into a NEW folder, open the folder baseline_B and run SP01:
+       Windows:   double-click RUN_SP01_Windows.bat
+                  (if Windows says "protected your PC": More info, then Run anyway)
+       Mac:       right-click run_sp01.py > Open With > IDLE, then press F5 (or menu Run > Run Module)
+                  (IDLE comes with Python; this also works on Windows if the double-click does not)
+   The first run makes SP01's own environment, with the exact versions it needs (internet needed, once: a few
+   minutes). It never changes the packages of your own Python. SP01 then runs for about 1 minute and opens your
+   draft report.
+   If nothing works: open a terminal in that folder and type   python run_sp01.py   (Mac: python3 run_sp01.py)
+
+3. Your results are in baseline_B/specializations/results/
+       D9_SP01_draft.docx     the draft of your SP01 chapter, with the gaps for you to fill
+       SP01_*.csv             every table (open with Excel)
+       fig_SP01_*.png         the figures, among them the midship section
+       SP01_assumed.csv       every input marked ASSUMED, with why
+
+4. Your own section: open baseline_B/specializations/my_section.xlsx in Excel. The grey columns are the program's
+   section; in the yellow columns put your own plate thicknesses (sheet "plates") and profiles (sheet
+   "longitudinals": web height and thickness, flange breadth and thickness, in mm). Blank = the program's value.
+   Save, CLOSE Excel, and double-click again: each of your members is checked (PASS or FAIL, and why) in the draft.
+
+5. Spacings and steels: open baseline_B/specializations/my_inputs.py with a text editor (Notepad, TextEdit), remove
+   the # in front of the line you change, put your value, save, and double-click again.
+
+If something goes wrong, the window says what happened: send us a screenshot of it.
+Do not move or rename the files in baseline_B/specializations/.

@@ -1,10 +1,17 @@
 SP01 LONGITUDINAL STRENGTH ON BASELINE A: HOW TO RUN IT
 Ship and Ocean Systems Design 2026 · T. Santos, L. Batista
 
+QUICK START (3 steps)
+   1. In your program (hold_capacity/inputs.py) set h_DB = 1.35 (B/20), as in our email.
+   2. Unzip this file and copy its folder "specializations" into hold_capacity, beside main.py.
+   3. Windows: double-click specializations/RUN_SP01_Windows.bat.  Mac: open specializations/run_sp01.py with IDLE,
+      press F5. The first time it prepares itself (a few minutes, internet needed); then your report opens.
+   Any Python 3.10 to 3.14 works, Anaconda included. Everything below is detail.
+
 SP01 runs on YOUR program folder (hold_capacity, from Stages1to4_v5.1.zip): it reads your inputs.py and your
 baseline_A.json, so it checks the ship your program gives.
 
-1. Python, once: any of 3.10, 3.11, 3.12, 3.13 or 3.14 (if you already have one of them, use it), from
+1. Python, once: any of 3.10, 3.11, 3.12, 3.13 or 3.14 (Anaconda too; if you already have one, use it), from
    https://www.python.org/downloads/ (Windows: on the first screen of the installer, tick "Add python.exe to PATH").
 
 2. The double bottom, once (as in our email of 8 December): in hold_capacity/inputs.py, line 29, change h_DB from
@@ -18,8 +25,9 @@ baseline_A.json, so it checks the ship your program gives.
                   (if Windows says "protected your PC": More info, then Run anyway)
        Mac:       right-click run_sp01.py > Open With > IDLE, then press F5 (or menu Run > Run Module)
                   (IDLE comes with Python; this also works on Windows if the double-click does not)
-   The first run installs numpy, scipy, matplotlib, python-docx and openpyxl (internet needed, once only).
-   SP01 then runs for about 2 minutes and opens your draft report.
+   The first run makes SP01's own environment, with the exact versions it needs (internet needed, once: a few
+   minutes). It never changes the packages of your own Python (Anaconda or other). SP01 then runs for about
+   2 minutes and opens your draft report.
    If nothing works: open a terminal in that folder and type   python run_sp01.py   (Mac: python3 run_sp01.py)
 
 5. Your results are in hold_capacity/specializations/results/

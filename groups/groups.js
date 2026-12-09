@@ -144,16 +144,16 @@ var GROUPS = {
         "fresh": true
       },
       {
-        "t": "SP01 Longitudinal Strength, program v1.2 (zip)",
-        "x": "SP01 on Baseline B by the BV rules NR467 (July 2026) and NR615. Needs Python 3.12. Unzip, open the folder baseline_B and double-click RUN_SP01_Windows.bat (Mac: RUN_SP01_Mac.command); about 1 minute later your draft report D9_SP01 opens, with the method, the rules used and your tasks. Then design your own midship section in specializations/my_section.xlsx and run again: every member you give is checked. Read the README first. v1.2 (8 Dec): the permissible still-water moment and shear force are drawn over the cargo length only (engine-room to collision bulkhead), all four conditions are visible, and a new figure shows the total loads (still water + wave) against the capacity of the section; the results are otherwise unchanged",
-        "file": "groups/G1/Baseline_B_SP01_v1.2.zip?v=20261208-sp01d",
+        "t": "SP01 Longitudinal Strength, program v1.3 (zip)",
+        "x": "SP01 on Baseline B by the BV rules NR467 (July 2026) and NR615. Any Python 3.10 to 3.14 (Anaconda too). Unzip into a new folder; then double-click baseline_B/RUN_SP01_Windows.bat (Mac: open baseline_B/run_sp01.py with IDLE and press F5). The first time it prepares itself (a few minutes, internet needed), then your draft report D9_SP01 opens. Design your own midship section in specializations/my_section.xlsx and run again: every member you give is checked. v1.3 (9 Dec): runs with any Python 3.10-3.14 and its own package versions (Anaconda's numpy error fixed); the results are unchanged. Read the README first",
+        "file": "groups/G1/Baseline_B_SP01_v1.3.zip?v=20261209-sp01",
         "released": true,
         "fresh": true
       },
       {
         "t": "SP01 program, README (how to run it)",
         "x": "the five steps: Python 3.12, double-click, your results, your section in my_section.xlsx, your spacings and steels in my_inputs.py",
-        "file": "groups/G1/Baseline_B_SP01_v1.2_README.txt?v=20261208-sp01d",
+        "file": "groups/G1/Baseline_B_SP01_v1.3_README.txt?v=20261209-sp01",
         "released": true,
         "fresh": true
       }
@@ -219,16 +219,16 @@ var GROUPS = {
         "released": false
       },
       {
-        "t": "SP01 Longitudinal Strength, program v1.0 (zip)",
-        "x": "SP01 on Baseline A by the BV rules NR467 (July 2026) and NR615. Runs on Python 3.10 to 3.14. First set the double bottom h_DB = B/20 in inputs.py (our email of 8 Dec). Unzip and copy the folder specializations into your program folder hold_capacity, beside main.py; then double-click RUN_SP01_Windows.bat (Mac: open run_sp01.py with IDLE and press F5). About 2 minutes later your draft report D9_SP01 opens, with the method, the rules used and your tasks. Then design your own midship section in specializations/my_section.xlsx (plates strake by strake, bulb flats HP) and run again: every member you give is checked. Read the README first",
-        "file": "groups/G3/Baseline_A_SP01_v1.0.zip?v=20261208-sp01a",
+        "t": "SP01 Longitudinal Strength, program v1.1 (zip)",
+        "x": "SP01 on Baseline A by the BV rules NR467 (July 2026) and NR615. Any Python 3.10 to 3.14 (Anaconda too). First set the double bottom h_DB = B/20 in inputs.py (our email of 8 Dec). Unzip and copy the folder specializations into your program folder hold_capacity, beside main.py; then double-click RUN_SP01_Windows.bat (Mac: open run_sp01.py with IDLE and press F5). The first time it prepares itself (a few minutes, internet needed), then your draft report D9_SP01 opens. v1.1 (9 Dec): runs with its own package versions (Anaconda's numpy error fixed); the results are unchanged. Read the README first",
+        "file": "groups/G3/Baseline_A_SP01_v1.1.zip?v=20261209-sp01",
         "released": true,
         "fresh": true
       },
       {
         "t": "SP01 program, README (how to run it)",
         "x": "the seven steps: Python, the double bottom, where to put the folder, how to run it, your results, your section in my_section.xlsx, your spacings and steels in my_inputs.py",
-        "file": "groups/G3/Baseline_A_SP01_v1.0_README.txt?v=20261208-sp01a",
+        "file": "groups/G3/Baseline_A_SP01_v1.1_README.txt?v=20261209-sp01",
         "released": true,
         "fresh": true
       }
@@ -287,16 +287,16 @@ var GROUPS = {
         "released": false
       },
       {
-        "t": "SP01 Longitudinal Strength, program v1.0 (zip)",
-        "x": "SP01 on Baseline A by the BV rules NR467 (July 2026) and NR615. Runs on Python 3.10 to 3.14. First set the double bottom h_DB = B/20 in inputs.py (our email of 8 Dec). Unzip and copy the folder specializations into your program folder hold_capacity, beside main.py; then double-click RUN_SP01_Windows.bat (Mac: open run_sp01.py with IDLE and press F5). About 2 minutes later your draft report D9_SP01 opens, with the method, the rules used and your tasks. Then design your own midship section in specializations/my_section.xlsx (plates strake by strake, bulb flats HP) and run again: every member you give is checked. Read the README first",
-        "file": "groups/G5/Baseline_A_SP01_v1.0.zip?v=20261208-sp01a",
+        "t": "SP01 Longitudinal Strength, program v1.1 (zip)",
+        "x": "SP01 on Baseline A by the BV rules NR467 (July 2026) and NR615. Any Python 3.10 to 3.14 (Anaconda too). First set the double bottom h_DB = B/20 in inputs.py (our email of 8 Dec). Unzip and copy the folder specializations into your program folder hold_capacity, beside main.py; then double-click RUN_SP01_Windows.bat (Mac: open run_sp01.py with IDLE and press F5). The first time it prepares itself (a few minutes, internet needed), then your draft report D9_SP01 opens. v1.1 (9 Dec): runs with its own package versions (Anaconda's numpy error fixed); the results are unchanged. Read the README first",
+        "file": "groups/G5/Baseline_A_SP01_v1.1.zip?v=20261209-sp01",
         "released": true,
         "fresh": true
       },
       {
         "t": "SP01 program, README (how to run it)",
         "x": "the seven steps: Python, the double bottom, where to put the folder, how to run it, your results, your section in my_section.xlsx, your spacings and steels in my_inputs.py",
-        "file": "groups/G5/Baseline_A_SP01_v1.0_README.txt?v=20261208-sp01a",
+        "file": "groups/G5/Baseline_A_SP01_v1.1_README.txt?v=20261209-sp01",
         "released": true,
         "fresh": true
       }
