@@ -200,10 +200,10 @@ var GROUPS = {
         "fresh": true
       },
       {
-        "t": "SP07 Video (Baseline B): the logic, the concepts, and how to use the loading computer (narrated)",
+        "t": "SP07 Video (Baseline B): the logic, the concepts, and how to use the loading computer (4.9 min, narrated)",
         "x": "your role; the method; the concepts (KG, GM and free surface, the righting curve, the IS Code criteria, Baseline B's conditions, the hull girder in still water, the tanks and the ballast water); then the loading computer step by step: why the fore peak, heavier boxes on deck, the ballast departure",
         "file": "groups/common/sp07B/SP07_B_How_To_narrated.mp4?v=20261209-sp07B",
-        "released": false,
+        "released": true,
         "fresh": true
       },
       {
