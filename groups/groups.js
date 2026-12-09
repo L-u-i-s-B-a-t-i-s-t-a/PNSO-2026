@@ -326,6 +326,34 @@ var GROUPS = {
         "x": "the one-page A4 datasheet of your ship, part of D10",
         "file": "groups/G6/0.4_Datasheet_Template_G6.pdf",
         "released": false
+      },
+      {
+        "t": "SP02 Student guide: steps and expectations",
+        "x": "read it first: your two tools, the eleven steps from the first run to the delivery, what we expect, and where each STU-SP02 item comes from",
+        "file": "groups/common/sp02/SP02_Guide.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP02 Explorer: hull, propeller and engine matched (web page)",
+        "x": "design here: move the margins, the propeller and the engine and watch the operating point on the engine's layout diagram, with the checks in diesel and gas mode, the efficiencies, the definitions of every term and 8 guided questions. Add your own engine from a maker's project guide (with its load-diagram points) or your own ship (paste SP02_1_resistance.csv); then Copy my design into my_design.py",
+        "file": "groups/common/sp02/SP02_Explorer_Baseline_A.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP02 Propulsion Matching, program v1.0 (zip)",
+        "x": "SP02 on Baseline A: Holtrop-Mennen, Wageningen B-series, Klein Woud and Stapersma margins, engine layout diagram, PTO/PTI, shaft and rudder sizing; checks your design from my_design.py and writes your draft report D9_SP02. Any Python 3.10 to 3.14 (Anaconda too). Copy the folder specializations into your program folder hold_capacity (with h_DB = 1.35), then double-click RUN_SP02_Windows.bat (Mac: open run_sp02.py with IDLE and press F5). Read the README first",
+        "file": "groups/G6/Baseline_A_SP02_v1.0.zip?v=20261209-sp02",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP02 program, README (how to run it)",
+        "x": "quick start, where to put the folder, how to run it, your results, the design loop with the explorer, your inputs",
+        "file": "groups/G6/Baseline_A_SP02_v1.0_README.txt?v=20261209-sp02",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": []
@@ -380,6 +408,34 @@ var GROUPS = {
         "x": "the one-page A4 datasheet of your ship, part of D10",
         "file": "groups/G8/0.4_Datasheet_Template_G8.pdf",
         "released": false
+      },
+      {
+        "t": "SP02 Student guide: steps and expectations",
+        "x": "read it first: your two tools, the eleven steps from the first run to the delivery, what we expect, and where each STU-SP02 item comes from",
+        "file": "groups/common/sp02/SP02_Guide.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP02 Explorer: hull, propeller and engine matched (web page)",
+        "x": "design here: move the margins, the propeller and the engine and watch the operating point on the engine's layout diagram, with the checks in diesel and gas mode, the efficiencies, the definitions of every term and 8 guided questions. Add your own engine from a maker's project guide (with its load-diagram points) or your own ship (paste SP02_1_resistance.csv); then Copy my design into my_design.py",
+        "file": "groups/common/sp02/SP02_Explorer_Baseline_A.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP02 Propulsion Matching, program v1.0 (zip)",
+        "x": "SP02 on Baseline A: Holtrop-Mennen, Wageningen B-series, Klein Woud and Stapersma margins, engine layout diagram, PTO/PTI, shaft and rudder sizing; checks your design from my_design.py and writes your draft report D9_SP02. Any Python 3.10 to 3.14 (Anaconda too). Copy the folder specializations into your program folder hold_capacity (with h_DB = 1.35), then double-click RUN_SP02_Windows.bat (Mac: open run_sp02.py with IDLE and press F5). Read the README first",
+        "file": "groups/G8/Baseline_A_SP02_v1.0.zip?v=20261209-sp02",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP02 program, README (how to run it)",
+        "x": "quick start, where to put the folder, how to run it, your results, the design loop with the explorer, your inputs",
+        "file": "groups/G8/Baseline_A_SP02_v1.0_README.txt?v=20261209-sp02",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": []

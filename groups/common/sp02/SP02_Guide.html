@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP02 Student Guide</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#555,#aaa);--rule:light-dark(#ddd,#333);--red:light-dark(#e4002b,#ff5a72)}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0}
+main{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 60px}
+h1{font-size:34px;line-height:1.1;margin:0 0 6px;border-top:6px solid var(--ink);padding-top:12px}
+h2{font-size:21px;margin:34px 0 8px;border-top:2px solid var(--ink);padding-top:8px}
+.lede{color:var(--mute);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}
+.wrap{overflow-x:auto}code{font-size:14px}ol li,ul li{margin-bottom:6px}
+.box{border-left:4px solid var(--red);padding:6px 14px;margin:14px 0}
+a{color:var(--red)}
+</style></head><body><main>
+<h1>SP02 Propulsion Matching: student guide</h1>
+<p class="lede">Groups 6 and 8 · Baseline A · Ship and Ocean Systems Design 2026 · T. Santos, L. Batista</p>
+
+<p>In SP02 you choose the propeller of your ship and match it to a dual-fuel main engine in every operating mode, and you justify the result in a resistance and propulsion report (STU-SP02.1 to .7) and one drawing (DWG-SP02.1), as listed in your 0.5 Project Scope Sheet.</p>
+
+<h2>Your two tools</h2>
+<ul>
+<li><b>The SP02 explorer</b> (web page, on your group page): you move the margins, the propeller and the engine, and see the operating point move on the engine's layout diagram, with the checks, the efficiencies, the definitions of every term and 8 guided questions. <b>This is where you design.</b></li>
+<li><b>The SP02 program</b> (<code>Baseline_A_SP02_v1.0.zip</code>, on your group page): it runs on your own program folder, computes the resistance, the optimum B-series propellers, the engine matching, the PTO/PTI and the shaft and rudder sizing, checks your design and writes your draft report <code>D9_SP02_draft.docx</code>. <b>This is your record:</b> every number in your report comes from it.</li>
+</ul>
+<div class="box">What we expect: a design that <b>you</b> chose and can defend, run through the program, with every choice argued. The program's optimum is a reference to compare against, not the answer.</div>
+
+<h2>The steps</h2>
+<ol>
+<li><b>Run the program on your ship.</b> Copy the folder <code>specializations</code> of the zip into your <code>hold_capacity</code> (Stages1to4_v5.1, with h_DB = 1.35 as in our email of 8 December), then double-click <code>RUN_SP02_Windows.bat</code> (Mac: open <code>run_sp02.py</code> with IDLE and press F5). The README in the zip has the detail. → STU-SP02.1</li>
+<li><b>Read the starting point.</b> The resistance from 10 to 21 kn against the Baseline's speed-power curve; the margins and efficiencies; the three optimum propellers (trial, service, top speed). Where was the Baseline's η<sub>0</sub> = 0.60 optimistic or pessimistic? → STU-SP02.1, .2, .3</li>
+<li><b>State the design condition and the margins.</b> Which condition the propeller is designed for, and why; the design, sea and engine margins and the light-running margin you aim at, each with its reason and source. → STU-SP02.2, .4</li>
+<li><b>Identify a dual-fuel main engine</b> from a maker's project guide (MAN, Wärtsilä or other). In the explorer, "Add your own engine": kW per cylinder in diesel and gas mode, nominal speed, lowest speed, cylinder numbers, gearbox or direct drive, and the points of its load diagram read from the guide (paste two columns from Excel). Keep the guide's title, edition and page. → STU-SP02.5</li>
+<li><b>Design in the explorer.</b> Start from "SP02's optimum", then change the blades, diameter, P/D, blade area, cylinders and gear ratio. Watch every check, in diesel and in gas mode, and answer the guided questions as you go. If your ship differs from Baseline A, use "Use your own ship" and paste your <code>SP02_1_resistance.csv</code>. → STU-SP02.4, .6</li>
+<li><b>Copy your design</b> ("Copy my design") and paste the block into <code>specializations/my_design.py</code>, replacing the word <code>None</code>. Save.</li>
+<li><b>Run the program again.</b> Your design is now checked and set beside the optimum, on your engine's layout diagram with the sea and light-running margins, in gas and diesel mode, with the PTO and PTI. → STU-SP02.5, .6, .7</li>
+<li><b>Iterate</b> (steps 5 to 7) until every check passes and every choice has a reason.</li>
+<li><b>Size and draw the propulsion arrangement</b>: the shaft diameters and the rudder area are in the draft (SP02_8); place the propeller with its clearances and draw the propeller, shaft line and rudder with the equipment identified. → DWG-SP02.1</li>
+<li><b>Write your report</b> from <code>D9_SP02_draft.docx</code>: fill every bracketed gap, answer the guided questions, compare with the Baseline, cite your engine's guide. If the MCR or η<sub>0</sub> changed, say what it does to the Baseline (fuel, EEDI, CII). Group 6: carry the PTO load into SP03.</li>
+<li><b>Deliver</b> in your project ZIP: the report, the program's <code>results</code> folder, your <code>my_design.py</code> and the drawing.</li>
+</ol>
+
+<h2>Where each deliverable comes from</h2>
+<div class="wrap"><table>
+<tr><th>Item</th><th>What it asks</th><th>Steps</th></tr>
+<tr><td>STU-SP02.1</td><td>Resistance 10–21 kn in 1 kn steps, compared with the Baseline</td><td>1, 2</td></tr>
+<tr><td>STU-SP02.2</td><td>Design statement and assumptions; design, engine and sea margins; mechanical efficiencies</td><td>2, 3</td></tr>
+<tr><td>STU-SP02.3</td><td>Optimum B-series propeller for trial, service and top speed</td><td>2</td></tr>
+<tr><td>STU-SP02.4</td><td>Design condition chosen and justified; compared with the Baseline</td><td>3, 5</td></tr>
+<tr><td>STU-SP02.5</td><td>Propeller model and design features; typical dual-fuel engine identified</td><td>4, 7</td></tr>
+<tr><td>STU-SP02.6</td><td>Operating points on the engine layout diagram, sea and light-running margins, gas and diesel</td><td>5, 7</td></tr>
+<tr><td>STU-SP02.7</td><td>PTO/PTI modes with the electric power provided or taken</td><td>7, 10</td></tr>
+<tr><td>DWG-SP02.1</td><td>Propeller, shaft line (preliminary sizing) and rudder, equipment identified</td><td>9</td></tr>
+</table></div>
+
+<h2>Rules of the game</h2>
+<ul>
+<li>Every number in the report comes from the program run on your <code>my_design.py</code>, not from the explorer's screen.</li>
+<li>Every margin and every engine value has a source (Klein Woud and Stapersma 2002, the lectures, the maker's project guide with its page).</li>
+<li>A FAIL is allowed only if you explain it and say what you would change.</li>
+<li>The definitions of the terms (trial and service conditions, the margins, MCR, CSR, light-running margin, light and heavy propeller, layout diagram, PTO/PTI, combinator) are at the foot of the explorer and in your draft report; use them with those meanings.</li>
+</ul>
+<p class="lede">Questions: ask in class or by e-mail. If the program stops, send us a screenshot of its window.</p>
+</main></body></html>

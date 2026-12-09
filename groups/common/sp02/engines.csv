@@ -1,0 +1,5 @@
+# SP02 engine list for the explorer: one engine per row. Edit in Excel, save as CSV, upload beside the explorer.
+# kw_cyl, kw_cyl_gas: kW per cylinder in diesel and gas mode; rpm: nominal; min_speed_pct: lowest speed, % of nominal;
+# cylinders: numbers separated by ";"; direct: yes for a two-stroke without gearbox;
+# points_diesel / points_gas (optional): the load diagram, "speed%:power%" pairs separated by ";", power as % of the diesel MCR.
+name,kw_cyl,kw_cyl_gas,rpm,min_speed_pct,cylinders,direct,points_diesel,points_gas,source

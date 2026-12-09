@@ -1,0 +1,498 @@
+<title>Propeller Matching Explorer</title>
+<meta name="claude:search" content="An interactive hull-propeller-engine matching explorer for the container ship Baseline A. Move sliders for sea margin, propeller diameter, pitch, blades, blade area, gearbox and engine, or enter your own engine, and see the operating point move live on the engine load diagram and the open-water diagram of the Wageningen B-series, with the speed reached, efficiencies and checks. Includes guided study questions.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a propulsion project guide, as the engine makers print it
+   IDEA the engine load diagram of a project guide, with the propeller laid over it
+   PICTURE the load diagram (power over engine speed): torque limits, CSR, trial and service propeller curves, the operating point
+   COLOUR white ground, black ink, signal red for the service condition, one blue for trial, grey for limits
+   TYPE Archivo wide 800 for titles and figures, Archivo for text
+   LAYOUT laptop: title row; controls left (320px), load diagram right; figures under it; open-water diagram and checks; questions. phone: title, diagram, figures, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#ececec);--mute:light-dark(#5b5b5b,#a8a8a8);--rule:light-dark(#d9d9d9,#2c2c2c);--red:light-dark(#e4002b,#ff4d6a);--blue:light-dark(#0057b8,#6aa8ff);--grey:light-dark(#8a8a8a,#8a8a8a);--panel:light-dark(#f4f4f4,#181818);--ok:light-dark(#1d7a3a,#5fd38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(30px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h2{font-stretch:112%;font-weight:800;font-size:22px;letter-spacing:-.01em;margin:0 0 10px}
+.lede{color:var(--mute);margin:0;max-width:70ch}
+.top{border-top:6px solid var(--ink);padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.ship{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;text-align:right}
+.main{display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;margin-top:22px}
+.ctrl{display:flex;flex-direction:column;gap:14px}
+fieldset{border:0;border-top:2px solid var(--ink);padding:10px 0 0;margin:0;display:flex;flex-direction:column;gap:10px}
+legend{font-weight:800;font-stretch:112%;padding:0 6px 0 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center}
+.row label{font-size:14px}
+.row output{font-variant-numeric:tabular-nums;text-align:right;font-weight:700;white-space:nowrap}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--red);height:28px;margin:-4px 0 0}
+select,textarea,input[type=number],input[type=text]{font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:4px;width:100%}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:14px;font-weight:700;padding:9px 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer;min-height:40px}
+button:hover{background:var(--ink);color:var(--bg)}
+.mine{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mine label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:2px}
+.mine .wide{grid-column:1/-1}
+.fig{position:relative;min-height:440px;border-top:2px solid var(--ink)}
+.fig.small{min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Archivo,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:0;border-top:2px solid var(--ink);margin-top:14px}
+.figs div{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font-stretch:112%;font-weight:800;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs span{font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+td.n{text-align:right;white-space:nowrap}
+.pass{color:var(--ok);font-weight:800}.fail{color:var(--red);font-weight:800}
+ol.q{padding-left:22px;margin:0;display:grid;gap:14px;max-width:78ch}
+ol.q li b{font-stretch:112%}
+.note{font-size:13px;color:var(--mute)}
+table.defs td:first-child{font-weight:700;white-space:nowrap}
+@media(max-width:600px){table.defs td:first-child{white-space:normal}}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:6px}
+.key i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:5px}
+#copied{font-size:13px;color:var(--ok)}
+@media(max-width:900px){.main{grid-template-columns:1fr}.ctrl{order:2}.two{grid-template-columns:1fr}.top{grid-template-columns:1fr}.ship{text-align:left}}
+@media(max-width:600px){.fig{min-height:340px}table{font-size:13px}td,th{padding:6px 4px}}
+</style>
+
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Hull, propeller and engine, matched</h1>
+      <p class="lede">Choose the margins, the propeller and the engine; the operating point moves on the engine's load diagram. Holtrop-Mennen hull, Wageningen B-series propeller, as in SP02.</p>
+    </div>
+    <div class="ship" id="ship"></div>
+  </div>
+
+  <div class="main">
+    <div class="ctrl">
+      <fieldset><legend>Margins and speed</legend>
+        <div class="row"><label for="V">design speed</label><output id="oV"></output><input id="V" type="range" min="14" max="21" step="0.25"></div>
+        <div class="row"><label for="SM">sea margin on resistance</label><output id="oSM"></output><input id="SM" type="range" min="0" max="0.35" step="0.01"></div>
+        <div class="row"><label for="DM">design margin on resistance</label><output id="oDM"></output><input id="DM" type="range" min="0" max="0.15" step="0.01"></div>
+        <div class="row"><label for="EM">engine margin (CSR / MCR)</label><output id="oEM"></output><input id="EM" type="range" min="0.75" max="1" step="0.01"></div>
+      </fieldset>
+      <fieldset><legend>Propeller</legend>
+        <div class="row"><label for="Z">blades Z</label><output id="oZ"></output><input id="Z" type="range" min="3" max="6" step="1"></div>
+        <div class="row"><label for="D">diameter D</label><output id="oD"></output><input id="D" type="range" min="3.5" step="0.01"></div>
+        <div class="row"><label for="PD">pitch ratio P/D</label><output id="oPD"></output><input id="PD" type="range" min="0.5" max="1.4" step="0.01"></div>
+        <div class="row"><label for="AE">blade area AE/A0</label><output id="oAE"></output><input id="AE" type="range" min="0.3" max="1.05" step="0.01"></div>
+      </fieldset>
+      <fieldset><legend>Engine</legend>
+        <select id="eng" aria-label="engine"></select>
+        <div class="row"><label for="cyl">cylinders</label><output id="ocyl"></output><input id="cyl" type="range" min="0" step="1"></div>
+        <div class="row"><label for="gear">gearbox ratio (engine / propeller)</label><output id="ogear"></output><input id="gear" type="range" min="1" max="8" step="0.01"></div>
+        <details id="mineBox"><summary>Add your own engine</summary>
+          <div class="mine" style="margin-top:8px">
+            <label class="wide">name<input id="mName" type="text" value="My engine"></label>
+            <label>kW per cylinder, diesel<input id="mKw" type="number" value="1200" min="50" step="10"></label>
+            <label>kW per cylinder, gas<input id="mKwg" type="number" value="1150" min="0" step="10"></label>
+            <label>nominal speed, rpm<input id="mN" type="number" value="500" min="50" step="1"></label>
+            <label>lowest speed, % nominal<input id="mMin" type="number" value="40" min="5" max="90" step="1"></label>
+            <label class="wide">cylinder numbers (comma separated)<input id="mCyl" type="text" value="6,7,8,9,10,12,14,16"></label>
+            <label class="wide"><span><input id="mDirect" type="checkbox"> direct drive, no gearbox (a two-stroke)</span></label>
+            <label class="wide">load diagram, diesel mode: one point per line, % nominal speed and % MCR (optional; must hold 100, 100)<textarea id="mPd" rows="4" placeholder="40, 30&#10;60, 55&#10;80, 80&#10;100, 100"></textarea></label>
+            <label class="wide">load diagram, gas mode: % nominal speed and % of the diesel MCR (optional)<textarea id="mPg" rows="4" placeholder="50, 40&#10;75, 72&#10;100, 95"></textarea></label>
+          </div>
+          <div class="btns" style="margin-top:8px"><button id="mAdd" type="button">Use my engine</button></div>
+          <p class="note">Values from the engine's project guide; read the points off its load diagram (paste two columns from Excel). Without points the course rule is used: constant torque, and in gas mode 0.9 torque below half speed. Gas mode: 0 kW if the engine has none. Saved in this browser only.</p>
+          <p class="note" id="mErr" style="color:var(--red)"></p>
+        </details>
+      </fieldset>
+      <fieldset><legend>Ship</legend>
+        <details id="shipBox"><summary>Use your own ship</summary>
+          <div class="mine" style="margin-top:8px">
+            <label class="wide">paste SP02_1_resistance.csv from your results folder<textarea id="sCsv" rows="4" placeholder="V kn,Fn,R_T kN,..."></textarea></label>
+            <label>draught T, m<input id="sT" type="number" step="0.01" min="3"></label>
+            <label>contract speed, kn<input id="sV" type="number" step="0.25" min="8"></label>
+          </div>
+          <div class="btns" style="margin-top:8px"><button id="sUse" type="button">Use my ship</button><button id="sBack" type="button">Back to Baseline A</button></div>
+          <p class="note">The diameter limit (0.70 T) and the shaft depth follow from the draught, as in SP02. Curves are drawn only over the speeds of your table.</p>
+          <p class="note" id="sErr" style="color:var(--red)"></p>
+        </details>
+      </fieldset>
+      <div class="btns">
+        <button id="opt" type="button">SP02's optimum</button>
+        <button id="reset" type="button">Reset</button>
+        <button id="copy" type="button">Copy my design</button>
+      </div>
+      <span id="copied" aria-live="polite"></span>
+      <pre id="copybox" hidden style="font-size:12px;background:var(--panel);padding:10px;margin:0;overflow-x:auto;white-space:pre"></pre>
+    </div>
+
+    <div>
+      <div class="fig" id="fEng"><svg aria-label="engine load diagram"></svg></div>
+      <div class="key">
+        <span><i style="color:var(--ink)"></i>diesel limit</span>
+        <span><i style="color:var(--grey);border-top-style:dashed"></i>gas mode limit</span>
+        <span><i style="color:var(--blue)"></i>propeller, trial (design margin)</span>
+        <span><i style="color:var(--red)"></i>propeller, service (design and sea margins)</span>
+        <span><i style="color:var(--ok)"></i>light-running margin at CSR</span>
+      </div>
+      <div class="figs" id="figs"></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>Open water: the propeller on its own</h2>
+    <div class="fig small" id="fOw"><svg aria-label="open-water diagram"></svg></div>
+    <div class="key">
+      <span><i style="color:var(--ink)"></i>K<sub>T</sub></span><span><i style="color:var(--grey)"></i>10 K<sub>Q</sub></span><span><i style="color:var(--red)"></i>η<sub>0</sub></span>
+    </div>
+  </div>
+  <div>
+    <h2>Checks and the chain of efficiencies</h2>
+    <div style="overflow-x:auto"><table id="checks"></table></div>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>Definitions</h2>
+  <p class="note" style="margin:0 0 10px">As used here, in the SP02 program and in your report. Klein Woud and Stapersma (2002), ch. 11, unless noted.</p>
+  <div style="overflow-x:auto"><table class="defs">
+    <thead><tr><th>term</th><th>meaning</th><th class="n">typical</th></tr></thead><tbody>
+    <tr><td>trial condition</td><td>Clean hull, calm and deep water, as in the towing tank: the Holtrop-Mennen resistance times the design margin.</td><td class="n">—</td></tr>
+    <tr><td>service condition</td><td>The hull fouled and the sea up: trial resistance times (1 + sea margin).</td><td class="n">—</td></tr>
+    <tr><td>design margin</td><td>Margin on the predicted calm-water resistance, for the uncertainty of the prediction at this stage of the design (course choice; on trial and service alike).</td><td class="n">5 %</td></tr>
+    <tr><td>sea margin</td><td>Service resistance over trial resistance: fouling, weather, displacement (eq. 11.1).</td><td class="n">10–25 %</td></tr>
+    <tr><td>MCR</td><td>Maximum continuous rating: 100 % power at 100 % (nominal) engine speed.</td><td class="n">—</td></tr>
+    <tr><td>CSR</td><td>Continuous service rating: the power at the design speed in service, where the engine runs most of its life.</td><td class="n">—</td></tr>
+    <tr><td>engine margin</td><td>CSR over MCR (eq. 11.4).</td><td class="n">0.80–0.90</td></tr>
+    <tr><td>propeller curve</td><td>Brake power against engine speed for one condition, with the propeller fixed; close to P ∝ n³, the propeller law.</td><td class="n">—</td></tr>
+    <tr><td>light-running margin</td><td>At CSR power, the engine speed on the trial curve minus that on the service curve, over the nominal speed (eq. 11.5). It lets the engine keep its power as the clean ship fouls. With a fixed pitch either the sea margin or the light-running margin is chosen; the other follows.</td><td class="n">5–6 %</td></tr>
+    <tr><td>light / heavy propeller</td><td>Light: it absorbs less power at a given speed, so the engine reaches its nominal speed before its power ("stopped by the engine speed"). Heavy: it absorbs more, so the engine reaches its torque limit first.</td><td class="n">—</td></tr>
+    <tr><td>layout (load) diagram</td><td>The engine's allowed power against speed: torque limit, gas-mode limit, nominal speed, from the maker's project guide.</td><td class="n">—</td></tr>
+    <tr><td>gear ratio</td><td>Engine speed over propeller speed; 1 for a direct-drive two-stroke.</td><td class="n">—</td></tr>
+    <tr><td>advance ratio J</td><td>J = V<sub>A</sub> / (n D), with V<sub>A</sub> = V (1 − w) the speed of the water into the propeller.</td><td class="n">—</td></tr>
+    <tr><td>efficiencies</td><td>η<sub>0</sub> open water (B-series); η<sub>H</sub> = (1 − t)/(1 − w) hull; η<sub>R</sub> relative rotative; η<sub>D</sub> = η<sub>H</sub> η<sub>R</sub> η<sub>0</sub> propulsive; η<sub>S</sub> η<sub>G</sub> shaft and gearbox.</td><td class="n">η<sub>0</sub> 0.55–0.65</td></tr>
+    <tr><td>Keller's criterion</td><td>The least blade area ratio A<sub>E</sub>/A<sub>0</sub> that avoids harmful cavitation, from the thrust, the diameter and the shaft depth (Keller 1966).</td><td class="n">—</td></tr>
+    <tr><td>largest diameter</td><td>D ≤ 0.70 T, the course rule for the stern clearance.</td><td class="n">0.70 T</td></tr>
+    <tr><td>PTO / PTI</td><td>Power take-off: the shaft generator driven by the main engine. Power take-in: the same machine as a motor, fed by the gensets (take-home, booster).</td><td class="n">—</td></tr>
+    <tr><td>combinator</td><td>A controllable-pitch propeller run at the nominal engine speed, so the shaft generator keeps its frequency; the pitch sets the thrust.</td><td class="n">—</td></tr>
+  </tbody></table></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>Guided questions</h2>
+  <p class="note" style="margin:0 0 12px">Start each one from SP02's optimum (button above). Change one thing, read the figures, answer in your report (STU-SP02), and press Copy my design for the values.</p>
+  <ol class="q">
+    <li><b>Sea margin.</b> Raise it from 10 % to 25 %. How much does the service speed at CSR fall, and how much more engine would 18 kn need? Why does the red curve move so little compared with the operating point?</li>
+    <li><b>The stern limit.</b> Make D 10 % smaller than the largest the stern allows and find the best P/D again. What happens to η<sub>0</sub> and to the power? Why is the largest diameter usually the best?</li>
+    <li><b>Propeller speed.</b> Move the gearbox ratio so the propeller turns faster and slower. Where is η<sub>0</sub> highest for your diameter? Compare with the curve of SP02's optimum in the report.</li>
+    <li><b>Blades and blade area.</b> Compare Z = 4 and Z = 5 at the same D and rpm. Watch Keller's least blade area in the checks: what does cavitation cost in η<sub>0</sub>?</li>
+    <li><b>Pitch and light running.</b> With a fixed pitch, choose P/D or the gear so the service curve meets the CSR at nominal speed. Where does the trial curve meet the CSR? The gap over the nominal speed is the light-running margin (Klein Woud and Stapersma: 5-6 %). Why is it so small here, and why does a controllable-pitch propeller not need one?</li>
+    <li><b>The engine.</b> Take 9 cylinders, then 12. Can 9 reach the design speed in service? What does the extra engine of 12 cost (price, part load, fuel)? Then add an engine of your own from a maker's project guide and compare.</li>
+    <li><b>The shaft generator and gas mode.</b> At the operating speed the CPP runs at the nominal engine speed and the PTO adds its shaft power (checks). Is the engine still inside its gas-mode limit? Where does gas mode limit the ship?</li>
+    <li><b>Back to the Baseline.</b> The Baseline assumed η<sub>0</sub> = 0.60. Compare with your propeller's η<sub>0</sub> and say how much MCR that assumption saved or cost.</li>
+  </ol>
+</div></div>
+
+<script>
+{
+const DATA = {"ship":{"name":"Baseline A","L":167.7,"B":27.08,"T":7.834,"CB":0.6202,"V":18.0,"V_OP":15.44},"res":[[6.0,63.42,0.294,0.1813,1.0125],[6.25,68.53,0.2936,0.1813,1.0125],[6.5,73.83,0.2932,0.1813,1.0125],[6.75,79.32,0.2928,0.1813,1.0125],[7.0,84.99,0.2924,0.1813,1.0125],[7.25,90.85,0.2921,0.1813,1.0125],[7.5,96.9,0.2918,0.1813,1.0125],[7.75,103.12,0.2915,0.1813,1.0125],[8.0,109.53,0.2912,0.1813,1.0125],[8.25,116.13,0.2909,0.1813,1.0125],[8.5,122.91,0.2906,0.1813,1.0125],[8.75,129.88,0.2903,0.1813,1.0125],[9.0,137.03,0.2901,0.1813,1.0125],[9.25,144.37,0.2898,0.1813,1.0125],[9.5,151.9,0.2896,0.1813,1.0125],[9.75,159.62,0.2893,0.1813,1.0125],[10.0,167.54,0.2891,0.1813,1.0125],[10.25,175.66,0.2889,0.1813,1.0125],[10.5,183.99,0.2887,0.1813,1.0125],[10.75,192.52,0.2885,0.1813,1.0125],[11.0,201.28,0.2883,0.1813,1.0125],[11.25,210.26,0.2881,0.1813,1.0125],[11.5,219.48,0.2879,0.1813,1.0125],[11.75,228.92,0.2877,0.1813,1.0125],[12.0,238.61,0.2875,0.1813,1.0125],[12.25,248.6,0.2873,0.1813,1.0125],[12.5,258.89,0.2871,0.1813,1.0125],[12.75,269.42,0.287,0.1813,1.0125],[13.0,280.19,0.2868,0.1813,1.0125],[13.25,291.26,0.2866,0.1813,1.0125],[13.5,302.73,0.2865,0.1813,1.0125],[13.75,314.67,0.2863,0.1813,1.0125],[14.0,327.08,0.2862,0.1813,1.0125],[14.25,339.85,0.286,0.1813,1.0125],[14.5,352.83,0.2859,0.1813,1.0125],[14.75,365.96,0.2857,0.1813,1.0125],[15.0,379.34,0.2856,0.1813,1.0125],[15.25,393.19,0.2855,0.1813,1.0125],[15.5,407.74,0.2853,0.1813,1.0125],[15.75,423.21,0.2852,0.1813,1.0125],[16.0,439.73,0.2851,0.1813,1.0125],[16.25,457.24,0.285,0.1813,1.0125],[16.5,475.55,0.2848,0.1813,1.0125],[16.75,494.32,0.2847,0.1813,1.0125],[17.0,513.17,0.2846,0.1813,1.0125],[17.25,531.81,0.2845,0.1813,1.0125],[17.5,550.13,0.2844,0.1813,1.0125],[17.75,568.24,0.2842,0.1813,1.0125],[18.0,586.42,0.2841,0.1813,1.0125],[18.25,605.06,0.284,0.1813,1.0125],[18.5,624.6,0.2839,0.1813,1.0125],[18.75,645.46,0.2838,0.1813,1.0125],[19.0,668.05,0.2837,0.1813,1.0125],[19.25,692.71,0.2836,0.1813,1.0125],[19.5,719.73,0.2835,0.1813,1.0125],[19.75,749.32,0.2834,0.1813,1.0125],[20.0,781.55,0.2833,0.1813,1.0125],[20.25,816.39,0.2832,0.1813,1.0125],[20.5,853.64,0.2831,0.1813,1.0125],[20.75,892.91,0.283,0.1813,1.0125],[21.0,933.69,0.2829,0.1813,1.0125],[21.25,975.33,0.2828,0.1813,1.0125],[21.5,1017.14,0.2827,0.1813,1.0125],[21.75,1058.44,0.2827,0.1813,1.0125],[22.0,1098.61,0.2826,0.1813,1.0125]],"Dmax":5.484,"depth":4.818,"etaSG":0.97,"EM":0.9,"SM":0.15,"DM":0.05,"LRM":0.05,"kw_cyl":1050.0,"kw_cyl_gas":1000.0,"n_eng":514.0,"cylinders":[6,7,8,9,12,14,16,18],"n_min":0.4,"gas_torque":0.9,"pto_shaft":757.9,"program":{"Z":5,"D":5.466,"PD":1.0,"AE":0.748,"n_cyl":12,"gear":4.109,"eta0":0.5853,"P_B":9974.3},"KT":[[0.00880496,0.0,0.0,0.0,0.0],[-0.204554,1.0,0.0,0.0,0.0],[0.166351,0.0,1.0,0.0,0.0],[0.158114,0.0,2.0,0.0,0.0],[-0.147581,2.0,0.0,1.0,0.0],[-0.481497,1.0,1.0,1.0,0.0],[0.415437,0.0,2.0,1.0,0.0],[0.0144043,0.0,0.0,0.0,1.0],[-0.0530054,2.0,0.0,0.0,1.0],[0.0143481,0.0,1.0,0.0,1.0],[0.0606826,1.0,1.0,0.0,1.0],[-0.0125894,0.0,0.0,1.0,1.0],[0.0109689,1.0,0.0,1.0,1.0],[-0.133698,0.0,3.0,0.0,0.0],[0.00638407,0.0,6.0,0.0,0.0],[-0.00132718,2.0,6.0,0.0,0.0],[0.168496,3.0,0.0,1.0,0.0],[-0.0507214,0.0,0.0,2.0,0.0],[0.0854559,2.0,0.0,2.0,0.0],[-0.0504475,3.0,0.0,2.0,0.0],[0.010465,1.0,6.0,2.0,0.0],[-0.00648272,2.0,6.0,2.0,0.0],[-0.00841728,0.0,3.0,0.0,1.0],[0.0168424,1.0,3.0,0.0,1.0],[-0.00102296,3.0,3.0,0.0,1.0],[-0.0317791,0.0,3.0,1.0,1.0],[0.018604,1.0,0.0,2.0,1.0],[-0.00410798,0.0,2.0,2.0,1.0],[-0.000606848,0.0,0.0,0.0,2.0],[-0.0049819,1.0,0.0,0.0,2.0],[0.0025983,2.0,0.0,0.0,2.0],[-0.000560528,3.0,0.0,0.0,2.0],[-0.00163652,1.0,2.0,0.0,2.0],[-0.000328787,1.0,6.0,0.0,2.0],[0.000116502,2.0,6.0,0.0,2.0],[0.000690904,0.0,0.0,1.0,2.0],[0.00421749,0.0,3.0,1.0,2.0],[5.65229e-05,3.0,6.0,1.0,2.0],[-0.00146564,0.0,3.0,2.0,2.0]],"KQ":[[0.00379368,0.0,0.0,0.0,0.0],[0.00886523,2.0,0.0,0.0,0.0],[-0.032241,1.0,1.0,0.0,0.0],[0.00344778,0.0,2.0,0.0,0.0],[-0.0408811,0.0,1.0,1.0,0.0],[-0.108009,1.0,1.0,1.0,0.0],[-0.0885381,2.0,1.0,1.0,0.0],[0.188561,0.0,2.0,1.0,0.0],[-0.00370871,1.0,0.0,0.0,1.0],[0.00513696,0.0,1.0,0.0,1.0],[0.0209449,1.0,1.0,0.0,1.0],[0.00474319,2.0,1.0,0.0,1.0],[-0.00723408,2.0,0.0,1.0,1.0],[0.00438388,1.0,1.0,1.0,1.0],[-0.0269403,0.0,2.0,1.0,1.0],[0.0558082,3.0,0.0,1.0,0.0],[0.0161886,0.0,3.0,1.0,0.0],[0.00318086,1.0,3.0,1.0,0.0],[0.015896,0.0,0.0,2.0,0.0],[0.0471729,1.0,0.0,2.0,0.0],[0.0196283,3.0,0.0,2.0,0.0],[-0.0502782,0.0,1.0,2.0,0.0],[-0.030055,3.0,1.0,2.0,0.0],[0.0417122,2.0,2.0,2.0,0.0],[-0.0397722,0.0,3.0,2.0,0.0],[-0.00350024,0.0,6.0,2.0,0.0],[-0.0106854,3.0,0.0,0.0,1.0],[0.00110903,3.0,3.0,0.0,1.0],[-0.000313912,0.0,6.0,0.0,1.0],[0.0035985,3.0,0.0,1.0,1.0],[-0.00142121,0.0,6.0,1.0,1.0],[-0.00383637,1.0,0.0,2.0,1.0],[0.0126803,0.0,2.0,2.0,1.0],[-0.00318278,2.0,3.0,2.0,1.0],[0.00334268,0.0,6.0,2.0,1.0],[-0.00183491,1.0,1.0,0.0,2.0],[0.000112451,3.0,2.0,0.0,2.0],[-2.97228e-05,3.0,6.0,0.0,2.0],[0.000269551,1.0,0.0,1.0,2.0],[0.00083265,2.0,0.0,1.0,2.0],[0.00155334,0.0,2.0,1.0,2.0],[0.000302683,0.0,6.0,1.0,2.0],[-0.0001843,0.0,0.0,2.0,2.0],[-0.000425399,0.0,3.0,2.0,2.0],[8.69243e-05,3.0,3.0,2.0,2.0],[-0.0004659,0.0,6.0,2.0,2.0],[5.54194e-05,1.0,6.0,2.0,2.0]]};
+const RHO = 1025, KN = 0.514444, G = 9.81;
+
+/* the Wageningen B-series (Oosterveld and van Oossanen 1975, as in bseries.py) */
+const poly = (T, J, PD, AE, Z) => { let s = 0; for (const [c, a, b, u, v] of T) s += c * J ** a * PD ** b * AE ** u * Z ** v; return s; };
+const KT = (J, PD, AE, Z) => poly(DATA.KT, J, PD, AE, Z);
+const KQ = (J, PD, AE, Z) => poly(DATA.KQ, J, PD, AE, Z);
+const eta0 = (J, PD, AE, Z) => J * KT(J, PD, AE, Z) / (2 * Math.PI * KQ(J, PD, AE, Z));
+function J_where(PD, AE, Z, c) {            /* KT(J) = c J^2 (D given) */
+  const g = J => KT(J, PD, AE, Z) - c * J * J;
+  let a = 0.02, ga = g(a);
+  for (let k = 1; k <= 400; k++) {
+    const b = 0.02 + 1.58 * k / 400, gb = g(b);
+    if (ga > 0 && gb <= 0) { let lo = a, hi = b; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (g(m) > 0) lo = m; else hi = m; } return (lo + hi) / 2; }
+    a = b; ga = gb;
+  }
+  return null;
+}
+/* the hull: Holtrop-Mennen of SP02, interpolated (calm, clean, at the design draught) */
+function hull(V) {
+  const R = SHIP.res; if (V <= R[0][0]) return R[0]; if (V >= R[R.length - 1][0]) return R[R.length - 1];
+  let i = 0; while (R[i + 1][0] < V) i++;
+  const f = (V - R[i][0]) / (R[i + 1][0] - R[i][0]);
+  return R[i].map((x, k) => x + f * (R[i + 1][k] - x));
+}
+/* the propeller behind the ship at V with the resistance times f: propeller rpm, J, eta0, P_B (kW) */
+function point(V, f, p) {
+  const [, RT, w, t, etaR] = hull(V);
+  const Th = f * RT / (1 - t) * 1e3, VA = V * KN * (1 - w);
+  const J = J_where(p.PD, p.AE, p.Z, Th / (RHO * VA * VA * p.D * p.D));
+  if (J === null) return null;
+  const n = VA / (J * p.D), Q = KQ(J, p.PD, p.AE, p.Z) * RHO * n * n * p.D ** 5;
+  const PD_kW = 2 * Math.PI * n * Q / 1e3 / etaR;
+  return { V, rpm: n * 60, J, eta0: eta0(J, p.PD, p.AE, p.Z), PB: PD_kW / DATA.etaSG, Th: Th / 1e3, VA, w, t, etaR, RT: f * RT };
+}
+const keller = (Th_kN, D, Z) => (1.3 + 0.3 * Z) * Th_kN * 1e3 / ((101325 + RHO * G * SHIP.depth - 1700) * D * D) + 0.2;
+/* the curve of a condition, over the speeds of the resistance table */
+const curve = (f, p) => { const out = [], R = SHIP.res; for (let V = R[0][0]; V <= R[R.length - 1][0] + 1e-9; V += 0.25) { const q = point(V, f, p); if (q) out.push(q); } return out; };
+/* the pitch a CPP needs to give the thrust at this rpm (null outside 0.5-1.4) */
+function pitchFor(p, Th_kN, VA, rpm) {
+  const n = rpm / 60, J = VA / (n * p.D), need = Th_kN * 1e3 / (RHO * n * n * p.D ** 4), f = PD => KT(J, PD, p.AE, p.Z) - need;
+  if (f(0.5) > 0 || f(1.4) < 0) return null;
+  let lo = 0.5, hi = 1.4; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (f(m) > 0) hi = m; else lo = m; } return (lo + hi) / 2;
+}
+function atPower(c, P, gear, nmax) {         /* the fastest point of a curve with power <= P and engine speed <= nmax */
+  let best = null;
+  for (let i = 0; i + 1 < c.length; i++) {
+    const a = c[i], b = c[i + 1], na = gear * a.rpm, nb = gear * b.rpm;
+    if (a.PB > P || na > nmax) break;
+    const fP = b.PB > P ? (P - a.PB) / (b.PB - a.PB) : 1, fn = nb > nmax ? (nmax - na) / (nb - na) : 1, f = Math.min(fP, fn);
+    best = { V: a.V + f * (b.V - a.V), n: na + f * (nb - na), P: a.PB + f * (b.PB - a.PB), by: fn < fP ? "speed" : fP < 1 ? "power" : null };
+    if (f < 1) break;
+  }
+  return best;
+}
+/* the ship: Baseline A (SP02), or the group's own resistance table */
+const BASE = { name: DATA.ship.name, res: DATA.res, T: DATA.ship.T, Dmax: DATA.Dmax, depth: DATA.depth, V: DATA.ship.V, own: false };
+let SHIP = BASE;
+/* engines: the course's, the lecturer's list (engines.csv beside this page, on the portal), and the students' own */
+const ENGINES = [{ name: "MAN 51/60DF (course, 60 Hz)", kw: DATA.kw_cyl, kwg: DATA.kw_cyl_gas, n: DATA.n_eng, nmin: DATA.n_min, cyl: DATA.cylinders, direct: false, src: "course" }];
+let MINE_AT = -1;
+try { const m = JSON.parse(localStorage.getItem("sp02_my_engine") || "null"); if (m) { ENGINES.push(m); MINE_AT = ENGINES.length - 1; } } catch (e) {}
+const pts = t => String(t || "").split(/[\n;]+/).map(l => l.trim().split(/[\s,:\t]+/).map(Number)).filter(q => q.length >= 2 && isFinite(q[0]) && isFinite(q[1])).map(q => [q[0], q[1]]).sort((a, b) => a[0] - b[0]);
+function engLimit(e, ncyl, nrpm, gas) {      /* the most power at engine speed nrpm; maker's points if given, else the course rule */
+  let x = nrpm / e.n; if (x > 1 && x < 1 + 1e-4) x = 1;
+  const P = gas ? e.pg : e.pd;
+  if (P && P.length) {
+    if (x < P[0][0] / 100 - 1e-9 || x > P[P.length - 1][0] / 100 + 1e-9) return null;
+    let i = 0; while (i + 2 < P.length && P[i + 1][0] / 100 < x) i++;
+    const a = P[i], b = P[i + 1], f = (x - a[0] / 100) / ((b[0] - a[0]) / 100);
+    return ncyl * e.kw * (a[1] + f * (b[1] - a[1])) / 100;
+  }
+  const Pr = ncyl * (gas ? e.kwg : e.kw);
+  if (x < e.nmin - 1e-9 || x > 1 + 1e-9) return null;
+  const k = gas ? (x <= 0.5 ? DATA.gas_torque : x >= 0.75 ? 1 : DATA.gas_torque + (1 - DATA.gas_torque) * (x - 0.5) / 0.25) : 1;
+  return Pr * x * k;
+}
+const engMin = e => e.pd && e.pd.length ? e.pd[0][0] / 100 : e.nmin;
+
+/* the state */
+const $ = id => document.getElementById(id);
+const P0 = DATA.program;
+const START = { V: DATA.ship.V, SM: +DATA.SM.toFixed(2), DM: DATA.DM, EM: DATA.EM, Z: P0.Z, D: +P0.D.toFixed(2), PD: +P0.PD.toFixed(2), AE: +P0.AE.toFixed(2), eng: 0, cyl: DATA.cylinders.indexOf(P0.n_cyl), gear: +P0.gear.toFixed(2) };
+let S = Object.assign({}, START);
+$("D").max = DATA.Dmax.toFixed(2);
+function syncEngine() {
+  const e = ENGINES[S.eng];
+  $("eng").innerHTML = ENGINES.map((x, i) => `<option value="${i}">${esc(x.name)}</option>`).join("");
+  $("eng").value = S.eng;
+  $("cyl").max = e.cyl.length - 1; S.cyl = Math.min(S.cyl, e.cyl.length - 1);
+  if (e.direct) { S.gear = 1; $("gear").disabled = true; } else $("gear").disabled = false;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function put() { for (const k of ["V", "SM", "DM", "EM", "Z", "D", "PD", "AE", "cyl", "gear"]) $(k).value = S[k]; }
+for (const k of ["V", "SM", "DM", "EM", "Z", "D", "PD", "AE", "cyl", "gear"]) $(k).addEventListener("input", () => { S[k] = +$(k).value; draw(); });
+$("eng").addEventListener("change", () => { S.eng = +$("eng").value; S.cyl = 0; syncEngine(); put(); draw(); });
+$("opt").addEventListener("click", () => { useShip(BASE); S = Object.assign({}, START); syncEngine(); put(); draw(); });
+$("reset").addEventListener("click", () => { useShip(BASE); S = Object.assign({}, START); syncEngine(); put(); draw(); });
+function useShip(sh) { SHIP = sh; $("D").max = sh.Dmax.toFixed(2); $("V").min = Math.max(6, Math.ceil(sh.res[0][0])); $("V").max = Math.floor(sh.res[sh.res.length - 1][0]); showShip(); }
+$("sUse").addEventListener("click", () => {
+  $("sErr").textContent = "";
+  const lines = $("sCsv").value.trim().split(/\r?\n/).map(l => l.split(/[,;\t]/).map(x => x.trim().replace(/^"|"$/g, "")));
+  const h = (lines[0] || []).map(x => x.toLowerCase());
+  const col = k => h.findIndex(x => x.startsWith(k));
+  const iV = col("v kn"), iR = col("r_t"), iw = h.indexOf("w"), it = h.indexOf("t"), ie = col("eta_r");
+  const T = +$("sT").value, V = +$("sV").value || DATA.ship.V;
+  if ([iV, iR, iw, it, ie].some(i => i < 0)) { $("sErr").textContent = "Paste the whole SP02_1_resistance.csv, with its header line (V kn, R_T kN, w, t, eta_R)."; return; }
+  const res = lines.slice(1).map(r => [+r[iV], +r[iR], +r[iw], +r[it], +r[ie]]).filter(r => r.every(isFinite)).sort((a, b) => a[0] - b[0]);
+  if (res.length < 4) { $("sErr").textContent = "At least 4 speeds are needed."; return; }
+  if (!(T > 2)) { $("sErr").textContent = "Give the draught T of your ship."; return; }
+  if (V < res[0][0] || V > res[res.length - 1][0]) { $("sErr").textContent = "The contract speed must lie inside the speeds of the table."; return; }
+  const Dmax = 0.70 * T;
+  useShip({ name: "Your ship", res, T, Dmax, depth: T - 0.55 * Dmax, V, own: true });
+  S.V = V; S.D = Math.min(S.D, +Dmax.toFixed(2)); put(); draw();
+});
+$("sBack").addEventListener("click", () => { useShip(BASE); S.V = DATA.ship.V; put(); draw(); });
+$("mAdd").addEventListener("click", () => {
+  const cyl = $("mCyl").value.split(",").map(x => parseInt(x, 10)).filter(x => x > 0).sort((a, b) => a - b);
+  const pd = pts($("mPd").value), pg = pts($("mPg").value);
+  $("mErr").textContent = "";
+  for (const [P, lab] of [[pd, "diesel"], [pg, "gas"]]) if (P.length) {
+    if (P.length < 3) { $("mErr").textContent = `The ${lab} diagram needs 3 points or more.`; return; }
+    if (P.some(q => q[0] <= 0 || q[0] > 120 || q[1] < 0 || q[1] > 120)) { $("mErr").textContent = `The ${lab} points must be % values between 0 and 120.`; return; }
+  }
+  if (pd.length && !pd.some(q => Math.abs(q[0] - 100) < 0.5 && Math.abs(q[1] - 100) < 0.5)) { $("mErr").textContent = "The diesel diagram must hold the MCR point: 100, 100."; return; }
+  const m = { name: $("mName").value.trim().slice(0, 60) || "My engine", kw: Math.max(50, +$("mKw").value || 0), kwg: Math.max(0, +$("mKwg").value || 0),
+    n: Math.max(50, +$("mN").value || 0), nmin: Math.min(0.9, Math.max(0.05, (+$("mMin").value || 40) / 100)), cyl: cyl.length ? cyl : [6], direct: $("mDirect").checked, pd, pg, src: "mine" };
+  if (MINE_AT > 0) ENGINES[MINE_AT] = m; else { ENGINES.push(m); MINE_AT = ENGINES.length - 1; }
+  try { localStorage.setItem("sp02_my_engine", JSON.stringify(m)); } catch (e) {}
+  S.eng = MINE_AT; S.cyl = 0; if (m.direct) S.gear = 1; syncEngine(); put(); draw();
+});
+$("copy").addEventListener("click", () => {
+  const r = LAST; if (!r) return;
+  const e = r.e, q = v => JSON.stringify(v);
+  const pl = P => P && P.length ? "[" + P.map(x => `[${x[0]}, ${x[1]}]`).join(", ") + "]" : "None";
+  const t = `MY_DESIGN = {                     # pasted from the SP02 explorer, ${new Date().toLocaleDateString("en-GB")}
+    "V": ${S.V},                       # kn, design speed
+    "DESIGN_MARGIN": ${S.DM.toFixed(2)},           # on the predicted resistance
+    "SEA_MARGIN": ${S.SM.toFixed(2)},              # on the resistance, service / trial
+    "ENGINE_MARGIN": ${S.EM.toFixed(2)},           # CSR / MCR
+    "Z": ${S.Z}, "D": ${S.D.toFixed(2)}, "PD": ${S.PD.toFixed(2)}, "AE": ${S.AE.toFixed(2)},   # the propeller
+    "ENGINE": {"name": ${q(e.name)}, "kw_cyl": ${e.kw}, "kw_cyl_gas": ${e.kwg}, "rpm": ${e.n},
+               "n_min": ${e.nmin}, "cylinders": [${e.cyl.join(", ")}], "direct": ${e.direct ? "True" : "False"},
+               "points_diesel": ${pl(e.pd)},
+               "points_gas": ${pl(e.pg)}},
+    "N_CYL": ${r.ncyl},                      # cylinders chosen
+    "GEAR": ${r.gear.toFixed(2)},                    # engine rpm / propeller rpm
+}${SHIP.own ? "\n# designed on the group's own resistance table (T " + SHIP.T + " m)" : ""}
+# explorer: ${r.sv ? fmt(r.sv.PB) + " kW and " + r.sv.rpm.toFixed(1) + " rpm at " + S.V + " kn in service, eta0 " + r.sv.eta0.toFixed(3) : "the propeller cannot give the thrust"}; at CSR ${r.atS ? r.atS.V.toFixed(2) : "-"} kn in service`;
+  const done = () => { $("copied").textContent = "Copied."; setTimeout(() => $("copied").textContent = "", 2500); };
+  $("copybox").textContent = t; $("copybox").hidden = false;
+  try { navigator.clipboard.writeText(t).then(done, () => {}); } catch (e) {}
+});
+const fmt = x => Math.round(x).toLocaleString("en-GB");
+
+let LAST = null;
+function compute() {
+  const e = ENGINES[S.eng], ncyl = e.cyl[S.cyl], MCR = ncyl * e.kw, CSR = S.EM * MCR, gear = e.direct ? 1 : S.gear;
+  const p = { Z: S.Z, D: S.D, PD: S.PD, AE: S.AE };
+  const fT = 1 + S.DM, fS = (1 + S.DM) * (1 + S.SM);
+  const tr = curve(fT, p), sc = curve(fS, p);
+  const sv = point(S.V, fS, p), tv = point(S.V, fT, p);
+  const atS = atPower(sc, CSR, gear, e.n), atT = atPower(tr, CSR, gear, e.n), top = atPower(tr, MCR, gear, e.n);
+  const free = c => { for (let i = 0; i + 1 < c.length; i++) if (c[i].PB <= CSR && CSR <= c[i + 1].PB)
+    return gear * (c[i].rpm + (CSR - c[i].PB) / (c[i + 1].PB - c[i].PB) * (c[i + 1].rpm - c[i].rpm)); return NaN; };
+  const nT = free(tr), nS = free(sc), lrm = (nT - nS) / e.n;         /* Klein Woud and Stapersma eq. 11.5 */
+  /* the PTO at the operating speed: a CPP at the nominal engine speed */
+  let pto = null; const Vop = DATA.ship.V_OP;
+  if (!SHIP.own || (Vop >= SHIP.res[0][0] && Vop <= SHIP.res[SHIP.res.length - 1][0])) {
+    const [, RT, w, t, etaR] = hull(Vop), Th = fS * RT / (1 - t), VA = Vop * KN * (1 - w), PDc = pitchFor(p, Th, VA, e.n / gear);
+    if (PDc !== null) { const q = point(Vop, fS, Object.assign({}, p, { PD: PDc })); if (q) pto = { PD: PDc, P: q.PB + DATA.pto_shaft, n: q.rpm * gear }; }
+  }
+  return { e, ncyl, MCR, CSR, gear, p, tr, sc, sv, tv, atS, atT, top, nT, nS, lrm, pto };
+}
+
+/* the load diagram */
+function drawEngine(r) {
+  const s = $("fEng").querySelector("svg"), W = s.clientWidth, H = s.clientHeight;
+  const m = { l: 62, r: 18, t: 30, b: 44 }, e = r.e;
+  const xmax = e.n * 1.12, xmin = e.n * Math.max(0.2, engMin(e) - 0.1);
+  const pmax = Math.max(r.MCR * 1.12, r.sv ? r.sv.PB * 1.1 : 0);
+  const X = n => m.l + (n - xmin) / (xmax - xmin) * (W - m.l - m.r), Y = P => H - m.b - P / pmax * (H - m.t - m.b);
+  const path = pts => pts.map((q, i) => (i ? "L" : "M") + X(q[0]).toFixed(1) + " " + Y(q[1]).toFixed(1)).join("");
+  let g = "";
+  const step = pmax > 16000 ? 4000 : pmax > 6000 ? 2000 : 1000;
+  for (let P = 0; P <= pmax; P += step) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(P)}" y2="${Y(P)}" stroke="var(--rule)"/><text x="${m.l - 8}" y="${Y(P) + 4}" text-anchor="end">${fmt(P)}</text>`;
+  const nstep = e.n > 300 ? (W < 520 ? 100 : 50) : (W < 520 ? 20 : 10);
+  for (let n = Math.ceil(xmin / nstep) * nstep; n <= xmax; n += nstep) g += `<text x="${X(n)}" y="${H - m.b + 18}" text-anchor="middle">${n}</text>`;
+  g += `<text x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle" fill="var(--mute)">engine speed (rpm)</text><text x="${m.l - 8}" y="${m.t - 14}" text-anchor="end" fill="var(--mute)">kW</text>`;
+  const lim = gas => { const pts = [], lo = Math.min(engMin(e), e.pg && e.pg.length ? e.pg[0][0] / 100 : 1); for (let k = 0; k <= 120; k++) { const n = e.n * (lo + (1 - lo) * k / 120), P = engLimit(e, r.ncyl, n, gas); if (P !== null) pts.push([n, P]); } return pts; };
+  const dl = lim(false);
+  g += `<path d="${path(dl)} L${X(e.n)} ${Y(0)}" fill="none" stroke="var(--ink)" stroke-width="2.4"/>`;
+  if (e.kwg > 0 || (e.pg && e.pg.length)) g += `<path d="${path(lim(true))}" fill="none" stroke="var(--grey)" stroke-width="2" stroke-dasharray="6 4"/>`;
+  g += `<line x1="${X(e.n * engMin(e))}" x2="${X(e.n)}" y1="${Y(r.CSR)}" y2="${Y(r.CSR)}" stroke="var(--grey)" stroke-dasharray="2 3"/><text x="${X(e.n * engMin(e)) + 4}" y="${Y(r.CSR) - 6}" fill="var(--mute)">CSR ${Math.round(S.EM * 100)} % MCR</text>`;
+  if (isFinite(r.nT) && isFinite(r.nS) && r.nT <= xmax) { const y = Y(r.CSR) + 14;
+    g += `<line x1="${X(r.nS)}" x2="${X(r.nT)}" y1="${y}" y2="${y}" stroke="var(--ok)" stroke-width="2"/><line x1="${X(r.nS)}" x2="${X(r.nS)}" y1="${y - 5}" y2="${y + 5}" stroke="var(--ok)" stroke-width="2"/><line x1="${X(r.nT)}" x2="${X(r.nT)}" y1="${y - 5}" y2="${y + 5}" stroke="var(--ok)" stroke-width="2"/><text x="${X(r.nT) + 6}" y="${y + 4}" fill="var(--ok)">LRM ${(r.lrm * 100).toFixed(1)} %</text>`; }
+  if (r.pto) g += `<rect x="${X(r.pto.n) - 5}" y="${Y(r.pto.P) - 5}" width="10" height="10" fill="var(--ok)"/><text x="${X(r.pto.n) - 10}" y="${Y(r.pto.P) + 4}" text-anchor="end" fill="var(--mute)">${DATA.ship.V_OP} kn + PTO, CPP</text>`;
+  const cv = (c, col) => { const pts = c.map(q => [q.rpm * r.gear, q.PB]).filter(q => q[0] >= xmin && q[0] <= xmax && q[1] <= pmax);
+    const inn = pts.filter(q => q[0] <= e.n), out = pts.filter(q => q[0] >= e.n);
+    if (inn.length && out.length) out.unshift(inn[inn.length - 1]);
+    return (inn.length > 1 ? `<path d="${path(inn)}" fill="none" stroke="${col}" stroke-width="2.4"/>` : "") +
+           (out.length > 1 ? `<path d="${path(out)}" fill="none" stroke="${col}" stroke-width="1.4" stroke-dasharray="4 4" opacity=".6"/>` : ""); };
+  g += cv(r.tr, "var(--blue)") + cv(r.sc, "var(--red)");
+  if (r.sv) { const x = X(r.sv.rpm * r.gear), y = Y(r.sv.PB);
+    const left = x > W * 0.6;
+    g += `<circle cx="${x}" cy="${y}" r="7" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/><text x="${left ? x - 12 : x + 12}" y="${y + 22}" text-anchor="${left ? "end" : "start"}" font-weight="700">${S.V} kn in service: ${fmt(r.sv.PB)} kW</text>`; }
+  if (r.atS) g += `<circle cx="${X(r.atS.n)}" cy="${Y(r.atS.P)}" r="5" fill="var(--bg)" stroke="var(--red)" stroke-width="2.4"/>`;
+  if (r.atT) g += `<circle cx="${X(r.atT.n)}" cy="${Y(r.atT.P)}" r="5" fill="var(--bg)" stroke="var(--blue)" stroke-width="2.4"/>`;
+  g += `<text x="${X(e.n) - 6}" y="${Y(r.MCR) - 8}" text-anchor="end" font-weight="700">MCR ${fmt(r.MCR)} kW</text>`;
+  s.innerHTML = g;
+}
+/* the open-water diagram */
+function drawOw(r) {
+  const s = $("fOw").querySelector("svg"), W = s.clientWidth, H = s.clientHeight, p = r.p;
+  const m = { l: 40, r: 14, t: 12, b: 38 }, X = J => m.l + J / 1.4 * (W - m.l - m.r), Y = v => H - m.b - v / 0.9 * (H - m.t - m.b);
+  let g = "";
+  for (let v = 0; v <= 0.81; v += 0.2) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(1)}</text>`;
+  for (let J = 0; J <= 1.41; J += 0.2) g += `<text x="${X(J)}" y="${H - m.b + 18}" text-anchor="middle">${J.toFixed(1)}</text>`;
+  g += `<text x="${W - m.r}" y="${H - 4}" text-anchor="end" fill="var(--mute)">J = V_A / (n D)</text>`;
+  const ln = (f, col, dash) => { const pts = []; for (let J = 0.02; J <= 1.4; J += 0.01) { const v = f(J); if (v < 0 || v > 0.9) continue; pts.push(`${pts.length ? "L" : "M"}${X(J).toFixed(1)} ${Y(v).toFixed(1)}`); } return `<path d="${pts.join("")}" fill="none" stroke="${col}" stroke-width="2" ${dash ? 'stroke-dasharray="5 4"' : ""}/>`; };
+  g += ln(J => KT(J, p.PD, p.AE, p.Z), "var(--ink)") + ln(J => 10 * KQ(J, p.PD, p.AE, p.Z), "var(--grey)") + ln(J => { const k = KT(J, p.PD, p.AE, p.Z); return k > 0 ? eta0(J, p.PD, p.AE, p.Z) : -1; }, "var(--red)");
+  for (const [q, col, lab] of [[r.sv, "var(--red)", "service"], [r.tv, "var(--blue)", "trial"]]) if (q) {
+    g += `<line x1="${X(q.J)}" x2="${X(q.J)}" y1="${Y(0)}" y2="${Y(q.eta0)}" stroke="${col}" stroke-dasharray="3 3"/><circle cx="${X(q.J)}" cy="${Y(q.eta0)}" r="5" fill="${col}"/>`;
+  }
+  if (r.sv) g += `<text x="${X(r.sv.J) + 8}" y="${Y(r.sv.eta0) - 8}">η0 ${r.sv.eta0.toFixed(3)} at J ${r.sv.J.toFixed(3)}</text>`;
+  s.innerHTML = g;
+}
+function draw() {
+  const r = compute(); LAST = r;
+  $("oV").textContent = S.V.toFixed(2) + " kn"; $("oSM").textContent = Math.round(S.SM * 100) + " %"; $("oDM").textContent = Math.round(S.DM * 100) + " %"; $("oEM").textContent = Math.round(S.EM * 100) + " %";
+  $("oZ").textContent = S.Z; $("oD").textContent = S.D.toFixed(2) + " m"; $("oPD").textContent = S.PD.toFixed(2); $("oAE").textContent = S.AE.toFixed(2);
+  $("ocyl").textContent = r.ncyl; $("ogear").textContent = r.gear.toFixed(2);
+  const sv = r.sv, nEng = sv ? sv.rpm * r.gear : NaN, lim = sv ? engLimit(r.e, r.ncyl, nEng, false) : null;
+  const F = [
+    [r.atS ? r.atS.V.toFixed(2) + " kn" : "—", "speed in service at CSR" + (r.atS && r.atS.by === "speed" ? ", stopped by the engine speed" : "")],
+    [r.atT ? r.atT.V.toFixed(2) + " kn" : "—", "speed on trial at CSR" + (r.atT && r.atT.by === "speed" ? ", stopped by the engine speed" : "")],
+    [sv ? fmt(sv.PB) : "—", `kW brake power at ${S.V} kn in service`],
+    [sv ? Math.round(sv.PB / r.MCR * 100) + " %" : "—", "of MCR at that point"],
+    [sv ? sv.eta0.toFixed(3) : "—", "open-water efficiency η0"],
+    [sv ? sv.rpm.toFixed(1) : "—", "propeller rpm in service"],
+  ];
+  $("figs").innerHTML = F.map(f => `<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join("");
+  const kel = sv ? keller(sv.Th, S.D, S.Z) : NaN;
+  const lrm = r.lrm, limG = sv ? engLimit(r.e, r.ncyl, nEng, true) : null;
+  const C = [];
+  const chk = (name, val, ok, note) => C.push(`<tr><td>${name}</td><td class="n">${val}</td><td class="${ok === null ? "" : ok ? "pass" : "fail"}">${ok === null ? "" : ok ? "PASS" : "FAIL"}</td><td class="note">${note}</td></tr>`);
+  chk("diameter", S.D.toFixed(2) + " m", S.D <= SHIP.Dmax + 1e-6, `the stern allows ${SHIP.Dmax.toFixed(2)} m`);
+  chk("blade area AE/A0", S.AE.toFixed(2), sv ? S.AE >= kel - 1e-3 : null, sv ? `Keller's least: ${kel.toFixed(2)} (cavitation)` : "");
+  chk("the propeller gives the thrust", sv ? "yes" : "no", !!sv, `at ${S.V} kn in service`);
+  if (sv) {
+    chk("engine speed in service", fmt(nEng) + " rpm", nEng <= r.e.n * 1.0001 && nEng >= r.e.n * engMin(r.e) - 1e-6, `nominal ${fmt(r.e.n)} rpm`);
+    chk("power in service, diesel mode", fmt(sv.PB) + " kW", lim !== null && sv.PB <= Math.min(lim, r.CSR) + 1e-6, `CSR ${fmt(r.CSR)} kW; the diagram allows ${lim === null ? "nothing here" : fmt(lim) + " kW"}`);
+    chk("speed at CSR in service", r.atS ? r.atS.V.toFixed(2) + " kn" : "—", r.atS ? r.atS.V >= S.V - 1e-6 : false,
+        `design ${S.V} kn` + (r.atS && r.atS.by === "speed" ? "; the engine reaches its nominal speed before its CSR power: the propeller is light (more P/D or a lower gear)" : ""));
+    chk("power in service, gas mode", fmt(sv.PB) + " kW", limG !== null && sv.PB <= limG + 1e-6, `the gas-mode limit allows ${limG === null ? "nothing here" : fmt(limG) + " kW"}`);
+    chk("light-running margin", isFinite(lrm) ? (lrm * 100).toFixed(1) + " %" : "—", null, "(n trial − n service) at CSR / n nominal; 5-6 % for a fixed pitch (Klein Woud and Stapersma); a CPP sets its pitch instead");
+    const lp = engLimit(r.e, r.ncyl, r.e.n, true);
+    chk("PTO at the operating speed, gas mode", r.pto ? fmt(r.pto.P) + " kW" : "—", r.pto ? lp !== null && r.pto.P <= Math.min(lp, r.CSR) + 1e-6 : false, `${DATA.ship.V_OP} kn, CPP at ${fmt(r.e.n)} rpm (P/D ${r.pto ? r.pto.PD.toFixed(2) : "—"}) + ${fmt(DATA.pto_shaft)} kW PTO; CSR ${fmt(r.CSR)} kW`);
+    const etaH = (1 - sv.t) / (1 - sv.w), etaD = etaH * sv.etaR * sv.eta0;
+    C.push(`<tr><td colspan="4" style="padding-top:14px"><b>Efficiencies at ${S.V} kn in service</b></td></tr>`);
+    chk("hull η_H = (1 − t)/(1 − w)", etaH.toFixed(3), null, `w ${sv.w.toFixed(3)}, t ${sv.t.toFixed(3)} (Holtrop-Mennen)`);
+    chk("relative rotative η_R", sv.etaR.toFixed(3), null, "Holtrop-Mennen");
+    chk("open water η0", sv.eta0.toFixed(3), null, "B-series; the Baseline assumed 0.60");
+    chk("propulsive η_D", etaD.toFixed(3), null, "η_H η_R η0");
+    chk("shaft and gearbox", DATA.etaSG.toFixed(2), null, "SP02");
+    chk("thrust", fmt(sv.Th) + " kN", null, `resistance ${fmt(sv.RT)} kN with the design and sea margins`);
+  }
+  $("checks").innerHTML = `<thead><tr><th>check</th><th class="n">value</th><th></th><th>against</th></tr></thead><tbody>${C.join("")}</tbody>`;
+  drawEngine(r); drawOw(r);
+}
+function showShip() { $("ship").innerHTML = SHIP.own ? `Your ship (pasted table): T ${SHIP.T.toFixed(2)} m, D<sub>max</sub> ${SHIP.Dmax.toFixed(2)} m<br>contract speed ${SHIP.V} kn, ${SHIP.res[0][0]}-${SHIP.res[SHIP.res.length - 1][0]} kn` :
+  `${esc(DATA.ship.name)}: L ${DATA.ship.L} m, B ${DATA.ship.B} m, T ${DATA.ship.T.toFixed(2)} m, C<sub>B</sub> ${DATA.ship.CB.toFixed(3)}<br>contract speed ${DATA.ship.V} kn, operating ${DATA.ship.V_OP} kn`; }
+showShip();
+syncEngine(); put();
+/* the lecturer's engine list: engines.csv beside the page (name,kw_cyl,kw_cyl_gas,rpm,min_speed_pct,cylinders,direct,points_diesel,points_gas,source) */
+try {
+  fetch("engines.csv", { cache: "no-store" }).then(x => x.ok ? x.text() : "").then(txt => {
+    const rows = txt.split(/\r?\n/).filter(l => l.trim() && !l.startsWith("#")).map(l => (l.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || []).map(c => c.replace(/,$/, "").replace(/^"|"$/g, "").replace(/""/g, '"').trim()));
+    if (rows.length < 2) return;
+    const h = rows[0].map(x => x.toLowerCase()), c = k => h.indexOf(k), add = [];
+    for (const r of rows.slice(1)) {
+      const kw = +r[c("kw_cyl")], n = +r[c("rpm")]; if (!(kw > 0 && n > 0) || !r[c("name")]) continue;
+      if (ENGINES.some(e => e.name === r[c("name")])) continue;
+      const cyl = String(r[c("cylinders")] || "").split(/[;\s]+/).map(Number).filter(x => x > 0);
+      add.push({ name: r[c("name")].slice(0, 60), kw, kwg: +r[c("kw_cyl_gas")] || 0, n, nmin: (+r[c("min_speed_pct")] || 40) / 100, cyl: cyl.length ? cyl : [6],
+        direct: /^(y|yes|true|1)$/i.test(r[c("direct")] || ""), pd: pts(r[c("points_diesel")]), pg: pts(r[c("points_gas")]), src: r[c("source")] || "" });
+    }
+    if (!add.length) return;
+    const keep = MINE_AT > 0 ? ENGINES.splice(MINE_AT, 1)[0] : null;
+    ENGINES.push(...add); if (keep) { ENGINES.push(keep); MINE_AT = ENGINES.length - 1; if (S.eng > 0) S.eng = MINE_AT; }
+    syncEngine(); put(); draw();
+  }).catch(() => {});
+} catch (e) {}
+const ro = new ResizeObserver(() => { if (LAST) { drawEngine(LAST); drawOw(LAST); } });
+ro.observe($("fEng")); ro.observe($("fOw"));
+draw();
+window.__sp02 = { point, KT, KQ, keller, compute: () => compute() };
+}
+</script>
