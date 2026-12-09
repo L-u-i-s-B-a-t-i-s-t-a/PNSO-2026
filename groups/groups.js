@@ -407,6 +407,13 @@ var GROUPS = {
         "fresh": true
       },
       {
+        "t": "SP11 Video: the idea, the link with SP05 and D6, and how to use the Explorer (8.7 min, narrated)",
+        "x": "what a surrogate is and why, examples of models, how your SP05 hull feeds the network and the network feeds D6 (optimization), the network, where to trust it, the Explorer step by step, Excel and Python, and a last remark on the same idea in other technologies",
+        "file": "groups/common/sp11/SP11_How_To_narrated.mp4?v=20261209-sp11b",
+        "released": true,
+        "fresh": true
+      },
+      {
         "t": "SP11 Surrogate Explorer: train a neural network on your own model's results (web page)",
         "x": "nothing to install: a Holtrop-Mennen example dataset or your own CSV; trains a one-hidden-layer network, compares it with a linear and a quadratic regression inside and outside the range, tries 1 to 12 neurons, predicts your design with an out-of-range warning, and exports the dataset, the weights, an Excel workbook for Solver and a Python script",
         "file": "groups/common/sp11/SP11_Surrogate_Explorer_Baseline_A.html",

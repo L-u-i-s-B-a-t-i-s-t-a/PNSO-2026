@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1
 <h2>Your role</h2>
 <p>You act as the <b>surrogate-modelling team</b>: you decide what the network learns, how big it is, and where the project may use it instead of the full model (D6).</p>
 <h2>Your project: SP05 feeds SP11, and SP11 feeds D6</h2>
-<p>Group 4 has two specializations that fit together. <b>SP05</b> gives you a parametric hull: from C<sub>B</sub>, LCB, L, B and T it builds the hull and computes its resistance and power. <b>SP11</b> teaches a network to reproduce that calculation, so that the D6 optimiser can ask for thousands of hulls without running it each time. The chain is:</p>
+<p>Group 4 has two specializations that fit together. <b>SP05</b> gives you a parametric hull: from C<sub>B</sub>, LCB, L, B and T it builds the hull and computes its resistance and power. <b>SP11</b> teaches a network to reproduce that calculation, so that D6, your optimization (a search over many candidate designs; the Baseline A search has 640), can try many more hulls without running the full calculation each time. The chain is:</p>
 <ol>
 <li><b>Fix the range with SP05.</b> Use the validity range of the SP05 method: C<sub>B</sub> 0.64 to 0.71, LCB &minus;2 to 0 % (Baseline A is at &minus;4 %, outside), B/T and L/B around Baseline A. Write the range down: it is also the range where the network may be used.</li>
 <li><b>Produce the table of hulls.</b> One row per hull: the five inputs of the page (Fn, C<sub>B</sub>, L/B, B/T, LCB) and one output, the resistance coefficient C<sub>T</sub> &times; 1000 (or the power from your SP05 hull). Two ways, and say in the report which one you used:
