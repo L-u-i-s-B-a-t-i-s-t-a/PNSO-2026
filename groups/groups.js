@@ -144,6 +144,13 @@ var GROUPS = {
         "fresh": true
       },
       {
+        "t": "SP01 Video: the logic, the concepts, and how to use the program (10.5 min, narrated)",
+        "x": "where SP01 sits in the project and what it changes; the concepts (the ship as a floating beam, hogging and sagging, shear and moment, wave loads, section modulus and stress, permissible stress, local and hull-girder strength, the allowable envelopes); then the program step by step: the first run, the results item by item, your own section in my_section.xlsx, my_inputs.py, the report and what to deliver",
+        "file": "groups/common/sp01/SP01_How_To_narrated.mp4",
+        "released": true,
+        "fresh": true
+      },
+      {
         "t": "SP01 Longitudinal Strength, program v1.3 (zip)",
         "x": "SP01 on Baseline B by the BV rules NR467 (July 2026) and NR615. Any Python 3.10 to 3.14 (Anaconda too). Unzip into a new folder; then double-click baseline_B/RUN_SP01_Windows.bat (Mac: open baseline_B/run_sp01.py with IDLE and press F5). The first time it prepares itself (a few minutes, internet needed), then your draft report D9_SP01 opens. Design your own midship section in specializations/my_section.xlsx and run again: every member you give is checked. v1.3 (9 Dec): runs with any Python 3.10-3.14 and its own package versions (Anaconda's numpy error fixed); the results are unchanged. Read the README first",
         "file": "groups/G1/Baseline_B_SP01_v1.3.zip?v=20261209-sp01",
@@ -219,16 +226,30 @@ var GROUPS = {
         "released": false
       },
       {
-        "t": "SP01 Longitudinal Strength, program v1.1 (zip)",
-        "x": "SP01 on Baseline A by the BV rules NR467 (July 2026) and NR615. Any Python 3.10 to 3.14 (Anaconda too). First set the double bottom h_DB = B/20 in inputs.py (our email of 8 Dec). Unzip and copy the folder specializations into your program folder hold_capacity, beside main.py; then double-click RUN_SP01_Windows.bat (Mac: open run_sp01.py with IDLE and press F5). The first time it prepares itself (a few minutes, internet needed), then your draft report D9_SP01 opens. v1.1 (9 Dec): runs with its own package versions (Anaconda's numpy error fixed); the results are unchanged. Read the README first",
-        "file": "groups/G3/Baseline_A_SP01_v1.1.zip?v=20261209-sp01",
+        "t": "SP01 Video: the logic, the concepts, and how to use the program (10.5 min, narrated)",
+        "x": "where SP01 sits in the project and what it changes; the concepts (the ship as a floating beam, hogging and sagging, shear and moment, wave loads, section modulus and stress, permissible stress, local and hull-girder strength, the allowable envelopes); then the program step by step: the first run, the results item by item, your own section in my_section.xlsx, my_inputs.py, the report and what to deliver",
+        "file": "groups/common/sp01/SP01_How_To_narrated.mp4",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP01 Longitudinal Strength, program v1.2 (zip)",
+        "x": "SP01 on Baseline A by the BV rules NR467 (July 2026) and NR615. Any Python 3.10 to 3.14 (Anaconda too). First set the double bottom h_DB = B/20 in inputs.py (our email of 8 Dec). Unzip and copy the folder specializations into your program folder hold_capacity, beside main.py (over the old one: keep your my_section.xlsx and my_inputs.py); then double-click RUN_SP01_Windows.bat (Mac: open run_sp01.py with IDLE and press F5). v1.2 (9 Dec): my_section.xlsx shows and keeps the program's as-built thicknesses (hull-girder addition included), and plates up to 60 mm; the results without your entries are unchanged. Read the README first",
+        "file": "groups/G3/Baseline_A_SP01_v1.2.zip?v=20261209-sp01v12",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP01 patch v1.1 to v1.2 (optional, zip)",
+        "x": "instead of the complete v1.2: five files to copy into hold_capacity/specializations/_compiled, replacing those of the same name; read README_PATCH.txt inside",
+        "file": "groups/G3/Baseline_A_SP01_patch_v1.1_to_v1.2.zip?v=20261209-sp01v12",
         "released": true,
         "fresh": true
       },
       {
         "t": "SP01 program, README (how to run it)",
         "x": "the seven steps: Python, the double bottom, where to put the folder, how to run it, your results, your section in my_section.xlsx, your spacings and steels in my_inputs.py",
-        "file": "groups/G3/Baseline_A_SP01_v1.1_README.txt?v=20261209-sp01",
+        "file": "groups/G3/Baseline_A_SP01_v1.2_README.txt?v=20261209-sp01v12",
         "released": true,
         "fresh": true
       }
@@ -287,16 +308,30 @@ var GROUPS = {
         "released": false
       },
       {
-        "t": "SP01 Longitudinal Strength, program v1.1 (zip)",
-        "x": "SP01 on Baseline A by the BV rules NR467 (July 2026) and NR615. Any Python 3.10 to 3.14 (Anaconda too). First set the double bottom h_DB = B/20 in inputs.py (our email of 8 Dec). Unzip and copy the folder specializations into your program folder hold_capacity, beside main.py; then double-click RUN_SP01_Windows.bat (Mac: open run_sp01.py with IDLE and press F5). The first time it prepares itself (a few minutes, internet needed), then your draft report D9_SP01 opens. v1.1 (9 Dec): runs with its own package versions (Anaconda's numpy error fixed); the results are unchanged. Read the README first",
-        "file": "groups/G5/Baseline_A_SP01_v1.1.zip?v=20261209-sp01",
+        "t": "SP01 Video: the logic, the concepts, and how to use the program (10.5 min, narrated)",
+        "x": "where SP01 sits in the project and what it changes; the concepts (the ship as a floating beam, hogging and sagging, shear and moment, wave loads, section modulus and stress, permissible stress, local and hull-girder strength, the allowable envelopes); then the program step by step: the first run, the results item by item, your own section in my_section.xlsx, my_inputs.py, the report and what to deliver",
+        "file": "groups/common/sp01/SP01_How_To_narrated.mp4",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP01 Longitudinal Strength, program v1.2 (zip)",
+        "x": "SP01 on Baseline A by the BV rules NR467 (July 2026) and NR615. Any Python 3.10 to 3.14 (Anaconda too). First set the double bottom h_DB = B/20 in inputs.py (our email of 8 Dec). Unzip and copy the folder specializations into your program folder hold_capacity, beside main.py (over the old one: keep your my_section.xlsx and my_inputs.py); then double-click RUN_SP01_Windows.bat (Mac: open run_sp01.py with IDLE and press F5). v1.2 (9 Dec): my_section.xlsx shows and keeps the program's as-built thicknesses (hull-girder addition included), and plates up to 60 mm; the results without your entries are unchanged. Read the README first",
+        "file": "groups/G5/Baseline_A_SP01_v1.2.zip?v=20261209-sp01v12",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP01 patch v1.1 to v1.2 (optional, zip)",
+        "x": "instead of the complete v1.2: five files to copy into hold_capacity/specializations/_compiled, replacing those of the same name; read README_PATCH.txt inside",
+        "file": "groups/G5/Baseline_A_SP01_patch_v1.1_to_v1.2.zip?v=20261209-sp01v12",
         "released": true,
         "fresh": true
       },
       {
         "t": "SP01 program, README (how to run it)",
         "x": "the seven steps: Python, the double bottom, where to put the folder, how to run it, your results, your section in my_section.xlsx, your spacings and steels in my_inputs.py",
-        "file": "groups/G5/Baseline_A_SP01_v1.1_README.txt?v=20261209-sp01",
+        "file": "groups/G5/Baseline_A_SP01_v1.2_README.txt?v=20261209-sp01v12",
         "released": true,
         "fresh": true
       }
