@@ -48,7 +48,7 @@ svg text{font:13px Archivo,system-ui,sans-serif;fill:var(--ink);paint-order:stro
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
 td,th{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
 td.n{text-align:right;white-space:nowrap}
-.pass{color:var(--ok);font-weight:800}.fail{color:var(--red);font-weight:800}
+.pass{color:var(--ok);font-weight:800}td.crit{font-size:13px}td.crit b{white-space:nowrap}.fail{color:var(--red);font-weight:800}
 ol.q{padding-left:22px;margin:0;display:grid;gap:14px;max-width:78ch}
 ol.q li b{font-stretch:112%}
 .note{font-size:13px;color:var(--mute)}
@@ -442,29 +442,35 @@ function draw() {
   const kel = sv ? keller(sv.Th, S.D, S.Z) : NaN;
   const lrm = r.lrm, limG = sv ? engLimit(r.e, r.ncyl, nEng, true) : null;
   const C = [];
-  const chk = (name, val, ok, note) => C.push(`<tr><td>${name}</td><td class="n">${val}</td><td class="${ok === null ? "" : ok ? "pass" : "fail"}">${ok === null ? "" : ok ? "PASS" : "FAIL"}</td><td class="note">${note}</td></tr>`);
-  chk("diameter", S.D.toFixed(2) + " m", S.D <= SHIP.Dmax + 1e-6, `the stern allows ${SHIP.Dmax.toFixed(2)} m`);
-  chk("blade area AE/A0", S.AE.toFixed(2), sv ? S.AE >= kel - 1e-3 : null, sv ? `Keller's least: ${kel.toFixed(2)} (cavitation)` : "");
-  chk("the propeller gives the thrust", sv ? "yes" : "no", !!sv, `at ${S.V} kn in service`);
+  const chk = (name, val, crit, ok, why) => C.push(`<tr><td>${name}</td><td class="n">${val}</td><td class="crit">${crit}</td><td class="${ok === null ? "" : ok ? "pass" : "fail"}">${ok === null ? "info" : ok ? "PASS" : "FAIL"}</td><td class="note">${why}</td></tr>`);
+  const head = t => C.push(`<tr><td colspan="5" style="padding-top:14px"><b>${t}</b></td></tr>`);
+  const f1 = x => x.toFixed(1), f2 = x => x.toFixed(2);
+  head("The propeller");
+  chk("diameter D", f2(S.D) + " m", `D ≤ 0.70 T = 0.70 × ${f2(SHIP.T)} = <b>${f2(SHIP.Dmax)} m</b>`, S.D <= SHIP.Dmax + 1e-6, "stern clearance (course rule)");
+  chk("blade area A<sub>E</sub>/A<sub>0</sub>", f2(S.AE), sv ? `A<sub>E</sub>/A<sub>0</sub> ≥ Keller (1.3 + 0.3 Z) T / ((p<sub>0</sub> − p<sub>v</sub>) D²) + 0.2 = <b>${f2(kel)}</b>` : "—", sv ? S.AE >= kel - 1e-3 : null, "no harmful cavitation (Keller 1966)");
+  chk("thrust in service", sv ? fmt(sv.Th) + " kN" : "—", `K<sub>T</sub>(J) = c J² has a solution at <b>${S.V} kn</b>, design + sea margins`, !!sv, "the propeller can drive the ship at the design speed");
   if (sv) {
-    chk("engine speed in service", fmt(nEng) + " rpm", nEng <= r.e.n * 1.0001 && nEng >= r.e.n * engMin(r.e) - 1e-6, `nominal ${fmt(r.e.n)} rpm`);
-    chk("power in service, diesel mode", fmt(sv.PB) + " kW", lim !== null && sv.PB <= Math.min(lim, r.CSR) + 1e-6, `CSR ${fmt(r.CSR)} kW; the diagram allows ${lim === null ? "nothing here" : fmt(lim) + " kW"}`);
-    chk("speed at CSR in service", r.atS ? r.atS.V.toFixed(2) + " kn" : "—", r.atS ? r.atS.V >= S.V - 1e-6 : false,
-        `design ${S.V} kn` + (r.atS && r.atS.by === "speed" ? "; the engine reaches its nominal speed before its CSR power: the propeller is light (more P/D or a lower gear)" : ""));
-    chk("power in service, gas mode", fmt(sv.PB) + " kW", limG !== null && sv.PB <= limG + 1e-6, `the gas-mode limit allows ${limG === null ? "nothing here" : fmt(limG) + " kW"}`);
-    chk("light-running margin", isFinite(lrm) ? (lrm * 100).toFixed(1) + " %" : "—", null, "(n trial − n service) at CSR / n nominal; 5-6 % for a fixed pitch (Klein Woud and Stapersma); a CPP sets its pitch instead");
+    const nLo = r.e.n * engMin(r.e);
+    head(`The engine at ${S.V} kn in service`);
+    chk("engine speed", fmt(nEng) + " rpm", `${fmt(nLo)} ≤ n ≤ n<sub>nominal</sub> = <b>${fmt(r.e.n)} rpm</b>`, nEng <= r.e.n * 1.0001 && nEng >= nLo - 1e-6, "inside the speed range of the layout diagram");
+    chk("power, diesel mode", fmt(sv.PB) + " kW", `P<sub>B</sub> ≤ CSR = ${f2(S.EM)} × MCR = <b>${fmt(r.CSR)} kW</b> and ≤ diesel limit at ${fmt(nEng)} rpm = <b>${lim === null ? "none" : fmt(lim) + " kW"}</b>`, lim !== null && sv.PB <= Math.min(lim, r.CSR) + 1e-6, "the engine margin is kept in service");
+    chk("power, gas mode", fmt(sv.PB) + " kW", `P<sub>B</sub> ≤ gas limit at ${fmt(nEng)} rpm = <b>${limG === null ? "none" : fmt(limG) + " kW"}</b>`, limG !== null && sv.PB <= limG + 1e-6, "the ship keeps its speed on LNG");
+    chk("speed at the CSR", r.atS ? f2(r.atS.V) + " kn" : "—", `V at CSR (service curve) ≥ design speed = <b>${S.V} kn</b>`, r.atS ? r.atS.V >= S.V - 1e-6 : false,
+        r.atS && r.atS.by === "speed" ? "stopped by the engine speed: the propeller is light (more P/D or a lower gear)" : "the contract speed is reached in service");
+    chk("light-running margin", isFinite(lrm) ? f1(lrm * 100) + " %" : "—", `(n<sub>trial</sub> − n<sub>service</sub>) at CSR / n<sub>nominal</sub>: target <b>5–6 %</b>`, null, "fixed pitch; report it and argue it (Klein Woud and Stapersma eq. 11.5)");
     const lp = engLimit(r.e, r.ncyl, r.e.n, true);
-    chk("PTO at the operating speed, gas mode", r.pto ? fmt(r.pto.P) + " kW" : "—", r.pto ? lp !== null && r.pto.P <= Math.min(lp, r.CSR) + 1e-6 : false, `${DATA.ship.V_OP} kn, CPP at ${fmt(r.e.n)} rpm (P/D ${r.pto ? r.pto.PD.toFixed(2) : "—"}) + ${fmt(DATA.pto_shaft)} kW PTO; CSR ${fmt(r.CSR)} kW`);
+    head(`The shaft generator at ${DATA.ship.V_OP} kn`);
+    chk("PTO, gas mode", r.pto ? fmt(r.pto.P) + " kW" : "—", r.pto ? `P<sub>B</sub> + ${fmt(DATA.pto_shaft)} kW PTO ≤ min(CSR, gas limit at ${fmt(r.e.n)} rpm) = <b>${fmt(Math.min(lp === null ? 0 : lp, r.CSR))} kW</b>` : "the CPP cannot find a pitch at the nominal speed", r.pto ? lp !== null && r.pto.P <= Math.min(lp, r.CSR) + 1e-6 : false, `CPP at the nominal speed (P/D ${r.pto ? f2(r.pto.PD) : "—"}), so the generator keeps its frequency`);
     const etaH = (1 - sv.t) / (1 - sv.w), etaD = etaH * sv.etaR * sv.eta0;
-    C.push(`<tr><td colspan="4" style="padding-top:14px"><b>Efficiencies at ${S.V} kn in service</b></td></tr>`);
-    chk("hull η_H = (1 − t)/(1 − w)", etaH.toFixed(3), null, `w ${sv.w.toFixed(3)}, t ${sv.t.toFixed(3)} (Holtrop-Mennen)`);
-    chk("relative rotative η_R", sv.etaR.toFixed(3), null, "Holtrop-Mennen");
-    chk("open water η0", sv.eta0.toFixed(3), null, "B-series; the Baseline assumed 0.60");
-    chk("propulsive η_D", etaD.toFixed(3), null, "η_H η_R η0");
-    chk("shaft and gearbox", DATA.etaSG.toFixed(2), null, "SP02");
-    chk("thrust", fmt(sv.Th) + " kN", null, `resistance ${fmt(sv.RT)} kN with the design and sea margins`);
+    head(`Efficiencies at ${S.V} kn in service`);
+    chk("hull η<sub>H</sub>", etaH.toFixed(3), `(1 − t)/(1 − w), w ${sv.w.toFixed(3)}, t ${sv.t.toFixed(3)}`, null, "Holtrop-Mennen");
+    chk("relative rotative η<sub>R</sub>", sv.etaR.toFixed(3), "Holtrop-Mennen", null, "");
+    chk("open water η<sub>0</sub>", sv.eta0.toFixed(3), "B-series at the service point", null, "the Baseline assumed 0.60");
+    chk("propulsive η<sub>D</sub>", etaD.toFixed(3), "η<sub>H</sub> η<sub>R</sub> η<sub>0</sub>", null, "");
+    chk("shaft and gearbox", DATA.etaSG.toFixed(2), "η<sub>S</sub> η<sub>G</sub>", null, "SP02");
+    chk("resistance with margins", fmt(sv.RT) + " kN", `R<sub>T</sub> (1 + DM)(1 + SM)`, null, `thrust ${fmt(sv.Th)} kN = R / (1 − t)`);
   }
-  $("checks").innerHTML = `<thead><tr><th>check</th><th class="n">value</th><th></th><th>against</th></tr></thead><tbody>${C.join("")}</tbody>`;
+  $("checks").innerHTML = `<thead><tr><th>check</th><th class="n">value</th><th>criterion</th><th>result</th><th>why</th></tr></thead><tbody>${C.join("")}</tbody>`;
   drawEngine(r); drawOw(r);
 }
 function showShip() { $("ship").innerHTML = SHIP.own ? `Your ship (pasted table): T ${SHIP.T.toFixed(2)} m, D<sub>max</sub> ${SHIP.Dmax.toFixed(2)} m<br>contract speed ${SHIP.V} kn, ${SHIP.res[0][0]}-${SHIP.res[SHIP.res.length - 1][0]} kn` :
