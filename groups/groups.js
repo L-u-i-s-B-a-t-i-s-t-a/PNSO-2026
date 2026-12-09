@@ -260,6 +260,34 @@ var GROUPS = {
         "file": "groups/common/sp10/EEDI_Baseline_A_note.html",
         "released": true,
         "fresh": true
+      },
+      {
+        "t": "SP12 Student guide: your role, the IGF checks, the eight steps and the deliverables",
+        "x": "read it first: what SP12 decides (how much LNG, which tank, at what pressure), your tools, what you find on Baseline A, the checks with their criteria, the eight steps to run the Explorer, what to deliver",
+        "file": "groups/common/sp12/SP12_Guide.html?v=20261209-sp12",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP12 Video: the logic, the concepts, and how to use the LNG Explorer (6.2 min, narrated)",
+        "x": "your role; the loading limit of IGF 6.8.1, the holding time of 6.9.1.1, the four tank types, the IGF checks and the hazardous zones; then the Explorer step by step",
+        "file": "groups/common/sp12/SP12_How_To_narrated.mp4?v=20261209-sp12",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP12 LNG Storage Explorer: loading limit, tank size, holding time, four tanks, IGF checks (web page)",
+        "x": "nothing to install: give your LNG tank its numbers (fuel on board, boil-off, pressures, type and place); the page gives the loading limit, the volume and TEU lost, the holding time, the four tank types compared, the IGF checks each with its number, and a deck plan with the hazardous zones",
+        "file": "groups/common/sp12/SP12_LNG_Explorer_Baseline_A.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP12 results of the program on Baseline A (zip)",
+        "x": "the SP12 program run by us on Baseline A: the tables of STU-SP12.1 to .3, the properties of liquid methane, the zones table, the figures, the assumed inputs and your draft report D9_SP12_draft.docx",
+        "file": "groups/common/sp12/SP12_Baseline_A_results.zip?v=20261209-sp12",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": []

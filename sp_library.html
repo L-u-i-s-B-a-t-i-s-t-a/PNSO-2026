@@ -50,7 +50,7 @@ h2{font:600 26px/1.15 var(--display);margin:0 0 4px}
 <div id="lib"></div>
 <p class="lead" style="margin-top:28px">The material is the same that is published on the group pages. A group page shows only what its group needs; this page lists everything that has been released. Baseline A: the 1,300 TEU dual-fuel feeder. Baseline B: the battery-electric feeder.</p>
 </main>
-<script src="groups/groups.js?v=20261209-sp11c"></script>
+<script src="groups/groups.js?v=20261209-sp12"></script>
 <script>
 // Hand-written descriptions: what each SP is, where it can be reused, and how it connects with the others.
 var META = {
@@ -86,8 +86,9 @@ var META = {
            ["07", "the DWT of the EEDI is taken at the summer draught"],
            ["12", "the carbon factor and the methane slip depend on the fuel and on its tank system"]] },
   "12": { t: "Alternative Fuel", d: "LNG holding time, the four tank types and their places, and the IGF check list.",
-    use: "Not released yet.",
-    conn: [["10", "the fuel and its tank system set the carbon factor and the methane slip"]] },
+    use: "The Explorer page takes any LNG tank (fuel on board, boil-off, pressures, type and place) on the Baseline A ship; the ship data are fixed to Baseline A.",
+    conn: [["10", "the fuel and its tank system set the carbon factor and the methane slip"],
+           ["07", "the tank mass and its place change the weight and KG of the loading conditions"]] },
   "11": { t: "Neural Network Surrogate Model", d: "Train a small neural network on the results of any ship model, compare it with linear and quadratic regression inside and outside the range, and decide where it may replace the model (for example in the optimization D6).",
     use: "Works on any model: paste a table of results (inputs, then one output). The Excel workbook and the Python script it writes are for your own data.",
     conn: [["05", "the hulls of SP05 and their resistance are the table the network learns from"],

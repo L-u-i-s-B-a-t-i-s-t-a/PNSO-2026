@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP12 Student Guide</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#555,#aaa);--rule:light-dark(#ddd,#333);--red:light-dark(#e4002b,#ff5a72)}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0}
+main{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 60px}
+h1{font-size:34px;line-height:1.1;margin:0 0 6px;border-top:6px solid var(--ink);padding-top:12px}
+h2{font-size:21px;margin:34px 0 8px;border-top:2px solid var(--ink);padding-top:8px}
+.lede{color:var(--mute);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}
+.wrap{overflow-x:auto}code{font-size:14px}ol li,ul li{margin-bottom:6px}
+.box{border-left:4px solid var(--red);padding:6px 14px;margin:14px 0}
+</style></head><body><main>
+<h1>SP12 Alternative Fuel and Energy Storage: student guide</h1>
+<p class="lede">Group 2 &middot; Baseline A, the 1,300 TEU dual-fuel feeder &middot; Ship and Ocean Systems Design 2026 &middot; T. Santos, L. Batista</p>
+<p>SP12 makes the LNG storage a design decision: how much LNG, in which tank, at what pressure, and what the choice costs the ship in containers, in money and in safety margins. You size the tank from the loading limit of the IGF Code, compute how long it holds the LNG with no gas drawn, compare four tank types and places, and check what the IGF Code asks (STU-SP12.1 to .3, DWG-SP12.1 and .2). <b>Nothing to install</b>: the explorer runs in your browser.</p>
+<div class="box"><b>Before you start</b> (about 5 minutes of reading).
+<ul>
+<li><b>What you need to know first:</b> that LNG is carried as a very cold liquid in an insulated tank, that heat leaks in and a little of it boils off, and that the IGF Code sets rules for the tank, its filling and its place. You do not need more than that: the guide explains the rest.</li>
+<li><b>What you need on your computer:</b> a browser. Python only if you also want to run the program (optional).</li>
+<li><b>What you will hand in:</b> your tank (type, place, pressures), its volume, TEU lost, cost and holding time, the list of IGF checks with how each one is closed, and two drawings.</li>
+</ul></div>
+<h2>Your role</h2>
+<p>You act as the <b>fuel storage team</b>: you own the tank and its numbers (volume, mass, boil-off, holding time, TEU lost, cost) and you answer to the project: which tank, where, at which pressures, and why. The numbers you give feed D3.2 (weights), D3.4 (capacities and TEU lost), D4 (cost) and D7.6 (IGF Code). <i>Watch first: the SP12 video on your group page.</i></p>
+<h2>Your tools</h2>
+<ul>
+<li><b>SP12 LNG Storage Explorer</b> (a web page): give it your numbers (the LNG on board, the boil-off rate, the four pressures, the clear distances, the rates of the other tanks). It gives the loading limit of IGF 6.8.1, the tank volume and the TEU it takes, the holding time of IGF 6.9.1.1, the four tanks compared, the IGF checks each with its number, and a plan of the deck with the hazardous zones of IGF 12.5 to start DWG-SP12.1. It exports your numbers as a CSV file and as the lines for <code>my_inputs.py</code>. It runs the same equations as the SP12 program: on 12 test cases it agrees with it to the last digit.</li>
+<li><b>SP12 results of the program</b> (<code>SP12_Baseline_A_results.zip</code>): the tables of STU-SP12.1 to .3, the properties of liquid methane, the zones table, the figures, the assumed inputs and your draft report <code>D9_SP12_draft.docx</code>.</li>
+</ul>
+<h2>What you will find on Baseline A</h2>
+<ul>
+<li><b>The tank holds:</b> 223 t of LNG (2.3 round voyages, bunkered every 2) in a type C tank of 551 m&sup3; across the deck over the engine room, 5.29 m across the ship, one deck bay, 44 TEU lost. With no gas drawn, from a full tank at a service pressure of 5 bar abs it takes 35 days to reach the 10 bar abs of the relief valves (70 days from the 2 bar after bunkering). The IGF Code asks for 15 days. The longest port stay (18 h + 6 h buffer) uses about 1 % of the way.</li>
+<li><b>The loading limit is lower than the Baseline assumed.</b> IGF 6.8.1 gives LL = 0.98 &rho;<sub>R</sub>/&rho;<sub>L</sub>: with the liquid loaded at 2 bar abs (&rho;<sub>L</sub> 409 kg/m&sup3;) and the relief valves at 10 bar abs (&rho;<sub>R</sub> 360 kg/m&sup3;) it is <b>86.2 %</b>, not the 95 % used in Baseline A's tank. The tank then needs 610 m&sup3;, not 551 m&sup3;; its diameter plus the clearances (5.57 + 1.0 = 6.57 m) just exceeds one bay (6.55 m), so it takes <b>two bays: 88 TEU lost, not 44</b>.</li>
+<li><b>The pressures are the lever.</b> A higher MARVS holds longer but lowers the limit and enlarges the tank; a higher loading pressure raises the limit. With the other values of Baseline A: MARVS 6 bar abs gives only 8 days (fails the 15), 8 bar abs gives 23 days with LL 88.4 % and one bay (44 TEU), 10 bar abs gives 35 days and two bays, 12 bar abs gives 46 days, LL 84.2 % and two bays. Loading at 3 bar abs instead of 2 gives LL 88.2 % and one bay. Reducing the clear distance from each side from 1.0 to 0.9 m also gives one bay.</li>
+<li><b>The tank is close to the side.</b> It stands 1.0 m from each side; IGF 5.3.3.1 asks for the lesser of B/5 and 11.5 m, which is 5.42 m. The clear distance of 5.3.3.4 (0.80 m for this volume) is met. So the deck tank has to be justified by the probabilistic method of 5.3.4 (f<sub>CN</sub> &lt; 0.04 for a cargo ship), which needs the factors of your damage subdivision, or moved inboard. The page marks this as not met by distance, on purpose.</li>
+<li><b>The four tanks for the same LNG</b> (Baseline filling limit, rates ASSUMED): type C on deck, 44 TEU lost, 1.93 M EUR; type C in the hold forward of the engine room, 14 TEU, 2.02 M EUR, KG lower by 0.25 m; type B prismatic in the hold, 10 TEU, 2.48 M EUR, 165 t; membrane in the hold, 9 TEU, 1.65 M EUR, 83 t, but the boil-off gas must then be burnt or reliquefied. With the IGF limit the tanks are 610 m&sup3; and the deck tank loses 88 TEU against 15, 11 and 10 in the hold.</li>
+</ul>
+<div class="box"><b>Your tank, not Baseline A's.</b> Choose the tank type and place, the four pressures and the boil-off rate, and report them with their consequences: the tank volume, the TEU lost, the cost, the holding time against 15 days and the list of the IGF checks. What you choose enters D3.2, D3.4, D4 and D7.6. State where each of your values comes from: a maker's data sheet, a rule, or an assumption.</div>
+<h2>The checks, each with its criterion</h2>
+<div class="wrap"><table>
+<tr><th>deliverable</th><th>check</th><th>criterion</th></tr>
+<tr><td>STU-SP12.1</td><td>loading limit</td><td>LL = 0.98 &rho;<sub>R</sub>/&rho;<sub>L</sub>, &rho;<sub>R</sub> at the relief set pressure, &rho;<sub>L</sub> at the loading pressure (IGF 6.8.1); the tank is sized with it</td></tr>
+<tr><td>STU-SP12.1</td><td>holding time</td><td>at least 15 days from a full tank at the normal service pressure with the ship idle (IGF 6.9.1.1); venting to control pressure is not acceptable except in an emergency (6.9.1.2)</td></tr>
+<tr><td>STU-SP12.1</td><td>port stays and bunkering interval</td><td>the pressure rise in the longest port stay with no gas drawn, and the days between bunkerings of D1.4, stated</td></tr>
+<tr><td>STU-SP12.2</td><td>four tanks compared</td><td>volume, mass, TEU lost, cost and change of KG, same LNG; choice justified</td></tr>
+<tr><td>STU-SP12.3</td><td>tank location</td><td>5.3.3.1: at least min(B/5, 11.5 m) from the side, or 5.3.4: f<sub>CN</sub> &lt; 0.04; 5.3.3.4 and 5.3.3.5: clear distance from the shell and height above the bottom</td></tr>
+<tr><td>STU-SP12.3</td><td>vent mast</td><td>6.7.2.7.3: at least the greater of B/3 and 6 m above the weather deck and 6 m above working areas; 6.7.2.8.1: at least 10 m from air intakes and openings to accommodation</td></tr>
+<tr><td>STU-SP12.3</td><td>deck tank</td><td>5.3.2 natural ventilation; 6.3.10 and 5.10 drip trays</td></tr>
+<tr><td>DWG-SP12.1</td><td>arrangement with the hazardous zones</td><td>zone 1: 3 m from tank outlets, bunker valves, flanges and relief openings; zone 2: 1.5 m beyond (12.5.2.3, 12.5.3.1); water spray (11.5.2)</td></tr>
+<tr><td>DWG-SP12.2</td><td>fuel system</td><td>tank, tank connection space (hold tanks: 30 air changes an hour, 13.4.1), bunkering station, vent mast and gas piping; you read 5.4, 5.5 and 8.3 of the Code</td></tr>
+</table></div>
+<h2>Run it: step by step (about 30 minutes)</h2>
+<p>Open the <b>SP12 LNG Storage Explorer</b> from your group page. The controls are on the left, the results on the right. The page starts on Baseline A.</p>
+<ol>
+<li><b>Look at the Baseline first.</b> Read the tiles on the right: the loading limit, the tank volume, the TEU it takes, the holding time. <b>What you should see:</b> a tank of 551 m&sup3; in one deck bay (44 TEU lost), a loading limit of 86.2 %, and a holding time of 35 days against the 15 asked by the IGF Code. Press <b>Baseline A</b> at any time to go back to these values.</li>
+<li><b>Use the IGF loading limit.</b> Open <i>Sizing of the tank</i> and choose <i>the IGF limit computed (6.8.1)</i> instead of <i>the Baseline: 95 %</i>. <b>What you should see:</b> the tank grows from 551 to 610 m&sup3;, it no longer fits in one deck bay (two bays), and the TEU lost goes from 44 to 88. The tile <i>Loading limit</i> shows 86.2 % all the time: that is the IGF value; the Baseline had used 95 %.</li>
+<li><b>Choose your pressures.</b> In <i>Pressures</i> change the loading pressure, the service pressure, MARVS and the relief set pressure, one at a time. Write down what each does to the holding time and to the loading limit. A higher MARVS holds longer but lowers the limit and enlarges the tank. Keep the relief set pressure not above MARVS.</li>
+<li><b>Set the boil-off and the operation.</b> In <i>Fuel and operation</i> set the LNG on board, the boil-off rate, the days between bunkerings and the longest port stay. The page shows the pressure rise in the longest stay.</li>
+<li><b>Compare the four tanks.</b> In <i>The other tank types</i> enter your masses, space factors and rates (the rates are assumptions: replace them by a maker's quotation). Read the table: volume, mass, TEU lost, cost and change of KG. Choose one and write down why.</li>
+<li><b>Go through the IGF checks one by one.</b> Each line is <i>met</i>, <i>not met</i> or <i>to draw</i>. For every <i>not met</i>, decide how it is closed: a change of design, or an argument.</li>
+<li><b>Take the deck plan.</b> The page draws the tank with its hazardous zones. Use it and the distances table as the start of DWG-SP12.1 and the fuel system DWG-SP12.2.</li>
+<li><b>Take your numbers away.</b> Press <b>Export my numbers (CSV)</b>. If you also run the program, press <b>Copy my_inputs lines</b> and paste them into <code>my_inputs.py</code>. Then fill every gap of <code>D9_SP12_draft.docx</code>.</li>
+</ol>
+<p class="box"><b>If something looks odd.</b> A number in red is outside the range written under it: that is information, not an error; say so in the report. If the tank no longer fits in one bay, the TEU lost jumps: that is the bay count, not a mistake. If the page shows something that you think is wrong, send us a screenshot.</p>
+<h2>What to deliver</h2>
+<p>In your project ZIP by 13 December: the completed D9 SP12 report with your tank's numbers and the CSV files you used, and DWG-SP12.1 and DWG-SP12.2. Presentation on 18 December. If the page shows something odd, send us a screenshot.</p>
+<h2>References</h2>
+<ul>
+<li>IMO (2015). International Code of Safety for Ships using Gases or other Low-flashpoint Fuels (IGF Code), MSC.391(95): 5.3, 5.10, 6.3.10, 6.7, 6.8, 6.9, 11.5.2, 12.5, 13.4.1, 13.5.2.</li>
+<li>IMO (2016). IGC Code, MSC.370(93): the tank types A, B, C and membrane.</li>
+<li>Setzmann, U. and Wagner, W. (1991). A new equation of state and tables of thermodynamic properties for methane. J. Phys. Chem. Ref. Data 20, 1061; Bell, I. H. et al. (2014). CoolProp. Ind. Eng. Chem. Res. 53(6), 2498.</li>
+<li>Klein Woud, H. and Stapersma, D. (2002). Design of Propulsion and Electric Power Generation Systems. IMarEST.</li>
+<li>SGMF (2017). Gas as a marine fuel: an introductory guide.</li>
+</ul>
+</main></body></html>
