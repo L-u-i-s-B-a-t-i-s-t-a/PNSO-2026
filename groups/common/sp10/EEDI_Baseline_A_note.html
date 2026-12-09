@@ -9,58 +9,128 @@ h2{font-size:21px;margin:34px 0 8px;border-top:2px solid var(--ink);padding-top:
 .lede{color:var(--mute);margin:0 0 10px}
 table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}
 .wrap{overflow-x:auto}code{font-size:14px}ol li,ul li{margin-bottom:6px}
-.box{border-left:4px solid var(--red);padding:6px 14px;margin:14px 0}
+input{font:inherit;width:8.5em;padding:3px 5px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}.calc td{padding:4px 6px}pre{overflow-x:auto;background:light-dark(#f4f4f4,#1c1c1c);padding:10px 12px;font-size:13px}.ok{color:light-dark(#0a7a2f,#5fd68a)}.bad{color:var(--red)}.box{border-left:4px solid var(--red);padding:6px 14px;margin:14px 0}
 a{color:var(--red)}
 </style></head><body><main>
 <h1>The EEDI of Baseline A: the rule, the numbers, and what makes it pass</h1>
-<p class="lede">Group 2 · SP10 Emissions · Baseline A · Ship and Ocean Systems Design 2026 · T. Santos, L. Batista</p>
-<p>A note for your SP10 work: how the Stages 1–4 program computes the Energy Efficiency Design Index of Baseline A (<code>compliance.py</code>, STU-D7.1), the numbers of the ship you run (v5.1 with the 1.35 m double bottom), and which design choices keep it under the required value. Use it as your starting point; question every assumption.</p>
+<p class="lede">Group 2 · SP10 Emissions · Baseline A v5.4 · Ship and Ocean Systems Design 2026 · T. Santos, L. Batista · revised 9 December 2026</p>
+<div class="box"><b>Correction.</b> This note replaces the first version. Its numbers (attained 17.13, required 17.63, summer draught 7.83 m, 15,099 t) did not belong to the Baseline A you run: they came from an earlier state of the program. Everything below is computed with <code>compliance.eedi</code> of the v5.4 program (the frozen <code>baseline_A.json</code>, 7 December). If your own results differ from the ones here, <b>yours are right for your ship</b>: use the calculator and the recipe near the end to put your design in.</div>
+<p>How the Stages 1–4 program computes the Energy Efficiency Design Index of Baseline A (<code>compliance.py</code>, STU-D7.1), the numbers of the ship you run, which design choices keep it under the required value, and how to repeat the calculation for <b>your own</b> design. Use it as a starting point; question every assumption.</p>
 
 <h2>The rule</h2>
 <p style="text-align:center">EEDI = [ <i>P</i><sub>ME</sub> (<i>C</i><sub>F</sub> SFC)<sub>ME</sub> + <i>P</i><sub>AE</sub> (<i>C</i><sub>F</sub> SFC)<sub>AE</sub> ] / (Capacity × <i>V</i><sub>ref</sub>)&nbsp;&nbsp; g CO<sub>2</sub> per t nm</p>
 <ul>
-<li><b>Capacity</b>: for container ships, 70 % of the deadweight (MEPC.364(79), 2.2.3.3); the deadweight is taken at the <b>summer load draught</b> (2.2.4).</li>
-<li><b><i>V</i><sub>ref</sub></b>: the calm-water speed at <i>P</i><sub>ME</sub>, in the condition of that capacity (2.2.2): light ship + 70 % of the deadweight. The design waterline does not enter.</li>
-<li><b><i>P</i><sub>ME</sub></b> = 0.75 (MCR − <i>P</i><sub>PTO</sub>); <b><i>P</i><sub>AE</sub></b> = 0.05 MCR below 10,000 kW (0.025 MCR + 250 above).</li>
-<li><b>Required</b> = (1 − <i>x</i>) × 174.22 × DWT<sup>−0.201</sup> (MARPOL Annex VI Reg. 24, container ships); phase 3 reduction <i>x</i> from 15 % at 10,000 DWT to 30 % from 15,000 to 40,000 DWT.</li>
+<li><b>Capacity</b>: for container ships, 70 % of the deadweight (MEPC.364(79), 2.2.3.3); the deadweight is taken at the <b>summer load draught</b>, "the maximum summer draught as certified in the stability booklet" (2.2.4). The <i>required</i> value uses 100 % of the deadweight (2.2.3.3.4).</li>
+<li><b><i>V</i><sub>ref</sub></b>: the calm-water speed at <i>P</i><sub>ME</sub> in the condition of that capacity (2.2): light ship + 70 % of the deadweight. The design waterline does not enter; the program takes it from Holtrop-Mennen on the hull at that draught.</li>
+<li><b><i>P</i><sub>ME</sub></b> = 0.75 (MCR − <i>P</i><sub>PTO</sub>); <b><i>P</i><sub>AE</sub></b> = 0.05 MCR below 10,000 kW (0.025 MCR + 250 kW above).</li>
+<li><b>Required</b> = (1 − <i>x</i>) × 174.22 × DWT<sup>−0.201</sup> (MARPOL Annex VI Reg. 24, container ships). Phase 3 reduction <i>x</i>: none below 10,000 DWT; from 15 % at 10,000 rising linearly to 30 % at 15,000 DWT; 30 % to 40,000 DWT, then more.</li>
 </ul>
 
 <h2>The summer draught the program uses</h2>
-<p>The summer load draught is the one <b>assigned</b>, which may be shallower than the deepest the Load Line allows (a greater freeboard than the minimum). The program assigns it at the ship's design draught, never deeper than the Load Line allows: <i>T</i><sub>s</sub> = min(<i>T</i>, <i>T</i><sub>max</sub>) = min(7.83, 8.47) = <b>7.83 m</b>, so that the EEDI, the CII and the net tonnage do not credit deadweight the ship never carries. The same draught gives the deadweight below. A deeper assignment is a design choice you may argue: more deadweight and capacity, but a lower required value too. Note that the SP07 stability study uses the deepest draught the Load Line allows, 8.47 m, as the limit of its loading conditions: <b>discuss in your report which summer draught the ship should be assigned, and what it does to the EEDI</b> (and to the stability, the CII and the tonnage).</p>
+<p>The summer draught is the one <b>assigned</b>, which may be shallower than the deepest the Load Line allows (a greater freeboard than the minimum). The program assigns it at the ship's design draught, never deeper than the Load Line allows: <i>T</i><sub>s</sub> = min(<i>T</i>, <i>T</i><sub>max</sub>) = min(6.90, 8.26) = <b>6.90 m</b>, so that the EEDI, the CII and the net tonnage do not credit deadweight the ship never carries. The ship therefore already has a freeboard of 4.98 m against the 3.64 m minimum of the Load Line (type B, ICLL), a margin of 1.35 m.</p>
 
 <h2>Baseline A's numbers</h2>
 <div class="wrap"><table>
 <tr><th>quantity</th><th>value</th></tr>
-<tr><td>MCR</td><td>9,879 kW (4-stroke dual-fuel, medium speed)</td></tr>
-<tr><td><i>P</i><sub>PTO</sub> (shaft generator, option 1 of 2.2.5.2)</td><td>600 kW</td></tr>
-<tr><td><i>P</i><sub>ME</sub> = 0.75 (MCR − <i>P</i><sub>PTO</sub>)</td><td>6,960 kW</td></tr>
-<tr><td><i>P</i><sub>AE</sub> = 0.05 MCR</td><td>494 kW</td></tr>
+<tr><td>MCR</td><td>9,451 kW (4-stroke dual-fuel, medium speed)</td></tr>
+<tr><td><i>P</i><sub>PTO</sub> (shaft generator, option 1 of 2.2.5.2)</td><td>600 kW (75 % of 800 kW)</td></tr>
+<tr><td><i>P</i><sub>ME</sub> = 0.75 (MCR − <i>P</i><sub>PTO</sub>)</td><td>6,638 kW</td></tr>
+<tr><td><i>P</i><sub>AE</sub> = 0.05 MCR</td><td>473 kW</td></tr>
 <tr><td>gas share of the fuel energy on board, <i>f</i><sub>gas</sub></td><td>0.85 (≥ 0.5: LNG is the primary fuel)</td></tr>
-<tr><td>deadweight at 7.83 m; capacity (70 %)</td><td>15,099 t; 10,569 t</td></tr>
-<tr><td>draught at the capacity condition; <i>V</i><sub>ref</sub></td><td>6.56 m; 17.41 kn</td></tr>
-<tr><td><b>attained EEDI</b></td><td><b>17.13</b> g CO<sub>2</sub>/t nm</td></tr>
-<tr><td><b>required EEDI</b> (<i>x</i> = 30 %)</td><td><b>17.63</b> g CO<sub>2</sub>/t nm</td></tr>
-<tr><td>margin</td><td><b>2.8 %</b> below the required value: met</td></tr>
+<tr><td>deadweight at 6.90 m; capacity (70 %)</td><td>13,324 t; 9,327 t</td></tr>
+<tr><td>draught at the capacity condition; <i>V</i><sub>ref</sub></td><td>5.87 m; 17.44 kn</td></tr>
+<tr><td><b>attained EEDI</b></td><td><b>18.49</b> g CO<sub>2</sub>/t nm</td></tr>
+<tr><td><b>required EEDI</b> (<i>x</i> = 25.0 %)</td><td><b>19.38</b> g CO<sub>2</sub>/t nm</td></tr>
+<tr><td>margin</td><td><b>4.6 %</b> below the required value: met</td></tr>
 </table></div>
 
 <h2>What makes it pass</h2>
 <div class="wrap"><table>
 <tr><th>design choice</th><th>without it</th></tr>
-<tr><td><b>LNG as the primary fuel</b>: the main engine in gas mode, C<sub>F</sub> 2.750 × 147 g/kWh + 1 g/kWh pilot gas oil</td><td>on gas oil (the program's 200 g/kWh): attained 25.98, <b>47 % over</b> the required value</td></tr>
-<tr><td><b>The shaft generator</b> counted (option 1 of 2.2.5.2): 600 kW off the MCR before the 75 %</td><td>attained 17.77, <b>0.8 % over</b></td></tr>
+<tr><td><b>LNG as the primary fuel</b>: the main engine in gas mode, C<sub>F</sub> 2.750 × 147 g/kWh + 1 g/kWh pilot gas oil</td><td>on gas oil (the program's 200 g/kWh): attained 28.03, <b>45 % over</b> the required value</td></tr>
+<tr><td><b>The shaft generator</b> counted (option 1 of 2.2.5.2): 600 kW off the MCR before the 75 %</td><td>attained 19.23: still met, but the margin falls from 4.6 % to 0.8 %</td></tr>
 <tr><td><b>The contract speed at the brief's lower end</b>, 18 kn (inputs.V): a smaller MCR</td><td>a higher MCR and <i>P</i><sub>ME</sub></td></tr>
 <tr><td><b>The design selection</b> (D6): the optimizer takes the least MCR with an EEDI margin ≥ 0 (epsilon-constraint, EPS_EEDI)</td><td>a ship chosen on cost alone may not pass</td></tr>
-<tr><td><b>A deadweight above 15,000 t</b> (15,099 t): the full 30 % reduction applies; below 15,000 the required value would be higher</td><td>a smaller ship gets a lower <i>x</i>, an easier target</td></tr>
+<tr><td><b>The deadweight</b>: 13,324 t gives <i>x</i> = 25.0 %, between the 15 % of 10,000 t and the 30 % of 15,000 t</td><td>the required value moves with the deadweight, but slowly (next section)</td></tr>
 </table></div>
-<div class="box">The margin is thin: 2.8 %. Without the shaft generator credit, or with a slightly higher MCR, the ship fails. The EEDI counts CO<sub>2</sub> only: the methane slipped unburnt by the LNG engine (3.1 % in the program, FuelEU default for a dual-fuel medium-speed Otto engine) is not in it, but it is in FuelEU Maritime.</div>
+<div class="box">The margin is 4.6 %: thin. The EEDI counts CO<sub>2</sub> only: the methane slipped unburnt by the LNG engine (3.1 % in the program, the FuelEU default for a dual-fuel medium-speed Otto engine) is not in it, but it is in FuelEU Maritime.</div>
+
+<h2>What a different assigned summer draught does (the same ship)</h2>
+<p>The ship is held fixed (light ship, hull, MCR); only the assigned summer draught changes. A <b>shallower</b> assignment means a <b>greater freeboard</b> and less deadweight.</p>
+<div class="wrap"><table>
+<tr><th><i>T</i><sub>s</sub> (m)</th><th>DWT (t)</th><th>capacity (t)</th><th><i>V</i><sub>ref</sub> (kn)</th><th>attained</th><th>required</th><th>margin</th><th>CII 1st year</th><th>NT</th></tr>
+<tr><td>6.00</td><td>9,600</td><td>6,720</td><td>17.73</td><td>25.24</td><td>–</td><td>–</td><td>D</td><td>4,593</td></tr>
+<tr><td>6.25</td><td>10,565</td><td>7,396</td><td>17.62</td><td>23.08</td><td>22.54</td><td>-2.4 %</td><td>C</td><td>4,593</td></tr>
+<tr><td>6.50</td><td>11,550</td><td>8,085</td><td>17.53</td><td>21.22</td><td>21.36</td><td>+0.6 %</td><td>C</td><td>4,865</td></tr>
+<tr><td>6.75</td><td>12,556</td><td>8,789</td><td>17.47</td><td>19.59</td><td>20.21</td><td>+3.1 %</td><td>C</td><td>5,246</td></tr>
+<tr><td>6.90 <b>(design)</b></td><td>13,324</td><td>9,327</td><td>17.44</td><td>18.49</td><td>19.38</td><td>+4.6 %</td><td>B</td><td>5,488</td></tr>
+<tr><td>7.00</td><td>13,638</td><td>9,547</td><td>17.44</td><td>18.07</td><td>19.04</td><td>+5.1 %</td><td>B</td><td>5,642</td></tr>
+<tr><td>7.25</td><td>14,593</td><td>10,215</td><td>17.44</td><td>16.88</td><td>18.06</td><td>+6.5 %</td><td>B</td><td>6,052</td></tr>
+<tr><td>7.50</td><td>15,562</td><td>10,893</td><td>17.42</td><td>15.85</td><td>17.52</td><td>+9.6 %</td><td>B</td><td>6,477</td></tr>
+<tr><td>8.00</td><td>17,868</td><td>12,508</td><td>17.30</td><td>13.90</td><td>17.04</td><td>+18.4 %</td><td>A</td><td>7,369</td></tr>
+<tr><td>8.26 (Load Line)</td><td>18,871</td><td>13,210</td><td>17.23</td><td>13.21</td><td>16.86</td><td>+21.6 %</td><td>A</td><td>7,846</td></tr>
+</table></div>
+<p>The attained value goes with 1/capacity, and the capacity falls in proportion to the deadweight; the required value falls with DWT<sup>−0.201</sup> and is relaxed only by the smaller <i>x</i> below 15,000 t. The second effect is much weaker than the first, and the small gain in <i>V</i><sub>ref</sub> of a shallower draught (about 0.3 kn over the whole range) does not offset it. For this ship a greater freeboard therefore <b>worsens</b> the EEDI margin (at 6.25 m the ship fails) and the CII, and lowers the net tonnage. The sweep does not model the stability, the structure or the tank positions; the deeper assignments assume the ship is built and approved for them (and would be paid for in cost and power). Under MEPC.1/Circ.795/Rev.8 (note to 2.1) a <i>permanent</i> increase of the assigned freeboard of an existing ship is a major conversion; a temporary one, from a deadweight limit at a port, is not.</p>
+
+<h2>Put your own design in</h2>
+<p>Your ship will differ from Baseline A: another MCR, shaft generator, fuel, <i>s</i><sub>H</sub>, deadweight. Two ways, from the quicker to the complete.</p>
+<h3>1. The calculator (everything but <i>V</i><sub>ref</sub>)</h3>
+<p>Fill in your numbers; the boxes start with Baseline A. <i>V</i><sub>ref</sub> needs Holtrop-Mennen on your hull at the capacity condition: take it from your program run (<code>e["V_ref"]</code>, below), or from your SP02 explorer at the power <i>P</i><sub>ME</sub> shown. The calculator then lets you explore the deadweight, the engine, the fuel and the shaft generator at once. <b>Careful:</b> <i>V</i><sub>ref</sub> depends on <i>P</i><sub>ME</sub> and on the draught of the capacity condition, so when you change the MCR, the shaft generator or the deadweight by much, take a new <i>V</i><sub>ref</sub> from the program (e.g. switching off the shaft generator credit of Baseline A raises <i>P</i><sub>ME</sub> and <i>V</i><sub>ref</sub>, and the attained value is 19.23, not the 19.62 that the old <i>V</i><sub>ref</sub> would give).</p>
+<div class="wrap"><table class="calc" id="calc">
+<tr><td>MCR (kW)</td><td><input id="MCR" value="9451"></td><td>deadweight at the assigned summer draught (t)</td><td><input id="DWT" value="13324"></td></tr>
+<tr><td>shaft generator rated (kW)</td><td><input id="PTO" value="800"></td><td><i>V</i><sub>ref</sub> at the capacity condition (kn)</td><td><input id="VREF" value="17.44"></td></tr>
+<tr><td>count the shaft generator? (1 / 0)</td><td><input id="CRED" value="1"></td><td>gas share of the fuel energy, <i>f</i><sub>gas</sub></td><td><input id="FGAS" value="0.85"></td></tr>
+<tr><td>SFOC gas mode (g/kWh)</td><td><input id="SFL" value="147"></td><td>pilot fuel (g/kWh)</td><td><input id="PIL" value="1"></td></tr>
+<tr><td>SFC gensets (g/kWh)</td><td><input id="SFA" value="200"></td><td>SFC main engine on oil (g/kWh)</td><td><input id="SFO" value="200"></td></tr>
+<tr><td><i>C</i><sub>F</sub> LNG | gas oil</td><td><input id="CFL" value="2.750" style="width:4em"> <input id="CFM" value="3.206" style="width:4em"></td><td>reference line <i>a</i> | exponent <i>c</i></td><td><input id="RA" value="174.22" style="width:4.5em"> <input id="RC" value="0.201" style="width:4.5em"></td></tr>
+</table></div>
+<p id="res" style="font-size:17px"></p>
+<p class="lede" id="det"></p>
+<h3>2. The program, on your design</h3>
+<p>This repeats the calculation with Holtrop-Mennen on <i>your</i> ship. Change the design variables (or the inputs of <code>my_inputs.py</code>), run it, and read the numbers into the calculator:</p>
+<pre>import main, compliance as C
+from baseline import load
+
+x = dict(load()["x"])               # Baseline A's variables ...
+x["s_H"] = 0.344                    # ... replaced by yours: s_H, add_row, add_tier, n_bunker, LCB
+r  = main.design(x)                 # Stages 1-4 on your ship
+ev = main.evaluate(r)
+e  = ev["comp"]["eedi"]
+print(e["V_ref"], e["attained"], e["required"], e["margin"])
+
+# the same ship, another assigned summer draught (a greater freeboard is a smaller T_s)
+sm = dict(C.summer(r["ship"], r["hull"], 7.25), T_max=r["fb"]["T_max"])
+e2 = C.eedi(r["ship"], r["hull"], sm, ev["econ"])
+print(sm["DWT"], e2["V_ref"], e2["attained"], e2["required"], e2["margin"])</pre>
+<p>Run it from the program folder. With Baseline A's own variables it gives 17.44 kn, 18.49, 19.38 and 4.6 %, so you can check your set-up before changing anything. <b>What does not follow your design:</b> the calculator takes <i>V</i><sub>ref</sub> and the deadweight from you and does not recompute the hull, the power or the fuel on board; use the program for those. Whatever you change, say in your report which numbers are yours and which are Baseline A's.</p>
 
 <h2>Questions for your SP10 report</h2>
 <ol>
-<li>Recompute the attained EEDI by hand from the table: do you reach 17.13?</li>
+<li>Recompute the attained EEDI by hand from the table: do you reach 18.49? Then do it for <b>your</b> ship.</li>
 <li>Is option 1 of 2.2.5.2 for the shaft generator justified for this ship? What does the rule ask of the PTO for the credit?</li>
-<li>What would a summer draught assigned at 8.47 m (the deepest the Load Line allows) do to the deadweight, the capacity, the required value and the margin?</li>
-<li>How much margin would bio-LNG, a lower SFOC from the maker's project guide, or energy-saving devices (the f<sub>eff</sub> terms) give?</li>
+<li>Which summer draught should be assigned to your ship, and what does it do to the EEDI, the CII, the net tonnage and the stability? Is a greater freeboard ever an advantage for the EEDI?</li>
+<li>How much margin would bio-LNG, a lower SFOC from the maker's project guide, or energy-saving devices (the <i>f</i><sub>eff</sub> terms) give?</li>
 <li>Compare the EEDI with the CII and FuelEU results of the program: which regulation binds this ship first, and when?</li>
 </ol>
-<p class="lede">Source: IMO Resolution MEPC.364(79), 2022 Guidelines on the method of calculation of the attained EEDI for new ships; MARPOL Annex VI Reg. 24. Numbers: <code>compliance.eedi</code> of the Stages 1–4 program v5.1 on Baseline A.</p>
+<p class="lede">Sources: IMO Resolution MEPC.364(79), 2022 Guidelines on the method of calculation of the attained EEDI for new ships, 2.2.2, 2.2.3.3, 2.2.4 (read); MEPC.1/Circ.795/Rev.8, Unified Interpretations to MARPOL Annex VI, 2.1 (read); MARPOL Annex VI Reg. 24. Numbers: <code>compliance.eedi</code> of the Stages 1–4 program v5.4 on Baseline A.</p>
+<script>
+function g(i){return parseFloat(document.getElementById(i).value)}
+function red(d){if(d>=200000)return .5;if(d>=120000)return .45;if(d>=80000)return .4;if(d>=40000)return .35;if(d>=15000)return .3;if(d>=10000)return .15+.15*(d-10000)/5000;return null}
+function calc(){
+ var MCR=g('MCR'),DWT=g('DWT'),V=g('VREF'),fg=g('FGAS');
+ var PAE=MCR>=10000?.025*MCR+250:.05*MCR;
+ var PTO=g('CRED')>0?Math.min(.75*g('PTO'),PAE/.75):0;
+ var PME=.75*(MCR-PTO);
+ var me=fg>=.5?PME*(g('CFL')*g('SFL')+g('CFM')*g('PIL')):PME*g('CFM')*g('SFO');
+ var ae=PAE*g('CFM')*g('SFA');
+ var cap=.7*DWT, att=(me+ae)/(cap*V), x=red(DWT);
+ var req=x===null?null:(1-x)*g('RA')*Math.pow(DWT,-g('RC'));
+ var o=isFinite(att)?'attained <b>'+att.toFixed(2)+'</b> g CO<sub>2</sub>/t nm':'check the inputs';
+ if(req!==null&&isFinite(att)){var m=(req-att)/req*100;o+=' · required <b>'+req.toFixed(2)+'</b> · margin <b class="'+(m>=0?'ok':'bad')+'">'+(m>=0?'+':'')+m.toFixed(1)+' %</b> ('+(m>=0?'met':'NOT met')+')'}
+ else if(isFinite(att)) o+=' · no requirement below 10,000 DWT';
+ document.getElementById('res').innerHTML=o;
+ document.getElementById('det').innerHTML='P<sub>AE</sub> '+PAE.toFixed(0)+' kW · P<sub>PTO</sub> '+PTO.toFixed(0)+' kW · P<sub>ME</sub> '+PME.toFixed(0)+' kW · capacity '+cap.toFixed(0)+' t · x '+(x===null?'–':(x*100).toFixed(1)+' %')+(fg>=.5?' · gas mode':' · oil mode');
+}
+document.querySelectorAll('#calc input').forEach(function(e){e.addEventListener('input',calc)});calc();
+</script>
 </main></body></html>

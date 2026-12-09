@@ -256,7 +256,7 @@ var GROUPS = {
       },
       {
         "t": "SP10 EEDI of Baseline A: the rule, the numbers, and what makes it pass",
-        "x": "how the program computes the EEDI (MEPC.364(79)): capacity at the summer load draught, V_ref at the capacity condition; Baseline A's numbers (attained 17.13 against 17.63 required, 2.8 % margin) and the design choices that keep it under (LNG, the shaft generator, the speed, the design selection), with questions for your report",
+        "x": "how the program computes the EEDI (MEPC.364(79)): capacity at the summer load draught, V_ref at the capacity condition; Baseline A v5.4 numbers (attained 18.49 against 19.38 required, 4.6 % margin, corrected 9 Dec), what keeps it under, what a different assigned draught does, and a calculator and a recipe to put your own design in",
         "file": "groups/common/sp10/EEDI_Baseline_A_note.html",
         "released": true,
         "fresh": true
