@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP07 Student Guide</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#555,#aaa);--rule:light-dark(#ddd,#333);--red:light-dark(#e4002b,#ff5a72)}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0}
+main{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 60px}
+h1{font-size:34px;line-height:1.1;margin:0 0 6px;border-top:6px solid var(--ink);padding-top:12px}
+h2{font-size:21px;margin:34px 0 8px;border-top:2px solid var(--ink);padding-top:8px}
+.lede{color:var(--mute);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}
+.wrap{overflow-x:auto}code{font-size:14px}ol li,ul li{margin-bottom:6px}
+.box{border-left:4px solid var(--red);padding:6px 14px;margin:14px 0}
+a{color:var(--red)}
+</style></head><body><main>
+<h1>SP07 Preliminary Stability: student guide</h1>
+<p class="lede">Groups 3, 5, 7, 8 and 9 · Baseline A · Ship and Ocean Systems Design 2026 · T. Santos, L. Batista</p>
+<p>In SP07 you check that Baseline A floats, sails and survives the way the rules ask in every loading condition: the tanks and their capacities, the loading conditions, the ballast that brings each one within its limits, the GZ curves against the IMO Intact Stability Code, the still-water strength and the ballast water system (STU-SP07.1 to .7), and one drawing, the tank and capacity plan (DWG-SP07.1), as listed in your 0.5 Project Scope Sheet.</p>
+<p><b>Nothing to install.</b> SP07 runs in your browser.</p>
+
+<h2>Your role in the project</h2>
+<p>Your group is the <b>stability and loading team</b> of the design office. You own three things and must defend each one: (1) the tank plan: where the ballast, fuel and water go, and how much each tank holds; (2) the loading conditions and the ballast plan of each; (3) the verdict: does each condition meet the IS Code, the Load Line draught, MARPOL's ballast draughts and the strength of the hull girder?</p>
+<p>You answer one question to the project: <b>is the ship stable and within its draughts in every condition, and with how much ballast?</b> And you report back the ballast each condition needs, the limiting KG, and what the design must change if a condition cannot be made to pass. The tools compute; the judgement is yours.</p>
+<p class="lede">Watch first: the SP07 video on your group page (your role, the logic, the concepts, then the loading computer step by step).</p>
+
+<h2>Your tools</h2>
+<ul>
+<li><b>SP07 Loading Computer</b> (a web page): the six conditions of the brief; set the containers (TEU, t per TEU in the holds and on deck, the centre of a box's mass), the consumables and the fill of every ballast tank; the page floats the ship with trim, draws its GZ curve, checks every criterion with its number, draws the still-water bending moment and shear force against the permissible values, and exports each condition as a CSV file. <b>This is where you design.</b> It runs the same equations as the SP07 program on the same data: with the program's ballast the six conditions agree with it to the last digit printed.</li>
+<li><b>SP07 results of the program</b> (<code>SP07_Baseline_A_results.zip</code>): the program run on Baseline A by us: the tables of STU-SP07.1 to .7, the figures, the list of assumed inputs, and your draft report <code>D9_SP07_draft.docx</code>. <b>This is your starting record.</b> Groups 3 and 5: your SP01 program uses the same loading conditions, so its still-water moments are these.</li>
+</ul>
+<div class="box">What we expect: every condition with its ballast, its checks and its GZ curve; every failure explained with its numbers; and a change to the design that would cure it, shown with the loading computer.</div>
+
+<h2>What you will find on Baseline A</h2>
+<ul>
+<li><b>Design departure and arrival</b> (1,300 TEU at 10 t): to reach the GM the IS Code asks, the ballast search fills about 5,000 t, and the mean draught goes to 8.65 m, over the summer draught of 7.72 m. Even so, the area between 30 and 40° is 0.021 m rad (needs 0.030) and GZ peaks at 16.5° (needs 25°).</li>
+<li><b>Light boxes in every slot</b> (6 t/TEU): passes everything except the angle of maximum GZ, 24.5°.</li>
+<li><b>Ballast departure and arrival</b>: about 6,500 to 6,800 t of ballast; every check met; they carry the largest still-water bending moment (about 55 % of the permissible).</li>
+<li><b>Heel in port</b>: 20 TEU loaded on one side heel the loaded ship 3.6 to 8°, more than the 2° the cell guides allow: the anti-heeling system is needed.</li>
+</ul>
+<p><b>More ballast does not cure the departure.</b> Without ballast the loaded ship has GM<sub>f</sub> = −0.49 m at 7.25 m draught: only about 0.5 m of draught, some 1,700 t, is left before the summer draught. Filling more tanks sinks the deck edge (18.9° empty, 12.8° with the double-bottom and lower wing tanks full) and GZ peaks sooner: the area from 30 to 40° is never above 0.027 m rad, and with every tank full it falls again. The cure is in the cargo (its stowage, the deck load) or in the hull.</p>
+<p>The hull is wide and shallow (B/D = 2.28) with a low freeboard: GZ peaks soon after the deck edge enters the water. Find out why, with the numbers, and what would change it.</p>
+
+<h2>The checks, each with its criterion</h2>
+<div class="wrap"><table>
+<tr><th>check</th><th>criterion</th></tr>
+<tr><td>IS Code 2.2.1</td><td>area under GZ to 30° ≥ 0.055 m rad; to 40° or φ<sub>f</sub> ≥ 0.090 m rad; from 30 to 40° or φ<sub>f</sub> ≥ 0.030 m rad</td></tr>
+<tr><td>IS Code 2.2.2</td><td>GZ ≥ 0.20 m at 30° or more</td></tr>
+<tr><td>IS Code 2.2.3</td><td>maximum GZ at 25° or more</td></tr>
+<tr><td>IS Code 2.2.4</td><td>initial GM<sub>f</sub> ≥ 0.15 m, corrected for free surfaces</td></tr>
+<tr><td>IS Code 2.3, weather</td><td>area b ≥ area a, with the gust lever <i>l</i><sub>w2</sub> = 1.5 <i>l</i><sub>w1</sub>, <i>l</i><sub>w1</sub> = <i>PAZ</i> / (1000 <i>g</i> Δ), <i>P</i> = 504 Pa; steady heel φ<sub>0</sub> ≤ 16° and ≤ 0.8 × the deck-edge angle</td></tr>
+<tr><td>summer draught (Load Line), loaded</td><td><i>T</i><sub>mid</sub> ≤ 7.72 m</td></tr>
+<tr><td>trim, loaded</td><td>0 ≤ trim ≤ 0.005 <i>L</i> by the stern (ASSUMED)</td></tr>
+<tr><td>MARPOL I/18.2, ballast</td><td><i>T</i><sub>mid</sub> ≥ 2.0 + 0.02 <i>L</i>; trim ≤ 0.015 <i>L</i>; the propeller fully immersed</td></tr>
+<tr><td>bow, ballast</td><td><i>T</i><sub>F</sub> ≥ 0.025 <i>L</i>, against slamming (ASSUMED)</td></tr>
+<tr><td>still-water strength</td><td>|<i>M</i><sub>sw</sub>| and |<i>Q</i><sub>sw</sub>| ≤ the permissible values along the cargo length</td></tr>
+</table></div>
+<p>Free surfaces: <i>GM</i><sub>f</sub> = <i>KM</i> − <i>KG</i> − FSM/Δ, with the largest free surface of each kind of liquid whenever it is not full (IS Code Part B 3.1). The cross curves <i>KN</i> are computed from the heeled hull at the trim of the upright condition, with the hatch coamings and covers counted as watertight; <i>GZ</i> = <i>KN</i> − <i>KG</i><sub>f</sub> sin φ.</p>
+
+<h2>The steps</h2>
+<ol>
+<li><b>Read the program's results</b>: the consumables, the tank table and the tank-plan sketch. → STU-SP07.1, .2, DWG-SP07.1</li>
+<li><b>Open the loading computer</b> and go through the six conditions as the program left them: the ballast, the checks, the GZ curve, the moment and shear force. → STU-SP07.3, .4</li>
+<li><b>Explain each failure</b> with its numbers: which criterion, by how much, and why (the guided questions at the foot of the page lead you). → STU-SP07.6</li>
+<li><b>Try the remedies</b> on the page: heavy boxes low and light boxes high, fewer deck tiers, another ballast plan, partly filled tanks and their free surface. Export each condition you keep (CSV). → STU-SP07.3, .4, .6</li>
+<li><b>Propose the design change</b> that would cure the departure (breadth, depth, the deck tiers, the double bottom), with its direction shown on the page, and say what it costs the rest of the design. → STU-SP07.6</li>
+<li><b>Check the strength</b> of every condition against the permissible values; groups 3 and 5 compare with your own SP01 section. → STU-SP07.5</li>
+<li><b>Ballast water</b>: the D-2 standard, the treatment system and the pumps for the shortest port stay. → STU-SP07.7</li>
+<li><b>Draw the tank and capacity plan</b> from the tank table and the sketch. → DWG-SP07.1</li>
+<li><b>Write the report</b> from <code>D9_SP07_draft.docx</code> with your conditions; <b>deliver</b> it with your CSV files and the drawing in your project ZIP by 13 December.</li>
+</ol>
+<p class="lede">Questions: ask in class or by e-mail. If the page shows something odd, send us a screenshot.</p>
+</main></body></html>

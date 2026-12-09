@@ -252,6 +252,34 @@ var GROUPS = {
         "file": "groups/G3/Baseline_A_SP01_v1.2_README.txt?v=20261209-sp01v12",
         "released": true,
         "fresh": true
+      },
+      {
+        "t": "SP07 Student guide: your role, the checks and the steps",
+        "x": "read it first: your role in the project, your two tools (the loading computer and the program's results), what you will find on Baseline A, every check with its criterion, and the steps to the delivery",
+        "file": "groups/common/sp07/SP07_Guide.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Video: the logic, the concepts, and how to use the loading computer (8.5 min, narrated)",
+        "x": "your role; where SP07 sits; the concepts (KG, GM and free surface, the righting curve, the IS Code criteria, the weather criterion, the ballast dilemma, the hull girder in still water, the tanks and the ballast water); then the loading computer step by step, with two remedies tried on the design departure",
+        "file": "groups/common/sp07/SP07_How_To_narrated.mp4?v=20261209-sp07",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Loading Computer: conditions, ballast, GZ and the IS Code (web page)",
+        "x": "design here, nothing to install: set the containers, the consumables and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program",
+        "file": "groups/common/sp07/SP07_Loading_Computer_Baseline_A.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 results of the program on Baseline A (zip)",
+        "x": "the SP07 program run by us on Baseline A: the tables of STU-SP07.1 to .7 (consumables, tanks, conditions, ballast plan, strength, IS criteria, ballast water), the figures, the assumed inputs and your draft report D9_SP07_draft.docx. Nothing to install",
+        "file": "groups/common/sp07/SP07_Baseline_A_results.zip?v=20261209-sp07",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": []
@@ -332,6 +360,34 @@ var GROUPS = {
         "t": "SP01 program, README (how to run it)",
         "x": "the seven steps: Python, the double bottom, where to put the folder, how to run it, your results, your section in my_section.xlsx, your spacings and steels in my_inputs.py",
         "file": "groups/G5/Baseline_A_SP01_v1.2_README.txt?v=20261209-sp01v12",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Student guide: your role, the checks and the steps",
+        "x": "read it first: your role in the project, your two tools (the loading computer and the program's results), what you will find on Baseline A, every check with its criterion, and the steps to the delivery",
+        "file": "groups/common/sp07/SP07_Guide.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Video: the logic, the concepts, and how to use the loading computer (8.5 min, narrated)",
+        "x": "your role; where SP07 sits; the concepts (KG, GM and free surface, the righting curve, the IS Code criteria, the weather criterion, the ballast dilemma, the hull girder in still water, the tanks and the ballast water); then the loading computer step by step, with two remedies tried on the design departure",
+        "file": "groups/common/sp07/SP07_How_To_narrated.mp4?v=20261209-sp07",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Loading Computer: conditions, ballast, GZ and the IS Code (web page)",
+        "x": "design here, nothing to install: set the containers, the consumables and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program",
+        "file": "groups/common/sp07/SP07_Loading_Computer_Baseline_A.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 results of the program on Baseline A (zip)",
+        "x": "the SP07 program run by us on Baseline A: the tables of STU-SP07.1 to .7 (consumables, tanks, conditions, ballast plan, strength, IS criteria, ballast water), the figures, the assumed inputs and your draft report D9_SP07_draft.docx. Nothing to install",
+        "file": "groups/common/sp07/SP07_Baseline_A_results.zip?v=20261209-sp07",
         "released": true,
         "fresh": true
       }
@@ -451,6 +507,34 @@ var GROUPS = {
         "x": "the one-page A4 datasheet of your ship, part of D10",
         "file": "groups/G7/0.4_Datasheet_Template_G7.pdf",
         "released": false
+      },
+      {
+        "t": "SP07 Student guide: your role, the checks and the steps",
+        "x": "read it first: your role in the project, your two tools (the loading computer and the program's results), what you will find on Baseline A, every check with its criterion, and the steps to the delivery",
+        "file": "groups/common/sp07/SP07_Guide.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Video: the logic, the concepts, and how to use the loading computer (8.5 min, narrated)",
+        "x": "your role; where SP07 sits; the concepts (KG, GM and free surface, the righting curve, the IS Code criteria, the weather criterion, the ballast dilemma, the hull girder in still water, the tanks and the ballast water); then the loading computer step by step, with two remedies tried on the design departure",
+        "file": "groups/common/sp07/SP07_How_To_narrated.mp4?v=20261209-sp07",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Loading Computer: conditions, ballast, GZ and the IS Code (web page)",
+        "x": "design here, nothing to install: set the containers, the consumables and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program",
+        "file": "groups/common/sp07/SP07_Loading_Computer_Baseline_A.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 results of the program on Baseline A (zip)",
+        "x": "the SP07 program run by us on Baseline A: the tables of STU-SP07.1 to .7 (consumables, tanks, conditions, ballast plan, strength, IS criteria, ballast water), the figures, the assumed inputs and your draft report D9_SP07_draft.docx. Nothing to install",
+        "file": "groups/common/sp07/SP07_Baseline_A_results.zip?v=20261209-sp07",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": []
@@ -513,6 +597,34 @@ var GROUPS = {
         "file": "groups/G8/Baseline_A_SP02_v1.0_README.txt?v=20261209-sp02",
         "released": true,
         "fresh": true
+      },
+      {
+        "t": "SP07 Student guide: your role, the checks and the steps",
+        "x": "read it first: your role in the project, your two tools (the loading computer and the program's results), what you will find on Baseline A, every check with its criterion, and the steps to the delivery",
+        "file": "groups/common/sp07/SP07_Guide.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Video: the logic, the concepts, and how to use the loading computer (8.5 min, narrated)",
+        "x": "your role; where SP07 sits; the concepts (KG, GM and free surface, the righting curve, the IS Code criteria, the weather criterion, the ballast dilemma, the hull girder in still water, the tanks and the ballast water); then the loading computer step by step, with two remedies tried on the design departure",
+        "file": "groups/common/sp07/SP07_How_To_narrated.mp4?v=20261209-sp07",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Loading Computer: conditions, ballast, GZ and the IS Code (web page)",
+        "x": "design here, nothing to install: set the containers, the consumables and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program",
+        "file": "groups/common/sp07/SP07_Loading_Computer_Baseline_A.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 results of the program on Baseline A (zip)",
+        "x": "the SP07 program run by us on Baseline A: the tables of STU-SP07.1 to .7 (consumables, tanks, conditions, ballast plan, strength, IS criteria, ballast water), the figures, the assumed inputs and your draft report D9_SP07_draft.docx. Nothing to install",
+        "file": "groups/common/sp07/SP07_Baseline_A_results.zip?v=20261209-sp07",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": []
@@ -541,6 +653,34 @@ var GROUPS = {
         "x": "the one-page A4 datasheet of your ship, part of D10",
         "file": "groups/G9/0.4_Datasheet_Template_G9.pdf",
         "released": false
+      },
+      {
+        "t": "SP07 Student guide: your role, the checks and the steps",
+        "x": "read it first: your role in the project, your two tools (the loading computer and the program's results), what you will find on Baseline A, every check with its criterion, and the steps to the delivery",
+        "file": "groups/common/sp07/SP07_Guide.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Video: the logic, the concepts, and how to use the loading computer (8.5 min, narrated)",
+        "x": "your role; where SP07 sits; the concepts (KG, GM and free surface, the righting curve, the IS Code criteria, the weather criterion, the ballast dilemma, the hull girder in still water, the tanks and the ballast water); then the loading computer step by step, with two remedies tried on the design departure",
+        "file": "groups/common/sp07/SP07_How_To_narrated.mp4?v=20261209-sp07",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Loading Computer: conditions, ballast, GZ and the IS Code (web page)",
+        "x": "design here, nothing to install: set the containers, the consumables and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program",
+        "file": "groups/common/sp07/SP07_Loading_Computer_Baseline_A.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 results of the program on Baseline A (zip)",
+        "x": "the SP07 program run by us on Baseline A: the tables of STU-SP07.1 to .7 (consumables, tanks, conditions, ballast plan, strength, IS criteria, ballast water), the figures, the assumed inputs and your draft report D9_SP07_draft.docx. Nothing to install",
+        "file": "groups/common/sp07/SP07_Baseline_A_results.zip?v=20261209-sp07",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": []
