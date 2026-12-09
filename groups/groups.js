@@ -261,9 +261,9 @@ var GROUPS = {
         "fresh": true
       },
       {
-        "t": "SP07 Video: the logic, the concepts, and how to use the loading computer (8.5 min, narrated)",
+        "t": "SP07 Video: the logic, the concepts, and how to use the loading computer (8.7 min, narrated)",
         "x": "your role; where SP07 sits; the concepts (KG, GM and free surface, the righting curve, the IS Code criteria, the weather criterion, the ballast dilemma, the hull girder in still water, the tanks and the ballast water); then the loading computer step by step, with two remedies tried on the design departure",
-        "file": "groups/common/sp07/SP07_How_To_narrated.mp4?v=20261209-sp07",
+        "file": "groups/common/sp07/SP07_How_To_narrated.mp4?v=20261209-sp07b",
         "released": true,
         "fresh": true
       },
@@ -277,7 +277,7 @@ var GROUPS = {
       {
         "t": "SP07 results of the program on Baseline A (zip)",
         "x": "the SP07 program run by us on Baseline A: the tables of STU-SP07.1 to .7 (consumables, tanks, conditions, ballast plan, strength, IS criteria, ballast water), the figures, the assumed inputs and your draft report D9_SP07_draft.docx. Nothing to install",
-        "file": "groups/common/sp07/SP07_Baseline_A_results.zip?v=20261209-sp07",
+        "file": "groups/common/sp07/SP07_Baseline_A_results.zip?v=20261209-sp07b",
         "released": true,
         "fresh": true
       }
@@ -371,9 +371,9 @@ var GROUPS = {
         "fresh": true
       },
       {
-        "t": "SP07 Video: the logic, the concepts, and how to use the loading computer (8.5 min, narrated)",
+        "t": "SP07 Video: the logic, the concepts, and how to use the loading computer (8.7 min, narrated)",
         "x": "your role; where SP07 sits; the concepts (KG, GM and free surface, the righting curve, the IS Code criteria, the weather criterion, the ballast dilemma, the hull girder in still water, the tanks and the ballast water); then the loading computer step by step, with two remedies tried on the design departure",
-        "file": "groups/common/sp07/SP07_How_To_narrated.mp4?v=20261209-sp07",
+        "file": "groups/common/sp07/SP07_How_To_narrated.mp4?v=20261209-sp07b",
         "released": true,
         "fresh": true
       },
@@ -387,7 +387,7 @@ var GROUPS = {
       {
         "t": "SP07 results of the program on Baseline A (zip)",
         "x": "the SP07 program run by us on Baseline A: the tables of STU-SP07.1 to .7 (consumables, tanks, conditions, ballast plan, strength, IS criteria, ballast water), the figures, the assumed inputs and your draft report D9_SP07_draft.docx. Nothing to install",
-        "file": "groups/common/sp07/SP07_Baseline_A_results.zip?v=20261209-sp07",
+        "file": "groups/common/sp07/SP07_Baseline_A_results.zip?v=20261209-sp07b",
         "released": true,
         "fresh": true
       }
@@ -516,9 +516,9 @@ var GROUPS = {
         "fresh": true
       },
       {
-        "t": "SP07 Video: the logic, the concepts, and how to use the loading computer (8.5 min, narrated)",
+        "t": "SP07 Video: the logic, the concepts, and how to use the loading computer (8.7 min, narrated)",
         "x": "your role; where SP07 sits; the concepts (KG, GM and free surface, the righting curve, the IS Code criteria, the weather criterion, the ballast dilemma, the hull girder in still water, the tanks and the ballast water); then the loading computer step by step, with two remedies tried on the design departure",
-        "file": "groups/common/sp07/SP07_How_To_narrated.mp4?v=20261209-sp07",
+        "file": "groups/common/sp07/SP07_How_To_narrated.mp4?v=20261209-sp07b",
         "released": true,
         "fresh": true
       },
@@ -532,7 +532,7 @@ var GROUPS = {
       {
         "t": "SP07 results of the program on Baseline A (zip)",
         "x": "the SP07 program run by us on Baseline A: the tables of STU-SP07.1 to .7 (consumables, tanks, conditions, ballast plan, strength, IS criteria, ballast water), the figures, the assumed inputs and your draft report D9_SP07_draft.docx. Nothing to install",
-        "file": "groups/common/sp07/SP07_Baseline_A_results.zip?v=20261209-sp07",
+        "file": "groups/common/sp07/SP07_Baseline_A_results.zip?v=20261209-sp07b",
         "released": true,
         "fresh": true
       }
@@ -606,9 +606,9 @@ var GROUPS = {
         "fresh": true
       },
       {
-        "t": "SP07 Video: the logic, the concepts, and how to use the loading computer (8.5 min, narrated)",
+        "t": "SP07 Video: the logic, the concepts, and how to use the loading computer (8.7 min, narrated)",
         "x": "your role; where SP07 sits; the concepts (KG, GM and free surface, the righting curve, the IS Code criteria, the weather criterion, the ballast dilemma, the hull girder in still water, the tanks and the ballast water); then the loading computer step by step, with two remedies tried on the design departure",
-        "file": "groups/common/sp07/SP07_How_To_narrated.mp4?v=20261209-sp07",
+        "file": "groups/common/sp07/SP07_How_To_narrated.mp4?v=20261209-sp07b",
         "released": true,
         "fresh": true
       },
@@ -622,7 +622,7 @@ var GROUPS = {
       {
         "t": "SP07 results of the program on Baseline A (zip)",
         "x": "the SP07 program run by us on Baseline A: the tables of STU-SP07.1 to .7 (consumables, tanks, conditions, ballast plan, strength, IS criteria, ballast water), the figures, the assumed inputs and your draft report D9_SP07_draft.docx. Nothing to install",
-        "file": "groups/common/sp07/SP07_Baseline_A_results.zip?v=20261209-sp07",
+        "file": "groups/common/sp07/SP07_Baseline_A_results.zip?v=20261209-sp07b",
         "released": true,
         "fresh": true
       }
@@ -662,9 +662,9 @@ var GROUPS = {
         "fresh": true
       },
       {
-        "t": "SP07 Video: the logic, the concepts, and how to use the loading computer (8.5 min, narrated)",
+        "t": "SP07 Video: the logic, the concepts, and how to use the loading computer (8.7 min, narrated)",
         "x": "your role; where SP07 sits; the concepts (KG, GM and free surface, the righting curve, the IS Code criteria, the weather criterion, the ballast dilemma, the hull girder in still water, the tanks and the ballast water); then the loading computer step by step, with two remedies tried on the design departure",
-        "file": "groups/common/sp07/SP07_How_To_narrated.mp4?v=20261209-sp07",
+        "file": "groups/common/sp07/SP07_How_To_narrated.mp4?v=20261209-sp07b",
         "released": true,
         "fresh": true
       },
@@ -678,7 +678,7 @@ var GROUPS = {
       {
         "t": "SP07 results of the program on Baseline A (zip)",
         "x": "the SP07 program run by us on Baseline A: the tables of STU-SP07.1 to .7 (consumables, tanks, conditions, ballast plan, strength, IS criteria, ballast water), the figures, the assumed inputs and your draft report D9_SP07_draft.docx. Nothing to install",
-        "file": "groups/common/sp07/SP07_Baseline_A_results.zip?v=20261209-sp07",
+        "file": "groups/common/sp07/SP07_Baseline_A_results.zip?v=20261209-sp07b",
         "released": true,
         "fresh": true
       }
