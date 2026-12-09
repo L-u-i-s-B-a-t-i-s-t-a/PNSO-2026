@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP02 Student Guide, Baseline B</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#555,#aaa);--rule:light-dark(#ddd,#333);--red:light-dark(#e4002b,#ff5a72)}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0}
+main{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 60px}
+h1{font-size:34px;line-height:1.1;margin:0 0 6px;border-top:6px solid var(--ink);padding-top:12px}
+h2{font-size:21px;margin:34px 0 8px;border-top:2px solid var(--ink);padding-top:8px}
+.lede{color:var(--mute);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}
+.wrap{overflow-x:auto}code{font-size:14px}ol li,ul li{margin-bottom:6px}
+.box{border-left:4px solid var(--red);padding:6px 14px;margin:14px 0}
+a{color:var(--red)}
+</style></head><body><main>
+<h1>SP02 Propulsion Matching, Baseline B: student guide</h1>
+<p class="lede">Group 1 · Baseline B, the battery-electric feeder · Ship and Ocean Systems Design 2026 · T. Santos, L. Batista</p>
+<p>In SP02 you choose the propellers of the two azimuth units and match them to the electric motors, the gensets and the battery in every operating mode. You justify it in a resistance and propulsion report (STU-SP02.1 to .8) and one drawing, the propulsion arrangement (DWG-SP02.1), as listed in your 0.5 Project Scope Sheet.</p>
+
+<h2>Your role in the project</h2>
+<p>Your group is the <b>propulsion team</b> of the design office. You own three decisions and must defend each one: (1) the propellers: diameter, pitch, blade area and blades; (2) the electric drive: the motors (rating, speed) and the azimuth units' gear ratio; (3) the power sources at sea: the genset that runs the 7 kn mainland transit, and the battery's power.</p>
+<p>You answer one question to the project: <b>does the ship make 12 kn in service, with every operating point inside the motor's limits, the transit on one genset, and the battery within its rating?</b> And you report back the motor power (your SP01 and the Baseline's weights), the genset rating, and any change to the battery. The tools compute; the choices and their reasons are yours.</p>
+<p class="lede">Watch first: the SP02 video on your group page (your role, the logic, the concepts, then the program and my_design.py step by step).</p>
+
+<h2>Your tool</h2>
+<ul>
+<li><b>The SP02 program</b> (<code>Baseline_B_SP02_v1.0.zip</code>): the resistance of Baseline B (Holtrop-Mennen, twin screw), the optimum Wageningen B-series propeller for the trial, service, top speed and 7 kn transit, the program's optimum design, and <b>your design</b> from <code>my_design.py</code> beside it, every check with its criterion; the gensets, the motor diagram, the battery, the shafts, and your draft report <code>D9_SP02_draft.docx</code>. It ships with the Baseline B program: unzip it into a new folder, not over your SP01 folder.</li>
+<li><b>my_design.py</b>: your propeller (D, P/D, AE/A0, Z), motors (rated kW each, rated rpm, gear ratio) and genset (kWe), from makers' data. <b>This is where you design.</b> Leave it as None to see the program's optimum first.</li>
+</ul>
+<div class="box">What we expect: a propeller, a motor, an azimuth unit and a genset you can name (maker and type), every check passed or explained with its numbers, and the reasons for your design condition.</div>
+
+<h2>The method</h2>
+<ul>
+<li><b>Resistance</b>: Holtrop and Mennen (1982, 1984) on Baseline B's hull, twin-screw wake, thrust deduction and relative rotative efficiency; trial = calm and clean, service = trial × (1 + sea margin), 15 %.</li>
+<li><b>Propeller</b>: the B-series propeller of the highest η<sub>0</sub> for the thrust of ONE unit, at each blade number and propeller speed; <i>D</i> ≤ 0.65 <i>T</i>; blade area by Keller (K = 0.10, twin screw).</li>
+<li><b>Electric chain</b>: battery or genset → converter (η<sub>C</sub> 0.98) → motor (η<sub>M</sub> 0.96) → the unit's two bevel gears (η<sub>G</sub> 0.95) → propeller. From the battery to the thrust power: 0.57.</li>
+<li><b>Motor diagram</b>: constant torque up to the rated (base) speed, then constant power in field weakening up to 1.15 × that speed. The design condition is the service point: 12 kn with the sea margin at 90 % of the motor rating.</li>
+<li><b>Benchmark, the program's optimum</b>: <i>D</i> 2.57 m, <i>P/D</i> 1.36, <i>A<sub>E</sub>/A<sub>0</sub></i> 0.30, 4 blades, 140 rpm, gear 8.57, motors 2 × 592 kW at 1,200 rpm; 12.0 kn in service, 12.56 kn on trial; at 7 kn one genset carries 406 kWe, 81 % of 500 kWe; battery 0.02 C.</li>
+</ul>
+
+<h2>The checks, each with its criterion</h2>
+<div class="wrap"><table>
+<tr><th>check</th><th>criterion</th></tr>
+<tr><td>diameter</td><td><i>D</i> ≤ 0.65 <i>T</i> = 2.57 m</td></tr>
+<tr><td>blade area</td><td><i>A<sub>E</sub>/A<sub>0</sub></i> ≥ Keller (1.3 + 0.3 <i>Z</i>) <i>T</i> / ((<i>p</i><sub>0</sub> − <i>p</i><sub>v</sub>) <i>D</i>²) + 0.10, and ≥ 0.30</td></tr>
+<tr><td>thrust in service</td><td>the propeller gives the thrust at 12 kn with the sea margin</td></tr>
+<tr><td>service speed</td><td><i>V</i> at 90 % of the motor rating, service curve, ≥ 12 kn</td></tr>
+<tr><td>motor points (trial, service, 8 kn operating, 7 kn transit with and without the sea margin)</td><td>each inside the motor diagram: <i>P</i> ≤ <i>P</i><sub>rated</sub> × min(<i>n</i>/<i>n</i><sub>rated</sub>, 1), <i>n</i> ≤ 1.15 <i>n</i><sub>rated</sub></td></tr>
+<tr><td>one genset at the 7 kn transit, sea margin</td><td>motors / (η<sub>M</sub> η<sub>C</sub>) + the load at sea ≤ 85 % of one genset</td></tr>
+<tr><td>battery discharge rate</td><td>both motors at rating + the manoeuvring load ≤ 1 C (ASSUMED: the supplier's data sheet)</td></tr>
+<tr><td>motors against the Baseline (information)</td><td>your motors against Baseline B's installed 1,273 kW: explain the difference</td></tr>
+</table></div>
+
+<h2>The steps</h2>
+<ol>
+<li><b>Run the program once</b>, as it comes: Windows, double-click <code>baseline_B/RUN_SP02_Windows.bat</code>; Mac, <code>run_sp02.py</code> in IDLE, F5. Read the program's optimum. → STU-SP02.1, .2, .3</li>
+<li><b>Choose your design condition</b> and argue it: the 12 kn service, or the 8 kn island operation and 7 kn transit where the ship spends its life? → STU-SP02.4</li>
+<li><b>Find real equipment</b>: an azimuth unit (input speed, gear ratio, propeller diameter), a motor (rating, speed), a genset (kWe), from makers' guides. → STU-SP02.5, .6</li>
+<li><b>Put your design in <code>my_design.py</code></b>, save, run again: your design is checked beside the optimum. Iterate until every check passes or is explained. → STU-SP02.5, .7</li>
+<li><b>Battery and interface</b>: read the battery table and the interface assumptions; write the procurement specification. → STU-SP02.8</li>
+<li><b>Draw the propulsion arrangement</b>: the two azimuth units, motors and shafts, converters, gensets, battery bays (no rudder: the units steer). → DWG-SP02.1</li>
+<li><b>Write the report</b> from <code>D9_SP02_draft.docx</code>; <b>deliver</b> it with <code>my_design.py</code>, the <code>results</code> folder and the drawing in your project ZIP by 13 December.</li>
+</ol>
+<p class="lede">Questions: ask in class or by e-mail. If the program stops, send us a screenshot of its window.</p>
+</main></body></html>

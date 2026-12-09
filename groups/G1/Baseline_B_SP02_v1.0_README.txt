@@ -1,0 +1,30 @@
+SP02 PROPULSION MATCHING ON BASELINE B: HOW TO RUN IT
+Ship and Ocean Systems Design 2026 · T. Santos, L. Batista · group 1
+
+QUICK START (3 steps)
+   1. Have Python (3.10 to 3.14, Anaconda is fine). No Python? python.org/downloads; on Windows tick "Add python.exe to PATH".
+   2. Unzip this file into a new folder (not over your SP01 folder).
+   3. Windows: double-click baseline_B/RUN_SP02_Windows.bat.  Mac: open baseline_B/run_sp02.py with IDLE, press F5.
+   The first time it prepares itself (a few minutes, internet needed); then your report opens. That is all.
+   Everything below is detail.
+
+1. What SP02 does: the resistance of Baseline B (Holtrop-Mennen, twin screw), the optimum B-series propeller of the
+   two azimuth units, the electric motors on their motor diagram, the genset for the 7 kn transit and the battery's
+   discharge rate; every check with its criterion. It runs for about 1 minute and opens your draft report.
+
+2. Your results are in baseline_B/specializations/results/
+       D9_SP02_draft.docx     the draft of your SP02 chapter, with the gaps for you to fill
+       SP02_4_checks.csv      every check, its value, its criterion, PASS or FAIL
+       SP02_*.csv             every table (open with Excel)
+       fig_SP02_*.png         the figures, among them the motor diagram
+       SP02_assumed.csv       every input marked ASSUMED, with why
+
+3. YOUR design: open baseline_B/specializations/my_design.py with a text editor (Notepad, TextEdit). Replace None by
+   your propeller (D, P/D, AE/A0, Z), your motors (rated kW each, rated rpm, the azimuth unit's gear ratio) and your
+   genset (kWe), as the example in the file shows, from the makers' data. Save and run again: your design is checked
+   beside the program's optimum, each check with its criterion.
+
+4. Margins and limits: baseline_B/specializations/my_inputs.py (remove the # in front of a line, put your value).
+
+If something goes wrong, the window says what happened: send us a screenshot of it.
+Do not move or rename the files in baseline_B/specializations/.

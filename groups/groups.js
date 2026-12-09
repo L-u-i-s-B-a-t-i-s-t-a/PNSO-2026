@@ -163,6 +163,34 @@ var GROUPS = {
         "file": "groups/G1/Baseline_B_SP01_v1.3_README.txt?v=20261209-sp01",
         "released": true,
         "fresh": true
+      },
+      {
+        "t": "SP02 Student guide (Baseline B): your role, the checks and the steps",
+        "x": "read it first: your role in the project, the program and my_design.py, the method, every check with its criterion, and the steps to the delivery",
+        "file": "groups/common/sp02B/SP02_B_Guide.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP02 Video (Baseline B): the logic, the concepts, and how to use the program (6.5 min, narrated)",
+        "x": "your role; where SP02 sits; the concepts (resistance and margins, the B-series propeller, the electric chain, the motor diagram, the genset for the 7 kn transit, the battery); then the program and your design in my_design.py, step by step",
+        "file": "groups/common/sp02B/SP02_B_How_To_narrated.mp4?v=20261209-sp02b",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP02 Propulsion Matching, Baseline B, program v1.0 (zip)",
+        "x": "SP02 on Baseline B: Holtrop-Mennen, Wageningen B-series for the two azimuth units, the electric motors on their diagram, the genset for the 7 kn transit, the battery, the shafts; checks your design from my_design.py and writes your draft report D9_SP02. Any Python 3.10 to 3.14 (Anaconda too). Unzip into a NEW folder (it carries its own Baseline B program), then double-click baseline_B/RUN_SP02_Windows.bat (Mac: open run_sp02.py with IDLE and press F5). Read the README first",
+        "file": "groups/G1/Baseline_B_SP02_v1.0.zip?v=20261209-sp02b",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP02 program, README (how to run it)",
+        "x": "quick start, how to run it, your results, your design in my_design.py, your inputs",
+        "file": "groups/G1/Baseline_B_SP02_v1.0_README.txt?v=20261209-sp02b",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": [
