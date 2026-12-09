@@ -31,7 +31,7 @@ table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1
 <li><b>The LCB on the whole ship</b>: swept from 0 to −4 % on Baseline A, the MCR keeps falling as the LCB moves aft. That is an artefact: Holtrop-Mennen does not see the flow separating ahead of the propeller. This is why the method stops at 2 % aft. With D6 run again and the LCB limited to −2 %, the optimum is a ship of the same hull dimensions with more of the cargo in the holds (s<sub>H</sub> 0.367): MCR 9,620 kW, 1,472 TEU, RFR 493.7 €/TEU, against Baseline A's 9,451 kW, 1,456 TEU and 491.8 €/TEU at −4 %.</li>
 <li><b>The counted k<sub>U</sub></b> on Baseline A's hull is 0.646 against 0.713 from the formula 0.5 C<sub>B</sub> + 0.4 of Stage 1: the bilge takes two of the nine rows of the lowest tier even at midship, and the end holds lose most of theirs (the foremost hold carries one box across).</li>
 </ul>
-<div class="box"><b>Your hull, not Baseline A's.</b> Choose your hull inside the method's range, build it on the page and report it: its numbers, its range table and its lines. Groups 7 and 9: your SP07 runs on Baseline A's hull; say in the report which hull each result belongs to.</div>
+<div class="box"><b>Your hull, not Baseline A's.</b> Choose your hull inside the method's range, build it on the page and report it: its numbers, its range table and its lines. Groups 7 and 9: your SP07 runs on Baseline A's hull; say in the report which hull each result belongs to, and link the two by hand as shown in the section below.</div>
 <h2>The checks, each with its criterion</h2>
 <div class="wrap"><table>
 <tr><th>deliverable</th><th>check</th><th>criterion</th></tr>
@@ -53,6 +53,16 @@ table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1
 <li><b>Export its offsets</b> and draw the lines plan and a 3D view. → DWG-SP05.1</li>
 <li><b>Fill every gap</b> of <code>D9_SP05_draft.docx</code> and follow the guided questions at the foot of the page.</li>
 </ol>
+<h2>Groups 7 and 9: linking your hull to SP07, by hand</h2>
+<p>The SP07 loading computer and program have Baseline A's hull built in; they cannot take the hull you choose here. You can still ask, to first order, <i>what would my hull do to the metacentric height?</i> The only thing the hull changes at once is KM = KB + BM, which the Hull Explorer gives. The method:</p>
+<ol>
+<li>In the SP07 results (<code>SP07_3_conditions.csv</code>) take the design departure, DEP: &Delta; = 25,963 t, so &nabla; = 25,963 / 1.025 = 25,330 m&sup3;; KG = 11.409 m; GM = 1.486 m; GM required = 1.480 m; KG limit = 11.314 m (so Baseline A fails by 0.095 m).</li>
+<li>In the Hull Explorer, build <b>Baseline A's hull</b> and note KM at the draught T where &nabla; = 25,330 m&sup3; (change T until &nabla; matches; here T = 8.257 m, KM = 12.697 m). Use the same procedure for <b>your hull</b>: same &nabla;, so the comparison is at equal displacement. Do not compare the Explorer's KM with the KM of the SP07 table: the Explorer rebuilds the hull at the draught you give it, so only the difference between two hulls built the same way is meaningful.</li>
+<li>&Delta;KM = KM<sub>your hull</sub> &minus; KM<sub>Baseline A</sub> (both from the Explorer). Then, to first order: GM<sub>your hull</sub> &asymp; 1.486 + &Delta;KM, and KG limit &asymp; 11.314 + &Delta;KM, against KG = 11.409 m.</li>
+<li>Do the same for the optimum at LCB &minus;2 % of the zip, as a reference, and state in the report what in your hull (B, T, C<sub>B</sub>, C<sub>WP</sub>) makes &Delta;KM what it is.</li>
+</ol>
+<div class="box"><b>Example.</b> The optimum at LCB &minus;2 % (180.8 m, B 27.082 m, C<sub>B</sub> 0.6266) at the same &nabla; has T = 8.256 m and KM = 12.962 m: &Delta;KM = +0.265 m, so GM &asymp; 1.75 m, and the KG limit &asymp; 11.58 m against KG 11.409 m: it would pass by about 0.17 m, where Baseline A fails by 0.095 m.</div>
+<p><b>What this estimate does not give.</b> It keeps KG, the light ship, the tanks and the required GM of Baseline A, and a different hull changes all of them: the containers it carries, where the tanks fit, the weather criterion (freeboard and windage). It gives no GZ curve and no IS Code criterion except GM. So report it as a <i>sensitivity of GM to the hull</i>, with this list of what it leaves out, and not as the stability of your ship. The full SP07 of your hull would need the loading computer built on your offsets.</p>
 <h2>What to deliver</h2>
 <p>In your project ZIP by <b>13 December</b>: the completed D9 SP05 report with your hull's numbers and the CSV files you used, and DWG-SP05.1. Presentation on 18 December.</p>
 <p class="lede">If the page shows something odd, send us a screenshot.</p>
