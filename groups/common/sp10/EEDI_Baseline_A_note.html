@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EEDI of Baseline A</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#555,#aaa);--rule:light-dark(#ddd,#333);--red:light-dark(#e4002b,#ff5a72)}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0}
+main{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 60px}
+h1{font-size:34px;line-height:1.1;margin:0 0 6px;border-top:6px solid var(--ink);padding-top:12px}
+h2{font-size:21px;margin:34px 0 8px;border-top:2px solid var(--ink);padding-top:8px}
+.lede{color:var(--mute);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}
+.wrap{overflow-x:auto}code{font-size:14px}ol li,ul li{margin-bottom:6px}
+.box{border-left:4px solid var(--red);padding:6px 14px;margin:14px 0}
+a{color:var(--red)}
+</style></head><body><main>
+<h1>The EEDI of Baseline A: the rule, the numbers, and what makes it pass</h1>
+<p class="lede">Group 2 · SP10 Emissions · Baseline A · Ship and Ocean Systems Design 2026 · T. Santos, L. Batista</p>
+<p>A note for your SP10 work: how the Stages 1–4 program computes the Energy Efficiency Design Index of Baseline A (<code>compliance.py</code>, STU-D7.1), the numbers of the ship you run (v5.1 with the 1.35 m double bottom), and which design choices keep it under the required value. Use it as your starting point; question every assumption.</p>
+
+<h2>The rule</h2>
+<p style="text-align:center">EEDI = [ <i>P</i><sub>ME</sub> (<i>C</i><sub>F</sub> SFC)<sub>ME</sub> + <i>P</i><sub>AE</sub> (<i>C</i><sub>F</sub> SFC)<sub>AE</sub> ] / (Capacity × <i>V</i><sub>ref</sub>)&nbsp;&nbsp; g CO<sub>2</sub> per t nm</p>
+<ul>
+<li><b>Capacity</b>: for container ships, 70 % of the deadweight (MEPC.364(79), 2.2.3.3); the deadweight is taken at the <b>summer load draught</b> (2.2.4).</li>
+<li><b><i>V</i><sub>ref</sub></b>: the calm-water speed at <i>P</i><sub>ME</sub>, in the condition of that capacity (2.2.2): light ship + 70 % of the deadweight. The design waterline does not enter.</li>
+<li><b><i>P</i><sub>ME</sub></b> = 0.75 (MCR − <i>P</i><sub>PTO</sub>); <b><i>P</i><sub>AE</sub></b> = 0.05 MCR below 10,000 kW (0.025 MCR + 250 above).</li>
+<li><b>Required</b> = (1 − <i>x</i>) × 174.22 × DWT<sup>−0.201</sup> (MARPOL Annex VI Reg. 24, container ships); phase 3 reduction <i>x</i> from 15 % at 10,000 DWT to 30 % from 15,000 to 40,000 DWT.</li>
+</ul>
+
+<h2>The summer draught the program uses</h2>
+<p>The summer load draught is the one <b>assigned</b>, which may be shallower than the deepest the Load Line allows (a greater freeboard than the minimum). The program assigns it at the ship's design draught, never deeper than the Load Line allows: <i>T</i><sub>s</sub> = min(<i>T</i>, <i>T</i><sub>max</sub>) = min(7.83, 8.47) = <b>7.83 m</b>, so that the EEDI, the CII and the net tonnage do not credit deadweight the ship never carries. The same draught gives the deadweight below. A deeper assignment is a design choice you may argue: more deadweight and capacity, but a lower required value too.</p>
+
+<h2>Baseline A's numbers</h2>
+<div class="wrap"><table>
+<tr><th>quantity</th><th>value</th></tr>
+<tr><td>MCR</td><td>9,879 kW (4-stroke dual-fuel, medium speed)</td></tr>
+<tr><td><i>P</i><sub>PTO</sub> (shaft generator, option 1 of 2.2.5.2)</td><td>600 kW</td></tr>
+<tr><td><i>P</i><sub>ME</sub> = 0.75 (MCR − <i>P</i><sub>PTO</sub>)</td><td>6,960 kW</td></tr>
+<tr><td><i>P</i><sub>AE</sub> = 0.05 MCR</td><td>494 kW</td></tr>
+<tr><td>gas share of the fuel energy on board, <i>f</i><sub>gas</sub></td><td>0.85 (≥ 0.5: LNG is the primary fuel)</td></tr>
+<tr><td>deadweight at 7.83 m; capacity (70 %)</td><td>15,099 t; 10,569 t</td></tr>
+<tr><td>draught at the capacity condition; <i>V</i><sub>ref</sub></td><td>6.56 m; 17.41 kn</td></tr>
+<tr><td><b>attained EEDI</b></td><td><b>17.13</b> g CO<sub>2</sub>/t nm</td></tr>
+<tr><td><b>required EEDI</b> (<i>x</i> = 30 %)</td><td><b>17.63</b> g CO<sub>2</sub>/t nm</td></tr>
+<tr><td>margin</td><td><b>2.8 %</b> below the required value: met</td></tr>
+</table></div>
+
+<h2>What makes it pass</h2>
+<div class="wrap"><table>
+<tr><th>design choice</th><th>without it</th></tr>
+<tr><td><b>LNG as the primary fuel</b>: the main engine in gas mode, C<sub>F</sub> 2.750 × 147 g/kWh + 1 g/kWh pilot gas oil</td><td>on gas oil (the program's 200 g/kWh): attained 25.98, <b>47 % over</b> the required value</td></tr>
+<tr><td><b>The shaft generator</b> counted (option 1 of 2.2.5.2): 600 kW off the MCR before the 75 %</td><td>attained 17.77, <b>0.8 % over</b></td></tr>
+<tr><td><b>The contract speed at the brief's lower end</b>, 18 kn (inputs.V): a smaller MCR</td><td>a higher MCR and <i>P</i><sub>ME</sub></td></tr>
+<tr><td><b>The design selection</b> (D6): the optimizer takes the least MCR with an EEDI margin ≥ 0 (epsilon-constraint, EPS_EEDI)</td><td>a ship chosen on cost alone may not pass</td></tr>
+<tr><td><b>A deadweight above 15,000 t</b> (15,099 t): the full 30 % reduction applies; below 15,000 the required value would be higher</td><td>a smaller ship gets a lower <i>x</i>, an easier target</td></tr>
+</table></div>
+<div class="box">The margin is thin: 2.8 %. Without the shaft generator credit, or with a slightly higher MCR, the ship fails. The EEDI counts CO<sub>2</sub> only: the methane slipped unburnt by the LNG engine (3.1 % in the program, FuelEU default for a dual-fuel medium-speed Otto engine) is not in it, but it is in FuelEU Maritime.</div>
+
+<h2>Questions for your SP10 report</h2>
+<ol>
+<li>Recompute the attained EEDI by hand from the table: do you reach 17.13?</li>
+<li>Is option 1 of 2.2.5.2 for the shaft generator justified for this ship? What does the rule ask of the PTO for the credit?</li>
+<li>What would a summer draught assigned at 8.47 m (the deepest the Load Line allows) do to the deadweight, the capacity, the required value and the margin?</li>
+<li>How much margin would bio-LNG, a lower SFOC from the maker's project guide, or energy-saving devices (the f<sub>eff</sub> terms) give?</li>
+<li>Compare the EEDI with the CII and FuelEU results of the program: which regulation binds this ship first, and when?</li>
+</ol>
+<p class="lede">Source: IMO Resolution MEPC.364(79), 2022 Guidelines on the method of calculation of the attained EEDI for new ships; MARPOL Annex VI Reg. 24. Numbers: <code>compliance.eedi</code> of the Stages 1–4 program v5.1 on Baseline A.</p>
+</main></body></html>

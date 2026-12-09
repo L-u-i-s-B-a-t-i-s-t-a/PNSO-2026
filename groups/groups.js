@@ -225,6 +225,13 @@ var GROUPS = {
         "x": "the one-page A4 datasheet of your ship, part of D10",
         "file": "groups/G2/0.4_Datasheet_Template_G2.pdf",
         "released": false
+      },
+      {
+        "t": "SP10 EEDI of Baseline A: the rule, the numbers, and what makes it pass",
+        "x": "how the program computes the EEDI (MEPC.364(79)): capacity at the summer load draught, V_ref at the capacity condition; Baseline A's numbers (attained 17.13 against 17.63 required, 2.8 % margin) and the design choices that keep it under (LNG, the shaft generator, the speed, the design selection), with questions for your report",
+        "file": "groups/common/sp10/EEDI_Baseline_A_note.html",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": []
