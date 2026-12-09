@@ -401,15 +401,15 @@ var GROUPS = {
       },
       {
         "t": "SP11 Student guide: your role, the link with your SP05 hull, the steps and the deliverables",
-        "x": "read it first: what a surrogate model is for, how your SP05 hull feeds the network and the network feeds D6, your tools, the Excel and Python versions, the questions for your report",
-        "file": "groups/common/sp11/SP11_Guide.html",
+        "x": "read it first: what a surrogate model is for, four ideas in plain words, the eight steps to run it, how your SP05 hull feeds the network and the network feeds D6, your tools, the Excel and Python versions, the questions for your report",
+        "file": "groups/common/sp11/SP11_Guide.html?v=20261209-sp11c",
         "released": true,
         "fresh": true
       },
       {
-        "t": "SP11 Video: the idea, the link with SP05 and D6, and how to use the Explorer (8.7 min, narrated)",
-        "x": "what a surrogate is and why, examples of models, how your SP05 hull feeds the network and the network feeds D6 (optimization), the network, where to trust it, the Explorer step by step, Excel and Python, and a last remark on the same idea in other technologies",
-        "file": "groups/common/sp11/SP11_How_To_narrated.mp4?v=20261209-sp11b",
+        "t": "SP11 Video: the idea, the link with SP05 and D6, and how to use the Explorer (12.5 min, narrated)",
+        "x": "what a surrogate is and why, examples of models, why test rows are hidden, what a neuron does, how it differs from a regression and where the idea comes from, how your SP05 hull feeds the network and the network feeds D6 (optimization), the network, where to trust it, the Explorer step by step, Excel and Python, and a last remark on the same idea in other technologies",
+        "file": "groups/common/sp11/SP11_How_To_narrated.mp4?v=20261209-sp11c",
         "released": true,
         "fresh": true
       },

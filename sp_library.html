@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Specialization Library</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+:root{--bg:#f6f8f9;--surface:#fff;--ink:#16243a;--muted:#56647a;--line:#d6dee5;--accent:#007eb5;--accent-soft:#e2f1f8;--warn:#b4521c;--warn-soft:#fbefe5;
+ --display:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;--body:"IBM Plex Sans",Arial,Helvetica,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1522;--surface:#151f31;--ink:#e6ecf3;--muted:#9aa8bb;--line:#2a3850;--accent:#55b9ea;--accent-soft:#13324a;--warn:#f0965f;--warn-soft:#3a2619;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1522;--surface:#151f31;--ink:#e6ecf3;--muted:#9aa8bb;--line:#2a3850;--accent:#55b9ea;--accent-soft:#13324a;--warn:#f0965f;--warn-soft:#3a2619;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+main{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 64px max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 36px/1.1 var(--display);margin:4px 0 8px;letter-spacing:-.01em}
+h2{font:600 26px/1.15 var(--display);margin:0 0 4px}
+.back a{color:var(--accent);text-decoration:none;font-size:14px}
+.lead{color:var(--muted);margin:0 0 14px;max-width:70ch}
+.idx{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 26px}
+.idx a{border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:14px}
+.idx a:hover{border-color:var(--accent)}
+.sp{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 20px;scroll-margin-top:12px}
+.sp .meta{color:var(--muted);font-size:14px;margin:0 0 10px}
+.sp p{margin:6px 0}
+.lbl{font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.mat{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+.mat>span:nth-child(2){flex:1 1 0;min-width:0}
+.mat .bl{flex:none}
+.mat:first-of-type{border-top:0}
+.kind{flex:none;font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:4px;min-width:64px;text-align:center}
+.mat a{color:var(--ink);text-decoration:none;font-weight:500;min-width:0}
+.mat a:hover{color:var(--accent);text-decoration:underline}
+.mat small{color:var(--muted);display:block;font-weight:400}
+.bl{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.links{margin:0;padding-left:20px}.links li{margin:4px 0}
+.links a{color:var(--accent);text-decoration:none}
+.box{background:var(--warn-soft);border-left:4px solid var(--warn);padding:8px 14px;margin:12px 0 0;font-size:15px}
+.none{color:var(--muted);font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<div class="back"><a href="index.html">&larr; PNSO 2026</a></div>
+<h1>Specialization Library</h1>
+<p class="lead">All the specialization (SP) material in one place, open to every student. Use it to check the work of another group, or to run the same tool on your own case. Each entry lists its material (guide, video, page, program, results), what it can be used on, and <b>which other specializations it is connected with</b>, so you know what a change in one SP does to the others.</p>
+<div class="idx" id="idx"></div>
+<div id="lib"></div>
+<p class="lead" style="margin-top:28px">The material is the same that is published on the group pages. A group page shows only what its group needs; this page lists everything that has been released. Baseline A: the 1,300 TEU dual-fuel feeder. Baseline B: the battery-electric feeder.</p>
+</main>
+<script src="groups/groups.js?v=20261209-sp11c"></script>
+<script>
+// Hand-written descriptions: what each SP is, where it can be reused, and how it connects with the others.
+var META = {
+  "01": { t: "Longitudinal Strength", d: "The ship as a floating beam: still-water and wave bending moment and shear, section modulus and stress, by the BV rules NR467 and NR615.",
+    use: "Python program for Baseline A and for Baseline B (one version each). It runs on the baseline design; check the README for which inputs you change. A different hull needs the program run on your design: ask if your case differs.",
+    conn: [["07", "the loading conditions are the same study as SP07's: the weight curve of a condition (cargo, ballast, consumables) is what SP01 sets against the buoyancy curve"],
+           ["05", "the buoyancy curve comes from the hull form, so a new hull from SP05 changes the still-water moment"]] },
+  "02": { t: "Propulsion Matching", d: "Matching the propeller, the engine and the ship: resistance (Holtrop-Mennen), the Wageningen B-series propeller, sea, engine and light-running margins, and the engine envelope. Baseline B has the electric version (motors, genset, battery).",
+    use: "Python program on Baseline A (guide, Explorer page) and on Baseline B (guide, program). The Explorer page is for Baseline A.",
+    conn: [["05", "the resistance comes from the hull: a new hull (C_B, LCB, L/B, B/T) changes the power the engine must give"],
+           ["03", "the shaft generator (PTO) and the propulsion motor on the gensets (PTI) take and give power between the propulsion plant and the electric plant"],
+           ["10", "the engine power (MCR) sets the fuel burnt, so the emissions and the EEDI"],
+           ["11", "a network can stand in for the Holtrop-Mennen resistance used here"]] },
+  "03": { t: "Electrical Load Balance", d: "The electric load table in four conditions with simultaneity, the generating plant with one set stopped, and the emergency plant.",
+    use: "Python program on Baseline A.",
+    conn: [["02", "the shaft generator and PTI link the electric plant to the propulsion plant"],
+           ["10", "the genset load sets its fuel and emissions; shore power in port removes them"]] },
+  "05": { t: "Parametric Hull", d: "Your own hull from the KCS parent by the Lackenby shift: hydrostatics, resistance and power, container counts and lines, with the validity range of the method.",
+    use: "The Hull Explorer page takes any hull inside the validity range (C_B, LCB, L, B, T), not only Baseline A. It handles one hull at a time. The results zip is for Baseline A.",
+    conn: [["02", "the power of your hull is what SP02 must supply"],
+           ["07", "the guide shows how to carry the chosen hull into SP07 by hand"],
+           ["11", "the hulls you make are the table a network learns from, and the network is then used by the optimization (D6)"],
+           ["01", "a new hull changes the buoyancy curve of SP01"]] },
+  "07": { t: "Stability", d: "The loading computer: conditions, ballast plan, trim, the GZ curve, the IS Code 2008 criteria, the ballast water rules and the hull girder in still water.",
+    use: "The page is for one hull: there is a Baseline A page and a Baseline B page. A new hull needs a run by the lecturer (a tool for it is planned, not built yet).",
+    conn: [["01", "the conditions you set are the ones SP01 uses for the bending moment"],
+           ["05", "the hull comes from SP05 if you changed it"],
+           ["10", "the summer draught used as the limit here is the draught of the EEDI capacity (both come from the freeboard calculation)"]] },
+  "10": { t: "Emissions and EEDI", d: "How the EEDI is computed (MEPC.364(79)), with the numbers of Baseline A, and what makes it pass; part-load fuel use, methane slip and the other carbon rules.",
+    use: "The note is written for Baseline A and gives a recipe to repeat it for your own design.",
+    conn: [["02", "the power at the reference speed comes from the propulsion matching"],
+           ["03", "the auxiliary power comes from the electric load balance"],
+           ["07", "the DWT of the EEDI is taken at the summer draught"],
+           ["12", "the carbon factor and the methane slip depend on the fuel and on its tank system"]] },
+  "12": { t: "Alternative Fuel", d: "LNG holding time, the four tank types and their places, and the IGF check list.",
+    use: "Not released yet.",
+    conn: [["10", "the fuel and its tank system set the carbon factor and the methane slip"]] },
+  "11": { t: "Neural Network Surrogate Model", d: "Train a small neural network on the results of any ship model, compare it with linear and quadratic regression inside and outside the range, and decide where it may replace the model (for example in the optimization D6).",
+    use: "Works on any model: paste a table of results (inputs, then one output). The Excel workbook and the Python script it writes are for your own data.",
+    conn: [["05", "the hulls of SP05 and their resistance are the table the network learns from"],
+           ["02", "the resistance and power that SP02 evaluates are candidates for a surrogate"]] }
+};
+var KIND_ORDER = ["Guide", "Video", "Web page", "Note", "Program", "Results", "Readme", "Other"];
+function kindOf(x) {
+  var t = (x.t || ""), f = (x.file || "").split("?")[0];
+  if (/\.mp4$/i.test(f)) return "Video";
+  if (/README/i.test(t) || /README/i.test(f)) return "Readme";
+  if (/\.zip$/i.test(f)) return /results/i.test(t) ? "Results" : "Program";
+  if (/Guide/i.test(t) || /_Guide\.html$/i.test(f)) return "Guide";
+  if (/EEDI|note/i.test(t) && /\.html$/i.test(f)) return "Note";
+  if (/\.html$/i.test(f)) return "Web page";
+  return "Other";
+}
+function baselineOf(x) { var s = (x.t || "") + " " + (x.file || ""); if (/Baseline[ _]B/i.test(s)) return "Baseline B"; if (/Baseline[ _]A/i.test(s)) return "Baseline A"; return ""; }
+function el(tag, attrs, kids) { var e = document.createElement(tag); for (var k in (attrs || {})) { if (k === "text") e.textContent = attrs[k]; else if (k === "cls") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return e; }
+
+var bySP = {};   // code -> {items: [], groups: {}}
+Object.keys(META).forEach(function (c) { bySP[c] = { items: [], groups: [] }; });
+Object.keys(GROUPS).forEach(function (gid) {
+  var g = GROUPS[gid];
+  (g.sps || []).forEach(function (s) { var m = /^SP(\d\d)/.exec(s); if (m && bySP[m[1]] && bySP[m[1]].groups.indexOf(gid) < 0) bySP[m[1]].groups.push(gid); });
+  (g.inputs || []).forEach(function (x) {
+    var m = /^SP(\d\d)\b/.exec(x.t || ""); if (!m || !x.released || !x.file || !bySP[m[1]]) return;
+    var seen = bySP[m[1]].items.some(function (y) { return y.t === x.t; });
+    if (!seen) bySP[m[1]].items.push(x);
+  });
+});
+
+var idx = document.getElementById("idx"), lib = document.getElementById("lib");
+["01","02","03","05","07","10","11","12"].forEach(function (c) {
+  var M = META[c], S = bySP[c];
+  idx.appendChild(el("a", { href: "#sp" + c, text: "SP" + c + " " + M.t }));
+  var sec = el("section", { cls: "sp", id: "sp" + c });
+  sec.appendChild(el("h2", { text: "SP" + c + " " + M.t }));
+  sec.appendChild(el("p", { cls: "meta", text: S.groups.length ? "Assigned to " + S.groups.sort().join(", ") : "Not assigned to a group" }));
+  sec.appendChild(el("p", { text: M.d }));
+  sec.appendChild(el("div", { cls: "lbl", text: "Material" }));
+  if (!S.items.length) sec.appendChild(el("p", { cls: "none", text: "Nothing released yet." }));
+  S.items.sort(function (a, b) {
+    var ba = baselineOf(a), bb = baselineOf(b); if (ba !== bb) return ba < bb ? -1 : 1;
+    return KIND_ORDER.indexOf(kindOf(a)) - KIND_ORDER.indexOf(kindOf(b));
+  }).forEach(function (x) {
+    var t = x.t.replace(/^SP\d\d\s*/, "");
+    sec.appendChild(el("div", { cls: "mat" }, [
+      el("span", { cls: "kind", text: kindOf(x) }),
+      el("span", {}, [el("a", { href: x.file, target: "_blank", rel: "noopener", text: t }), x.x ? el("small", { text: x.x }) : null]),
+      baselineOf(x) ? el("span", { cls: "bl", text: baselineOf(x) }) : null
+    ]));
+  });
+  sec.appendChild(el("div", { cls: "lbl", text: "Use it on another case" }));
+  sec.appendChild(el("p", { text: M.use }));
+  sec.appendChild(el("div", { cls: "lbl", text: "Connected with" }));
+  var ul = el("ul", { cls: "links" });
+  M.conn.forEach(function (k) { ul.appendChild(el("li", {}, [el("a", { href: "#sp" + k[0], text: "SP" + k[0] + " " + META[k[0]].t }), ": " + k[1]])); });
+  sec.appendChild(ul);
+  lib.appendChild(sec);
+});
+</script>
+</body>
+</html>
