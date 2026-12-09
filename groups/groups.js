@@ -191,6 +191,34 @@ var GROUPS = {
         "file": "groups/G1/Baseline_B_SP02_v1.0_README.txt?v=20261209-sp02b",
         "released": true,
         "fresh": true
+      },
+      {
+        "t": "SP07 Student guide (Baseline B): your role, the checks and the steps",
+        "x": "read it first: your role in the project, your two tools (the loading computer and the program's results), what you will find on Baseline B, every check with its criterion, and the steps to the delivery",
+        "file": "groups/common/sp07B/SP07_B_Guide.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Video (Baseline B): the logic, the concepts, and how to use the loading computer (narrated)",
+        "x": "your role; the method; the concepts (KG, GM and free surface, the righting curve, the IS Code criteria, Baseline B's conditions, the hull girder in still water, the tanks and the ballast water); then the loading computer step by step: why the fore peak, heavier boxes on deck, the ballast departure",
+        "file": "groups/common/sp07B/SP07_B_How_To_narrated.mp4?v=20261209-sp07B",
+        "released": false,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Loading Computer, Baseline B: conditions, ballast, GZ and the IS Code (web page)",
+        "x": "nothing to install: set the containers, the battery containers, the stores and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program",
+        "file": "groups/common/sp07B/SP07_Loading_Computer_Baseline_B.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 results of the program on Baseline B (zip)",
+        "x": "the SP07 program run by us on Baseline B: the tables of STU-SP07.1 to .7 (consumables, tanks, conditions, ballast plan, strength, IS criteria, ballast water), the figures, the assumed inputs and your draft report D9_SP07_draft.docx. Nothing to install",
+        "file": "groups/common/sp07B/SP07_Baseline_B_results.zip?v=20261209-sp07B",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": [

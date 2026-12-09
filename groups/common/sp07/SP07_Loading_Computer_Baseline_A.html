@@ -59,7 +59,7 @@ section.res{display:flex;flex-direction:column;gap:22px}
 </style></head><body>
 <div class="band"><div class="wrap">
 <div class="top"><div><h1>SP07 Loading Computer</h1>
-<p class="lede">Baseline A, the 1,300 TEU dual-fuel feeder. Set the cargo, the consumables and the ballast of a loading condition; the page floats the ship, draws its GZ curve, checks every criterion of the IMO Intact Stability Code 2008 and the still-water strength, and tells you what fails and by how much. It runs the same equations as the SP07 program, on the same data: nothing to install.</p></div>
+<p class="lede" id="lede">Baseline A, the 1,300 TEU dual-fuel feeder. Set the cargo, the consumables and the ballast of a loading condition; the page floats the ship, draws its GZ curve, checks every criterion of the IMO Intact Stability Code 2008 and the still-water strength, and tells you what fails and by how much. It runs the same equations as the SP07 program, on the same data: nothing to install.</p></div>
 <div class="ship" id="ship"></div></div>
 <div class="conds" id="conds" role="group" aria-label="Loading condition"></div>
 <div class="main">
@@ -74,6 +74,7 @@ section.res{display:flex;flex-direction:column;gap:22px}
 </fieldset>
 <fieldset><legend>Consumables</legend>
 <div class="row"><label for="share">fuel, water and stores left (departure 100 %, arrival 10 %)</label><input type="number" id="share" min="0" max="100" step="5"></div>
+<div class="row" id="batrow" hidden><label for="bat">battery containers on board</label><input type="checkbox" id="bat" style="justify-self:end;width:22px;height:22px"></div>
 </fieldset>
 <fieldset><legend>Ballast</legend>
 <div class="row"><label for="gmreq">GM_f required for the search, m</label><input type="number" id="gmreq" min="0.15" max="8" step="0.05"></div>
@@ -245,7 +246,9 @@ section.res{display:flex;flex-direction:column;gap:22px}
 
   function Model(data) {
     const M = this; M.d = data; const I = data.I, s = data.ship;
-    M.H = new Hull(data.hull, [data.x0, data.x0 + I.bay * s.n_B, s.B / 2 - I.w_DH, I.h_CO + I.t_cover]);
+    M.H = new Hull(data.hull, data.coam || [data.x0, data.x0 + I.bay * s.n_B, s.B / 2 - I.w_DH, I.h_CO + I.t_cover]);
+    M.consKinds = (data.cons && data.cons.kinds) || ['LNG', 'gas oil', 'fresh water', 'lubricating oil', 'sludge', 'sewage'];
+    M.consFixed = (data.cons && data.cons.fixed) || [];
     M.L = s.L; M.tanks = data.tanks; M.slots = data.slots; M.lim = data.lim; M.av = data.av; M.env = data.env;
     M.ballastTanks = M.tanks.filter(t => t.kind === 'ballast');
     const x = M.H.x; M.hullX = it => { let a = 0, b = 0; const f = x.map((v, i) => (v >= it.x1 && v <= it.x2) ? M.H.AD[i] : 0);
@@ -271,8 +274,10 @@ section.res{display:flex;flex-direction:column;gap:22px}
     const d = this.d; let items = d.light.map(i => Object.assign({}, i)); let placed = 0;
     if (cs.cargo) { const [it, p] = this.containers(cs.cargo.nh, cs.cargo.nd, cs.cargo.th, cs.cargo.td, cs.cargo.vcg); items = items.concat(it); placed = p; }
     if (cs.share !== null && cs.share !== undefined) {
-      for (const t of this.tanks) { if (!['LNG', 'gas oil', 'fresh water', 'lubricating oil', 'sludge', 'sewage'].includes(t.kind)) continue;
-        const W = t.dep * (['sludge', 'sewage'].includes(t.kind) ? (1 - cs.share) : cs.share), full = t.cap * t.rho, slack = W > 0 && W < full * 0.98;
+      if (d.batteries && d.batteries.length && cs.batteries !== false) items = items.concat(d.batteries.map(i => Object.assign({}, i)));
+      for (const t of this.tanks) { if (!this.consKinds.includes(t.kind) || t.kind === 'ballast') continue;
+        const sh = this.consFixed.includes(t.kind) ? 1 : (['sludge', 'sewage'].includes(t.kind) ? (1 - cs.share) : cs.share);
+        const W = t.dep * sh, full = t.cap * t.rho, slack = W > 0 && W < full * 0.98;
         items.push({ name: t.name, W, z: this.zAt(t, W / full), x1: t.x1, x2: t.x2, shape: 'uniform', FSM: slack ? t.fsm : 0, kind: t.kind, y: t.y || 0 }); }
       const dh = items.find(i => i.name === 'deckhouse');
       items.push({ name: 'provisions', W: d.stores.provisions * cs.share, z: dh.z, x1: dh.x1, x2: dh.x2, shape: 'uniform', FSM: 0, kind: 'stores' });
@@ -329,7 +334,9 @@ section.res{display:flex;flex-direction:column;gap:22px}
     const st = Object.values(seen); const Ast = st.reduce((a, [l]) => a + l * (I.h_c + I.gap), 0);
     if (Ast) parts.push(['deck stacks', Ast, st.reduce((a, [l, z]) => a + l * (I.h_c + I.gap) * z, 0) / Ast]);
     const dh = c.items.find(i => i.name === 'deckhouse'); parts.push(['deckhouse', I.dh_l * 2 * (dh.z - H.D), dh.z]);
-    parts.push(['LNG tank', Math.PI * s.tank_D ** 2 / 4, s.tank_z]);
+    if (this.d.wind_extra === 'batteries') { const bt = c.items.filter(it => it.kind === 'batteries' && it.W > 0);
+      if (bt.length) parts.push(['battery stacks', bt.reduce((a, it) => a + (it.x2 - it.x1) * (I.h_c + I.gap), 0), bt.reduce((a, it) => a + it.z, 0) / bt.length]); }
+    else parts.push(['LNG tank', Math.PI * s.tank_D ** 2 / 4, s.tank_z]);
     const A = parts.reduce((a, p) => a + p[1], 0); return { parts, A, z: parts.reduce((a, p) => a + p[1] * p[2], 0) / A };
   };
   function gzCurve(kn, KGf) { const a = kn.map(p => p[0]), g = kn.map(p => p[1] - KGf * Math.sin(p[0] * RAD)), f = spline(a, g);
@@ -453,6 +460,7 @@ section.res{display:flex;flex-direction:column;gap:22px}
     const c = st[cur]; document.querySelectorAll('#conds button').forEach((b, i) => b.setAttribute('aria-pressed', i === cur));
     const dis = !c.cargo; ['nh', 'nd', 'th', 'td', 'vcg'].forEach(k => { $(k).disabled = dis; $(k).value = c.cargo ? c.cargo[k] : ''; });
     $('share').disabled = c.share === null; $('share').value = c.share === null ? '' : Math.round(c.share * 100);
+    if (DATA.batteries && DATA.batteries.length) { $('batrow').hidden = false; $('bat').disabled = c.share === null; $('bat').checked = c.share !== null && c.batteries !== false; }
     $('gmreq').value = c.gmreq; document.querySelectorAll('#tk select').forEach(s => { const t = ballastT[+s.dataset.t]; const f = c.fills[t.name] || 0; s.value = String([0, .25, .5, .75, 1].reduce((a, b) => Math.abs(b - f) < Math.abs(a - f) ? b : a)); });
     $('tk').closest('fieldset').style.opacity = c.key === 'LS' ? .4 : 1;
   }
@@ -460,6 +468,7 @@ section.res{display:flex;flex-direction:column;gap:22px}
     const c = st[cur], num = (id, lo, hi) => { let v = parseFloat($(id).value); if (isNaN(v)) v = lo; return Math.min(hi, Math.max(lo, v)); };
     if (c.cargo) c.cargo = { nh: Math.round(num('nh', 0, capH)), nd: Math.round(num('nd', 0, capD)), th: num('th', 0, 30), td: num('td', 0, 30), vcg: num('vcg', 0.2, 0.7) };
     if (c.share !== null) c.share = num('share', 0, 100) / 100;
+    if (DATA.batteries && DATA.batteries.length && c.share !== null) c.batteries = $('bat').checked;
     c.gmreq = num('gmreq', 0.15, 8);
     if (c.key !== 'LS') { c.fills = {}; document.querySelectorAll('#tk select').forEach(s => { const v = parseFloat(s.value); if (v > 0) c.fills[ballastT[+s.dataset.t].name] = v; }); }
     save();
@@ -467,6 +476,7 @@ section.res{display:flex;flex-direction:column;gap:22px}
   const busy = (on, t) => { $('busy').style.display = on ? 'block' : 'none'; if (t) $('busy').textContent = t; };
   let timer = null; const later = () => { clearTimeout(timer); timer = setTimeout(() => { readInputs(); run(); }, 350); };
   ['nh', 'nd', 'th', 'td', 'vcg', 'share', 'gmreq'].forEach(k => $(k).addEventListener('input', later));
+  $('bat').addEventListener('change', later);
   $('tk').addEventListener('change', later);
   $('reset').onclick = () => { st[cur] = JSON.parse(JSON.stringify(PRE[cur])); save(); load(); run(); };
   $('empty').onclick = () => { st[cur].fills = {}; save(); load(); run(); };
@@ -496,7 +506,7 @@ section.res{display:flex;flex-direction:column;gap:22px}
     let im = 0; g.gz.forEach((v, i) => { if (v > g.gz[im]) im = i; }); s += `<circle cx="${A.X(g.phi[im])}" cy="${A.Y(g.gz[im])}" r="5" fill="var(--red)"/><text x="${A.X(g.phi[im]) + 8}" y="${A.Y(g.gz[im]) - 6}">max ${fmt(g.gz[im], 2)} m at ${fmt(g.phi[im], 1)}°</text>`;
     if (isFinite(o.is.phi_f) && o.is.phi_f < 70) s += `<line x1="${A.X(o.is.phi_f)}" x2="${A.X(o.is.phi_f)}" y1="${A.Y(ymin)}" y2="${A.Y(ymax)}" stroke="var(--warn)"/><text x="${A.X(o.is.phi_f) + 4}" y="${A.Y(ymax) + 12}" style="fill:var(--warn)">φ_f ${fmt(o.is.phi_f, 1)}°</text>`;
     s += `<text x="${A.X(o.is.phi_deck) + 4}" y="${A.Y(ymin) - 6}">deck edge ${fmt(o.is.phi_deck, 1)}°</text><line x1="${A.X(o.is.phi_deck)}" x2="${A.X(o.is.phi_deck)}" y1="${A.Y(ymin)}" y2="${A.Y(ymin) - 18}" stroke="var(--ink)"/>`;
-    svg.innerHTML = s; $('gznote').textContent = 'Dotted line: the GM tangent (GZ = GM_f · φ, reached at 57.3°). Red dashed: 25°, where the maximum of GZ should be (2.2.3). Orange: φ_f, the downflooding angle (engine-room ventilation openings).';
+    svg.innerHTML = s; $('gznote').textContent = 'Dotted line: the GM tangent (GZ = GM_f · φ, reached at 57.3°). Red dashed: 25°, where the maximum of GZ should be (2.2.3). Orange: φ_f, the downflooding angle (machinery-space ventilation openings).';
   }
   function swChart(id, o, key) {
     const sw = o.sw, e = DATA.env, x = sw.x, k = key === 'M' ? 1e3 : 1e3, v = sw[key].map(a => a / k), L = S.L;
@@ -529,7 +539,7 @@ section.res{display:flex;flex-direction:column;gap:22px}
       $('kgl').innerHTML = `KG ${fmt(c.KG, 2)} m against the limiting KG ${fmt(KGl, 2)} m (2.2.1, 2.2.2, 2.2.4 and 2.3; 2.2.3 is left out, since a wide shallow hull keeps its maximum near the deck-edge angle whatever the KG). Weather: wind area ${fmt(w.A, 0)} m², lever ${fmt(w.Z, 2)} m, roll φ₁ ${fmt(w.phi1, 1)}°.`;
     } else { $('ist').innerHTML = ''; $('kgl').textContent = ''; }
     gzChart(o); swChart('mc', o, 'M'); swChart('qc', o, 'Q');
-    const grp = {}; for (const it of c.items) { const k = it.kind === 'cargo' ? (it.name.includes('deck') ? 'containers on deck' : 'containers in the holds') : it.kind === 'light ship' ? 'light ship: ' + it.name : it.kind === 'ballast' ? 'ballast water' : it.kind === 'stores' ? 'provisions and crew' : 'consumables: ' + it.kind;
+    const grp = {}; for (const it of c.items) { const k = it.kind === 'cargo' ? (it.name.includes('deck') ? 'containers on deck' : 'containers in the holds') : it.kind === 'light ship' ? 'light ship: ' + it.name : it.kind === 'ballast' ? 'ballast water' : it.kind === 'stores' ? 'provisions and crew' : it.kind === 'batteries' ? 'battery containers' : 'consumables: ' + it.kind;
       const g = grp[k] = grp[k] || { W: 0, Wz: 0, F: 0, teu: 0 }; g.W += it.W; g.Wz += it.W * it.z; g.F += it.FSM; g.teu += it.teu || 0; }
     $('wts').innerHTML = '<tr><th>item</th><th>t</th><th>VCG m</th><th>FSM t m</th></tr>' + Object.entries(grp).filter(([, g]) => g.W > 0.01).map(([k, g]) => `<tr><td>${esc(k)}${g.teu ? ` (${fmt(g.teu, 0)} TEU)` : ''}</td><td>${fmt(g.W, 0)}</td><td>${fmt(g.Wz / g.W, 2)}</td><td>${g.F ? fmt(g.F, 0) : ''}</td></tr>`).join('') + `<tr><th>total</th><th>${fmt(c.Delta, 0)}</th><th>${fmt(c.KG, 2)}</th><th>${fmt(c.FSM, 0)}</th></tr>`;
   }
@@ -553,14 +563,14 @@ section.res{display:flex;flex-direction:column;gap:22px}
     ['KN, GZ', 'KN: the cross curve, the lever of buoyancy about the keel at heel φ (computed from the heeled hull, at the trim of the upright condition). GZ = KN − KG_f sin φ, the righting lever.'],
     ['IS Code 2.2.1–2.2.4', 'areas under GZ: to 30° ≥ 0.055, to 40° (or φ_f) ≥ 0.090, 30–40° ≥ 0.030 m rad; GZ ≥ 0.20 m at 30° or more; maximum GZ at 25° or more; GM_f ≥ 0.15 m (MSC.267(85), Part A).'],
     ['IS Code 2.3, weather', 'steady wind lever lw1 = P A Z / (1000 g Δ), P = 504 Pa; gust lw2 = 1.5 lw1; the ship heels to φ₀ (≤ 16° or 80 % of the deck-edge angle), rolls φ₁ to windward; area b ≥ area a.'],
-    ['φ_f, downflooding angle', 'the heel at which an opening that cannot be closed weathertight (here the engine-room ventilation) reaches the water; the areas stop there.'],
+    ['φ_f, downflooding angle', 'the heel at which an opening that cannot be closed weathertight (here the machinery-space ventilation) reaches the water; the areas stop there.'],
     ['Limiting KG', 'the largest KG at which the condition still meets 2.2.1, 2.2.2, 2.2.4 and 2.3: a loading officer keeps KG below it.'],
-    ['Summer draught', 'the deepest mean draught the Load Line allows (D5 of Baseline A); a loaded condition must stay at or under it.'],
+    ['Summer draught', 'the deepest mean draught the Load Line allows (freeboard of the Baseline); a loaded condition must stay at or under it.'],
     ['MARPOL I/18.2', 'ballast conditions: T_mid ≥ 2.0 + 0.02 L, trim by the stern ≤ 0.015 L, the propeller fully immersed.'],
     ['M_sw, Q_sw', 'still-water bending moment and shear force: the weight curve minus the buoyancy curve, integrated once (Q) and twice (M); + hogging.'],
     ['Permissible M_sw, Q_sw', 'what the midship section can take in still water once the wave load is subtracted (NR467 Pt B Ch 5–6), along the cargo length.']];
   $('defs').innerHTML = DEFS.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('');
-  const QS = ['Departure: the program needs about 5,000 t of ballast to reach the GM the IS Code asks. Which check then fails, and why can the ship not have both?',
+  const QS = (DATA.meta && DATA.meta.questions) || ['Departure: the program needs about 5,000 t of ballast to reach the GM the IS Code asks. Which check then fails, and why can the ship not have both?',
     'Departure: fill every double-bottom and lower wing tank, then every tank. Does the IS Code pass? Watch the deck-edge angle and the area from 30 to 40°: why does more ballast stop helping?',
     'At departure the maximum of GZ is at about 16°, far below 25°. Where is the deck-edge angle? What in the hull\'s proportions (B/D) sets it, and does lowering KG move the maximum?',
     'Keep the cargo mass (13,000 t) but put the heavy boxes below: 8 t per TEU on deck and 14.2 t in the holds. How much does KG fall, and what happens to the ballast the search needs and to the summer draught?',
@@ -570,6 +580,7 @@ section.res{display:flex;flex-direction:column;gap:22px}
     'Light boxes in every slot: the weather criterion. Which items make the windage area, and how close is area b to area a?',
     'Propose one change to the ship (B, D, the deck tiers, the double bottom) that would solve the departure, and check its direction with the page before you defend it in the report.'];
   $('qs').innerHTML = QS.map(q => `<li>${esc(q)}</li>`).join('');
+  if (DATA.meta && DATA.meta.lede) $('lede').textContent = DATA.meta.lede;
   load(); run();
 })();
 </script></body></html>
