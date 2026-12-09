@@ -371,8 +371,8 @@ var GROUPS = {
       },
       {
         "t": "SP02 Video: the logic, the concepts, and how to use the explorer (15 min, narrated)",
-        "x": "where SP02 sits in the project and what it changes; the concepts (wake and thrust deduction, the open-water diagram, diameter, cavitation, the engine layout diagram, the margins, light and heavy propellers, gas mode and PTO); then the whole process, step by step: the first run of the program, every control of the explorer (margins, propeller, engine, gear, your own engine with its load diagram, your own ship), Copy my design, the second run, your report and what to deliver",
-        "file": "groups/common/sp02/SP02_How_To_narrated.mp4?v=20261209-b",
+        "x": "your role in the project; where SP02 sits and what it changes; the concepts (wake and thrust deduction, the open-water diagram, diameter, cavitation, the engine layout diagram, the margins, light and heavy propellers, gas mode and PTO); then the whole process, step by step: the first run of the program, every control of the explorer (margins, propeller, engine, gear, your own engine with its load diagram, your own ship), Copy my design, the second run, your report and what to deliver",
+        "file": "groups/common/sp02/SP02_How_To_narrated.mp4?v=20261209-c",
         "released": true,
         "fresh": true
       },
@@ -460,8 +460,8 @@ var GROUPS = {
       },
       {
         "t": "SP02 Video: the logic, the concepts, and how to use the explorer (15 min, narrated)",
-        "x": "where SP02 sits in the project and what it changes; the concepts (wake and thrust deduction, the open-water diagram, diameter, cavitation, the engine layout diagram, the margins, light and heavy propellers, gas mode and PTO); then the whole process, step by step: the first run of the program, every control of the explorer (margins, propeller, engine, gear, your own engine with its load diagram, your own ship), Copy my design, the second run, your report and what to deliver",
-        "file": "groups/common/sp02/SP02_How_To_narrated.mp4?v=20261209-b",
+        "x": "your role in the project; where SP02 sits and what it changes; the concepts (wake and thrust deduction, the open-water diagram, diameter, cavitation, the engine layout diagram, the margins, light and heavy propellers, gas mode and PTO); then the whole process, step by step: the first run of the program, every control of the explorer (margins, propeller, engine, gear, your own engine with its load diagram, your own ship), Copy my design, the second run, your report and what to deliver",
+        "file": "groups/common/sp02/SP02_How_To_narrated.mp4?v=20261209-c",
         "released": true,
         "fresh": true
       },
