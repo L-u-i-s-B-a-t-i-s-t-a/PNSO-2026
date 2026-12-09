@@ -335,6 +335,13 @@ var GROUPS = {
         "fresh": true
       },
       {
+        "t": "SP02 Video: what you make and how to use the explorer (8.5 min, narrated)",
+        "x": "the whole process, step by step: the first run of the program, every control of the explorer (margins, propeller, engine, gear, your own engine with its load diagram, your own ship), Copy my design, the second run, your report and what to deliver",
+        "file": "groups/common/sp02/SP02_How_To_narrated.mp4",
+        "released": true,
+        "fresh": true
+      },
+      {
         "t": "SP02 Explorer: hull, propeller and engine matched (web page)",
         "x": "design here: move the margins, the propeller and the engine and watch the operating point on the engine's layout diagram, with the checks in diesel and gas mode, the efficiencies, the definitions of every term and 8 guided questions. Add your own engine from a maker's project guide (with its load-diagram points) or your own ship (paste SP02_1_resistance.csv); then Copy my design into my_design.py",
         "file": "groups/common/sp02/SP02_Explorer_Baseline_A.html",
@@ -413,6 +420,13 @@ var GROUPS = {
         "t": "SP02 Student guide: steps and expectations",
         "x": "read it first: your two tools, the eleven steps from the first run to the delivery, what we expect, and where each STU-SP02 item comes from",
         "file": "groups/common/sp02/SP02_Guide.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP02 Video: what you make and how to use the explorer (8.5 min, narrated)",
+        "x": "the whole process, step by step: the first run of the program, every control of the explorer (margins, propeller, engine, gear, your own engine with its load diagram, your own ship), Copy my design, the second run, your report and what to deliver",
+        "file": "groups/common/sp02/SP02_How_To_narrated.mp4",
         "released": true,
         "fresh": true
       },
