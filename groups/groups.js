@@ -262,6 +262,34 @@ var GROUPS = {
         "fresh": true
       },
       {
+        "t": "SP10 Student guide: the rules from global to the container ship, the draught question, the eight steps",
+        "x": "read it first: from MARPOL Annex VI to the container ship, the formula term by term, deadweight and the summer load line, what you find on Baseline A, the eight steps to run the Explorer, what to deliver",
+        "file": "groups/common/sp10/SP10_Guide.html?v=20261210-sp10",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP10 Video: the EEDI, deadweight and the summer load line, the phases, and the Explorer (12.3 min, narrated)",
+        "x": "three ideas before the EEDI, where it sits among the IMO and EU rules, the formula term by term, four slides on deadweight and the load line (three waterlines, what is inside the deadweight, which draught, what the assigned draught does), V_ref, the phases, the hand calculation, the sensitivity and the eight steps",
+        "file": "groups/common/sp10/SP10_How_To_narrated.mp4?v=20261210-sp10",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP10 EEDI Explorer: the rule term by term, the required line by phase, the sensitivity (web page)",
+        "x": "nothing to install: give it your MCR, DWT, shaft generator, V_ref and fuel numbers; it gives the attained and required EEDI with every term, the required lines of Phases 0 to 3, the sensitivity of each input, and exports your numbers as a CSV file",
+        "file": "groups/common/sp10/SP10_EEDI_Explorer_Baseline_A.html",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP10 results of the program on Baseline A (zip)",
+        "x": "the SP10 program run by us on Baseline A: fuel and emissions per mode, FuelEU, the EEDI and CII, the ECA, the options, the assumed inputs and your draft report D9_SP10_draft.docx",
+        "file": "groups/common/sp10/SP10_Baseline_A_results.zip?v=20261210-sp10",
+        "released": true,
+        "fresh": true
+      },
+      {
         "t": "SP12 Student guide: your role, the IGF checks, the eight steps and the deliverables",
         "x": "read it first: what SP12 decides (how much LNG, which tank, at what pressure), your tools, what you find on Baseline A, the checks with their criteria, the eight steps to run the Explorer, what to deliver",
         "file": "groups/common/sp12/SP12_Guide.html?v=20261209-sp12",

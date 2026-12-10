@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP10 Student Guide</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#555,#aaa);--rule:light-dark(#ddd,#333);--red:light-dark(#e4002b,#ff5a72)}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0}
+main{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 60px}
+h1{font-size:34px;line-height:1.1;margin:0 0 6px;border-top:6px solid var(--ink);padding-top:12px}
+h2{font-size:21px;margin:34px 0 8px;border-top:2px solid var(--ink);padding-top:8px}
+.lede{color:var(--mute);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}
+.wrap{overflow-x:auto}code{font-size:14px}ol li,ul li{margin-bottom:6px}
+.box{border-left:4px solid var(--red);padding:6px 14px;margin:14px 0}
+</style></head><body><main>
+<h1>SP10 Emissions and EEDI: student guide</h1>
+<p class="lede">Group 2 &middot; Baseline A, the 1,300 TEU dual-fuel feeder &middot; Ship and Ocean Systems Design 2026 &middot; T. Santos, L. Batista</p>
+<p>SP10 asks one question: does the ship meet the carbon rules, and how much room is there? You compute the <b>attained EEDI</b> of your design term by term, compare it with the <b>required EEDI</b> of its phase and size, find which input moves it most, and decide which summer draught, shaft generator and fuel the design should declare. <b>Nothing to install</b>: the EEDI Explorer runs in your browser.</p>
+<div class="box"><b>Before you start</b> (about 10 minutes of reading).
+<ul>
+<li><b>What you need to know first:</b> that the EEDI is grams of CO<sub>2</sub> per tonne of cargo capacity and nautical mile, computed at design; that it is a fraction (fuel burnt at a reference speed over transport work); and that a new ship must be below a reference line that falls with deadweight, lowered by a reduction factor.</li>
+<li><b>What you need on your computer:</b> a browser. Python only for the optional program run.</li>
+<li><b>What you will hand in:</b> your attained and required EEDI with every term, your choice of summer draught with its justification, the sensitivity, and the list of your assumptions.</li>
+</ul></div>
+<p><i>Watch first: the SP10 video on your group page.</i></p>
+
+<h2>From the global rules to the container ship</h2>
+<div class="wrap"><table>
+<tr><th>level</th><th>what it is</th><th>applies to</th></tr>
+<tr><td>IMO, MARPOL Annex VI, chapter 4</td><td>Attained EEDI (Regulation 22) and required EEDI (Regulation 24), by ship type, size and phase. Method: 2022 Guidelines, MEPC.364(79). In the 2020 text the same regulations are numbered 20 and 21.</td><td>new ships</td></tr>
+<tr><td>IMO, in service</td><td>SEEMP; the CII (Regulation 28), a yearly rating A to E, with a reduction factor that rises every year (MEPC.338(76), MEPC.400(83) for 2027&ndash;2030); the data collection system; the EEXI for existing ships</td><td>ships of 5,000 GT and above (EEXI: existing ships)</td></tr>
+<tr><td>European Union</td><td>monitoring and reporting, emissions trading and FuelEU Maritime: priced per voyage. <i>Details to verify before you rely on them.</i></td><td>ships calling at EU ports</td></tr>
+<tr><td>IMO, next</td><td>Net-Zero Framework: approved at MEPC 83 (April 2025); adoption adjourned in October 2025. <i>Status since then: verify.</i></td><td>future</td></tr>
+<tr><td><b>Container ship</b></td><td>reference line 174.22 &middot; DWT<sup>&minus;0.201</sup>; capacity = 70 % of the DWT; Phase 3 reduction from 1 April 2022: 30 % (15,000&ndash;40,000 DWT), 35, 40, 45, 50 % for larger ships, 15 to 30 % interpolated from 10,000 to 15,000 DWT; no requirement below 10,000 DWT</td><td>this project</td></tr></table></div>
+
+<h2>The formula, term by term</h2>
+<p>EEDI = [ P<sub>ME</sub> &middot; C<sub>F</sub> &middot; SFC<sub>ME</sub> + P<sub>AE</sub> &middot; C<sub>F</sub> &middot; SFC<sub>AE</sub> ] / ( Capacity &middot; V<sub>ref</sub> ), in g CO<sub>2</sub> / (t &middot; nm).</p>
+<ul>
+<li><b>P<sub>ME</sub></b> = 0.75 (MCR &minus; P<sub>PTO</sub>): 75 % of the installed power after the shaft generator (2.2.5.1, 2.2.5.2).</li>
+<li><b>P<sub>AE</sub></b> = 0.05 MCR below 10,000 kW; 0.025 MCR + 250 kW at or above (2.2.5.6).</li>
+<li><b>C<sub>F</sub></b>: gas oil 3.206, HFO 3.114, LNG 2.750 (t CO<sub>2</sub> per t fuel). <b>SFC</b>: certified, at 75 % MCR for the main engine. In gas mode the main engine counts the LNG consumption plus a pilot of gas oil.</li>
+<li><b>Capacity</b> = 0.70 &times; DWT; <b>V<sub>ref</sub></b>: the speed at P<sub>ME</sub> in the capacity condition (light ship + 70 % DWT), calm deep water.</li>
+<li><b>Required</b> = (1 &minus; X) &middot; 174.22 &middot; DWT<sup>&minus;0.201</sup>, with the <b>full</b> DWT.</li></ul>
+
+<h2>Deadweight and the summer load line</h2>
+<p>The EEDI deadweight is the displacement minus the light ship, at the <b>summer load line draught assigned to the ship</b>, as stated in the stability booklet (2.2.4). The summer line is the reference of the International Convention on Load Lines (1966, as amended 1988): the minimum freeboard is assigned from the length, block coefficient, depth, sheer and superstructures (the program's Stage 4 computes it: 8.26 m for Baseline A). A ship may be assigned a greater freeboard, hence a shallower draught.</p>
+<div class="box"><b>Contradiction to state in your report.</b> The program takes the summer draught as the <b>smaller</b> of the ship's final draught and the Load Line limit, because the Load Line would credit deadweight the ship is not built to carry. Baseline A therefore declares 6.90 m (13,324 t DWT, margin +4.6 %) while the Load Line allows 8.26 m (18,871 t, margin +21.6 %). This is correct only if 6.90 m is formally <b>assigned</b>. A shallower assigned draught <b>worsens</b> the margin: the attained value falls as 1/capacity, the required value only as DWT<sup>&minus;0.201</sup>. Below about 6.5 m the ship fails Phase 3.</div>
+<p><b>Two points not yet checked against the text:</b> the program counts the displacement as 1.030 &times; the hull volume, while I believe the Guidelines define the deadweight at a seawater density of 1.025; and the cap P<sub>AE</sub>/0.75 on the shaft generator credit does not bind here (600 kW against 631 kW).</p>
+
+<h2>What you will find on Baseline A</h2>
+<div class="wrap"><table>
+<tr><th>quantity</th><th>value</th></tr>
+<tr><td>MCR, P<sub>PTO</sub>, P<sub>ME</sub>, P<sub>AE</sub></td><td>9,451 kW; 600 kW; 6,638 kW; 473 kW</td></tr>
+<tr><td>DWT at 6.90 m; capacity</td><td>13,324 t; 9,327 t</td></tr>
+<tr><td>draught at the capacity condition; V<sub>ref</sub></td><td>5.87 m; 17.44 kn</td></tr>
+<tr><td>attained; required (X = 25.0 %); margin</td><td>18.49; 19.38; +4.6 %</td></tr>
+<tr><td>no shaft generator credit</td><td>19.23; margin +0.8 %</td></tr>
+<tr><td>MCR + 10 %</td><td>19.79; margin &minus;2.1 % (fails)</td></tr>
+<tr><td>gas SFC at 75 % MCR taken as 1.02 times its value at 85 % (assumed curve of the SP10 program)</td><td>18.82; margin +2.8 %</td></tr>
+<tr><td>gas oil instead of LNG</td><td>28.03; margin &minus;44.7 %</td></tr></table></div>
+<p class="lede">Assumed, not rule values: gas SFC 147 g/kWh, pilot 1 g/kWh, generator SFC 200 g/kWh, shaft generator 800 kW. Replace them by the maker's data.</p>
+
+<h2>Run it: step by step (about 30 minutes)</h2>
+<ol>
+<li>Open <b>SP10 EEDI Explorer</b>. Read the four tiles: 18.49, 19.38, +4.6 %.</li>
+<li>Section 1: recompute every term by hand from the table. You must get 18.49.</li>
+<li>Calculator: set <i>Count the shaft generator</i> to 0. Expect 19.23 and +0.8 %.</li>
+<li>Press <i>Baseline A</i>. Set <i>Gas share</i> to 0.1 (gas oil is primary). Expect 28.03.</li>
+<li>Press <i>Baseline A</i>. Type 10396 in <i>MCR</i>. Expect 19.79 and &minus;2.1 %: more power does not pay, because V<sub>ref</sub> rises little.</li>
+<li>Press <i>Baseline A</i>. Untick the V<sub>ref</sub> box, type DWT 18871 and V<sub>ref</sub> 17.23. Expect about 13.2 against 16.86 required (+21.6 %).</li>
+<li>Type DWT 10565 and V<sub>ref</sub> 17.62. Expect 23.08 against 22.54: it fails.</li>
+<li>Enter your own design. Read the chart of section 3 and the sensitivity of section 4, press <i>Export my numbers (CSV)</i>, and write your assumptions.</li></ol>
+
+<h2>What to deliver</h2>
+<ol>
+<li>Your attained EEDI with every term, and the required value with its phase and X.</li>
+<li>Your assigned summer draught: which, why, and what it does to the margin. State whether it is assigned or the Load Line limit.</li>
+<li>The shaft generator: option of 2.2.5.2, rating, and the effect of leaving it out.</li>
+<li>The sensitivity: which input moves the result most, and what would halve the main engine term.</li>
+<li>The list of assumptions you cannot take from a rule, each marked ASSUMED.</li></ol>
+
+<h2>References</h2>
+<ul>
+<li>IMO (2022). MEPC.364(79), 2022 Guidelines on the method of calculation of the attained EEDI for new ships.</li>
+<li>IMO (2020). MEPC.324(75), amendments to MARPOL Annex VI (Table 1, container ships; Phase 3 from 1 April 2022).</li>
+<li>IMO (2021&ndash;2025). MEPC.338(76), MEPC.352(78)&ndash;.354(78), MEPC.400(83): CII.</li>
+<li>IMO (2025). Report of MEPC 83 (Net-Zero Framework approved).</li>
+<li>International Convention on Load Lines, 1966, as amended by the 1988 Protocol.</li>
+<li>Papanikolaou, A. (2026). Ship design methodologies of preliminary design, Appendix A (project reference).</li></ul>
+<p class="lede">Numbers come from <code>compliance.eedi</code> of the Stages 1&ndash;4 program v5.4 and from the Explorer, which agree to the printed digits.</p>
+</main></body></html>

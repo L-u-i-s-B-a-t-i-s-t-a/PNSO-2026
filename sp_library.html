@@ -50,7 +50,7 @@ h2{font:600 26px/1.15 var(--display);margin:0 0 4px}
 <div id="lib"></div>
 <p class="lead" style="margin-top:28px">The material is the same that is published on the group pages. A group page shows only what its group needs; this page lists everything that has been released. Baseline A: the 1,300 TEU dual-fuel feeder. Baseline B: the battery-electric feeder.</p>
 </main>
-<script src="groups/groups.js?v=20261209-sp12b"></script>
+<script src="groups/groups.js?v=20261210-sp10"></script>
 <script>
 // Hand-written descriptions: what each SP is, where it can be reused, and how it connects with the others.
 var META = {
@@ -79,8 +79,8 @@ var META = {
     conn: [["01", "the conditions you set are the ones SP01 uses for the bending moment"],
            ["05", "the hull comes from SP05 if you changed it"],
            ["10", "the summer draught used as the limit here is the draught of the EEDI capacity (both come from the freeboard calculation)"]] },
-  "10": { t: "Emissions and EEDI", d: "How the EEDI is computed (MEPC.364(79)), with the numbers of Baseline A, and what makes it pass; part-load fuel use, methane slip and the other carbon rules.",
-    use: "The note is written for Baseline A and gives a recipe to repeat it for your own design.",
+  "10": { t: "Emissions and EEDI", d: "The EEDI from the global rules to the container ship (MEPC.364(79), MEPC.324(75)), deadweight and the summer load line, the phases, the sensitivity; part-load fuel use, methane slip and the other carbon rules.",
+    use: "The Explorer takes any ship: type your MCR, DWT, V_ref and fuel numbers (V_ref of the table is valid only for the Baseline A hull).",
     conn: [["02", "the power at the reference speed comes from the propulsion matching"],
            ["03", "the auxiliary power comes from the electric load balance"],
            ["07", "the DWT of the EEDI is taken at the summer draught"],

@@ -1,0 +1,196 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP10 EEDI Explorer</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mute:light-dark(#555,#aaa);--rule:light-dark(#ddd,#333);--red:light-dark(#e4002b,#ff5a72);--blue:light-dark(#0057b8,#6aa8ff);--panel:light-dark(#f4f4f4,#1b1b1b);--ok:light-dark(#0a7a2f,#5fd68a)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0}
+main{max-width:1000px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 60px max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:34px;line-height:1.1;margin:0 0 6px;border-top:6px solid var(--ink);padding-top:12px;text-wrap:balance}
+h2{font-size:21px;margin:34px 0 8px;border-top:2px solid var(--ink);padding-top:8px}
+h3{font-size:16px;margin:16px 0 4px}
+.lede{color:var(--mute);margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid var(--rule);padding:6px 6px;text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.wrap{overflow-x:auto}
+input,select{font:inherit;font-size:15px;width:100%;padding:3px 6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);text-align:right}
+select{text-align:left}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 18px}
+.f label{display:block;font-size:13.5px}.f small{display:block;color:var(--mute);font-size:12px;line-height:1.3}
+.box{border-left:4px solid var(--red);padding:6px 14px;margin:14px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:12px 0}
+.tile{background:var(--panel);padding:8px 12px}.tile b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.tile span{font-size:12.5px;color:var(--mute)}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--red);font-weight:700}
+.btn{font:inherit;font-size:14px;font-weight:700;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:5px 12px;cursor:pointer;margin:2px 6px 2px 0}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--ink);font:12px system-ui,sans-serif}
+.frac{display:inline-block;vertical-align:middle;text-align:center}.frac>span{display:block;padding:0 4px}.frac>span:first-child{border-bottom:1.5px solid var(--ink)}
+.eq{font-size:19px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+code{font-size:14px}
+</style></head><body><main>
+<h1>SP10 EEDI Explorer: the rule, term by term, on Baseline A</h1>
+<p class="lede">Group 2 &middot; Baseline A, the 1,300 TEU dual-fuel feeder &middot; Ship and Ocean Systems Design 2026 &middot; T. Santos, L. Batista &middot; nothing to install</p>
+<p>The Energy Efficiency Design Index is the grams of CO<sub>2</sub> a new ship emits per tonne of cargo capacity and nautical mile, at design. This page computes it for a container ship from the 2022 Guidelines (MEPC.364(79)), shows every term with its value, plots the <b>required</b> value against deadweight for each phase, and shows what moves the attained value. It starts on Baseline A (program v5.4: attained 18.49, required 19.38, margin 4.6 %). Put your own design in the boxes.</p>
+
+<h2>1 &middot; The rule, term by term</h2>
+<div class="eq">EEDI = <span class="frac"><span>P<sub>ME</sub>&middot;C<sub>F,ME</sub>&middot;SFC<sub>ME</sub> + P<sub>AE</sub>&middot;C<sub>F,AE</sub>&middot;SFC<sub>AE</sub></span><span>Capacity &middot; V<sub>ref</sub></span></span> &nbsp;g CO<sub>2</sub> / (t&middot;nm)</div>
+<p class="lede">The full formula (2.1) has more terms, all zero or one for this ship: the shaft generator and motor (P<sub>PTO</sub>, P<sub>PTI</sub>, taken off P<sub>ME</sub> below), the innovative technology terms (f<sub>eff</sub>P<sub>eff</sub>, P<sub>AEeff</sub>), and the correction factors f<sub>j</sub> (ice class, ship-specific), f<sub>w</sub> (weather, 1 for the design EEDI), f<sub>c</sub> (cubic capacity) and f<sub>l</sub> (own cranes).</p>
+<div class="wrap"><table>
+<tr><th>term</th><th>what it is</th><th>rule, MEPC.364(79)</th><th class="n">Baseline A</th></tr>
+<tr><td>Capacity</td><td>70 % of the deadweight, for container ships</td><td>2.2.3.3</td><td class="n" id="b_cap"></td></tr>
+<tr><td>DWT</td><td>at the <b>summer load draught</b> assigned to the ship, as in the stability booklet</td><td>2.2.4</td><td class="n" id="b_dwt"></td></tr>
+<tr><td>V<sub>ref</sub></td><td>speed in knots, deep water, calm, in the capacity condition (light ship + 70 % DWT) at the power P<sub>ME</sub></td><td>2.2.2</td><td class="n" id="b_vref"></td></tr>
+<tr><td>P<sub>ME</sub></td><td>75 % of the installed main engine power, after the shaft generator: 0.75 (MCR &minus; P<sub>PTO</sub>)</td><td>2.2.5.1, 2.2.5.2</td><td class="n" id="b_pme"></td></tr>
+<tr><td>P<sub>AE</sub></td><td>auxiliary power: 0.025 MCR + 250 kW at or above 10,000 kW; 0.05 MCR below</td><td>2.2.5.6</td><td class="n" id="b_pae"></td></tr>
+<tr><td>C<sub>F</sub></td><td>t CO<sub>2</sub> per t fuel: diesel/gas oil 3.206, HFO 3.114, LNG 2.750</td><td>2.2.1</td><td class="n">2.750 / 3.206</td></tr>
+<tr><td>SFC</td><td>certified g/kWh at 75 % MCR (main), 50 % (auxiliary, D2/C1 cycles), ISO conditions; LNG at 48,000 kJ/kg</td><td>2.2.7</td><td class="n">147 g/kWh gas + 1 pilot</td></tr>
+<tr><td>Required</td><td>(1 &minus; X/100) &middot; 174.22 &middot; DWT<sup>&minus;0.201</sup>, with the <b>full</b> DWT</td><td>Reg. 24; 2.2.3.3.4</td><td class="n" id="b_req"></td></tr>
+</table></div>
+<p class="lede">When gas is the primary fuel (here 85 % of the fuel energy on board), the main engine term uses the gas SFC and C<sub>F</sub> plus the pilot fuel on gas oil (2.2.1, 2.2.7).</p>
+
+<h2>2 &middot; Calculator</h2>
+<p>The boxes start with Baseline A. <button class="btn red" id="bReset">Baseline A</button><button class="btn" id="bCsv">Export my numbers (CSV)</button></p>
+<div class="grid f" id="inputs"></div>
+<div class="box"><b>V<sub>ref</sub> needs the hull.</b> Holtrop-Mennen at the capacity condition gives it. For the Baseline A hull at its capacity draught (5.87 m) the page can read it from a table: tick the box and V<sub>ref</sub> follows P<sub>ME</sub>. Ticked is the default: changing MCR or the shaft generator then moves V<sub>ref</sub> with P<sub>ME</sub>, as it should. If you change the DWT (the draught changes, so the resistance does), untick the box and type the V<sub>ref</sub> of the new draught from the program or your SP02 page (section 5 gives seven of them).
+<br><label><input type="checkbox" id="link" style="width:auto" checked> V<sub>ref</sub> from P<sub>ME</sub> (Baseline A hull, T = 5.87 m only)</label></div>
+<div class="tiles" id="tiles"></div>
+<div class="wrap"><table id="terms"></table></div>
+
+<h2>3 &middot; The required value, by phase and deadweight</h2>
+<p>Reference line: <i>a</i> &middot; DWT<sup>&minus;<i>c</i></sup> with <i>a</i> = 174.22 and <i>c</i> = 0.201 for container ships; the required value is the line lowered by the reduction factor <i>X</i> of the phase and size band. Table 1 of the required-EEDI regulation (Reg. 24 today, Reg. 21 in the 2020 text), as replaced by MEPC.324(75) (container ships):</p>
+<div class="wrap"><table>
+<tr><th>size (DWT)</th><th class="n">Phase 0<br>2013&ndash;14</th><th class="n">Phase 1<br>2015&ndash;19</th><th class="n">Phase 2<br>1 Jan 2020 &ndash; 31 Mar 2022</th><th class="n">Phase 3<br>from 1 Apr 2022</th></tr>
+<tr><td>200,000 and above</td><td class="n">0</td><td class="n">10</td><td class="n">20</td><td class="n">50</td></tr>
+<tr><td>120,000 to 200,000</td><td class="n">0</td><td class="n">10</td><td class="n">20</td><td class="n">45</td></tr>
+<tr><td>80,000 to 120,000</td><td class="n">0</td><td class="n">10</td><td class="n">20</td><td class="n">40</td></tr>
+<tr><td>40,000 to 80,000</td><td class="n">0</td><td class="n">10</td><td class="n">20</td><td class="n">35</td></tr>
+<tr><td>15,000 to 40,000</td><td class="n">0</td><td class="n">10</td><td class="n">20</td><td class="n">30</td></tr>
+<tr><td>10,000 to 15,000</td><td class="n">n/a</td><td class="n">0&ndash;10*</td><td class="n">0&ndash;20*</td><td class="n">15&ndash;30*</td></tr>
+</table></div>
+<p class="lede">* Linearly interpolated with ship size; the lower value applies to the smaller ship. n/a: no required EEDI applies. Source: MEPC.324(75), annex, paragraph 6. Below 10,000 DWT there is no requirement.</p>
+<label>Range <select id="range" style="width:auto"><option value="feeder">10,000 to 45,000 DWT (feeders)</option><option value="all">10,000 to 220,000 DWT (all container ships)</option></select></label>
+<svg id="req" viewBox="0 0 900 380" role="img" aria-label="Required EEDI against deadweight for container ships, phases 0 to 3, with your ship"></svg>
+<p class="lede">Lines: required EEDI of each phase. The red dot is your attained value at your DWT; Baseline A is the open circle. A ship is compliant when its dot is on or below the line of its phase. The required line falls with DWT but jumps down at each size band.</p>
+
+<h2>4 &middot; What moves the attained EEDI</h2>
+<p>Each input changed by &minus;10 % and +10 % alone, the others as in the calculator (with the box above ticked, V<sub>ref</sub> follows P<sub>ME</sub>, except in its own bar). Bars show the change of the attained EEDI in %.</p>
+<svg id="tor" viewBox="0 0 900 300" role="img" aria-label="Sensitivity of the attained EEDI to each input"></svg>
+
+<h2>5 &middot; The same ship, other assigned summer draughts</h2>
+<p>From the program (Baseline A v5.4; light ship, hull and MCR held fixed). A shallower assigned draught means a greater freeboard and less deadweight; the attained value goes with 1/capacity, the required value only with DWT<sup>&minus;0.201</sup>, so a greater freeboard <b>worsens</b> the margin for this ship.</p>
+<div class="wrap"><table><tr><th class="n"><i>T</i><sub>s</sub> (m)</th><th class="n">DWT (t)</th><th class="n">V<sub>ref</sub> (kn)</th><th class="n">attained</th><th class="n">required</th><th class="n">margin</th></tr>
+<tr><td class="n">6.25</td><td class="n">10,565</td><td class="n">17.62</td><td class="n">23.08</td><td class="n">22.54</td><td class="n bad">&minus;2.4 %</td></tr>
+<tr><td class="n">6.50</td><td class="n">11,550</td><td class="n">17.53</td><td class="n">21.22</td><td class="n">21.36</td><td class="n">+0.6 %</td></tr>
+<tr><td class="n">6.75</td><td class="n">12,556</td><td class="n">17.47</td><td class="n">19.59</td><td class="n">20.21</td><td class="n">+3.1 %</td></tr>
+<tr><td class="n"><b>6.90 (design)</b></td><td class="n">13,324</td><td class="n">17.44</td><td class="n">18.49</td><td class="n">19.38</td><td class="n">+4.6 %</td></tr>
+<tr><td class="n">7.25</td><td class="n">14,593</td><td class="n">17.44</td><td class="n">16.88</td><td class="n">18.06</td><td class="n">+6.5 %</td></tr>
+<tr><td class="n">8.00</td><td class="n">17,868</td><td class="n">17.30</td><td class="n">13.90</td><td class="n">17.04</td><td class="n">+18.4 %</td></tr>
+<tr><td class="n">8.26 (Load Line)</td><td class="n">18,871</td><td class="n">17.23</td><td class="n">13.21</td><td class="n">16.86</td><td class="n">+21.6 %</td></tr></table></div>
+
+<h2>6 &middot; Questions for your SP10 report</h2>
+<ol>
+<li>Recompute 18.49 by hand from the table of section 1, then your own ship.</li>
+<li>Which term of the numerator is largest, and what would halve it?</li>
+<li>Which phase applies to your ship and why? What changes at 15,000 DWT?</li>
+<li>Is the shaft generator credit (option 1 of 2.2.5.2) justified?</li>
+<li>Which assigned summer draught do you propose, and what does it do to the margin?</li>
+</ol>
+<p class="lede">Sources: IMO MEPC.364(79), 2022 Guidelines on the method of calculation of the attained EEDI for new ships, 2.1, 2.2.1, 2.2.2, 2.2.3.3, 2.2.4, 2.2.5, 2.2.7; MEPC.324(75), annex, Table 1 (read; Reg. 21 in the 2020 numbering); MARPOL Annex VI Reg. 22 (attained EEDI) and Reg. 24 (required EEDI) as numbered in MEPC.364(79). Numbers: <code>compliance.eedi</code> of the Stages 1&ndash;4 program v5.4. ASSUMED: SFC of the gas engine and the generators, the shaft generator rating; replace them by the maker's data.</p>
+<script>
+var BASE={"MCR": 9450.769460709305, "P_ME": 6638.077095531979, "P_AE": 472.5384730354653, "P_PTO": 600.0, "f_gas": 0.8506975625779258, "capacity": 9326.59907121471, "T_cap": 5.871635357020867, "V_ref": 17.43926651077345, "attained": 18.492060472191532, "required": 19.376560328012904, "x": 0.24971138876634477, "DWT": 13323.712958878159, "LWT": 8490.480038986343}, VT=[[3000, 13.61], [3500, 14.312], [4000, 14.944], [4500, 15.528], [5000, 16.048], [5500, 16.508], [6000, 16.929], [6500, 17.33], [7000, 17.724], [7500, 18.112], [8000, 18.487], [8500, 18.84], [9000, 19.165], [9500, 19.463], [10000, 19.735], [10500, 19.985], [11000, 20.216], [11500, 20.432], [12000, 20.636], [12500, 20.828], [13000, 21.013]];
+var FIELDS=[["MCR","Installed power, MCR","kW","1","MCR of the main engine (D6 result)"],
+ ["DWT","Deadweight at the assigned summer draught","t","1","not the design draught if they differ (2.2.4)"],
+ ["Vref","V_ref at the capacity condition","kn","0.01","from Holtrop-Mennen at P_ME; or tick the box"],
+ ["PTO","Shaft generator rated","kW","10","0 if none"],
+ ["CRED","Count the shaft generator (1/0)","","1","option 1 of 2.2.5.2"],
+ ["FGAS","Gas share of the fuel energy","","0.01","gas primary when at least 0.5"],
+ ["SFL","SFC main engine, gas mode","g/kWh","0.5","ASSUMED, from the maker"],
+ ["PIL","Pilot fuel","g/kWh","0.1","gas oil"],
+ ["SFO","SFC main engine on oil","g/kWh","1","used when gas is not primary"],
+ ["SFA","SFC generators, gas oil","g/kWh","1","ASSUMED"],
+ ["CFL","C_F of LNG","t/t","0.001","2.750"],
+ ["CFM","C_F of gas oil","t/t","0.001","3.206"],
+ ["RA","Reference line a","","0.01","174.22 (container ships)"],
+ ["RC","Reference line c","","0.001","0.201"],
+ ["PH","Phase","","1","3 for a ship delivered from 1 April 2022 (0 to 3)"]];
+var B={MCR:Math.round(BASE.MCR),DWT:Math.round(BASE.DWT),Vref:+BASE.V_ref.toFixed(2),PTO:800,CRED:1,FGAS:0.85,SFL:147,PIL:1,SFO:200,SFA:200,CFL:2.75,CFM:3.206,RA:174.22,RC:0.201,PH:3};
+var Q={};function reset(){for(var k in B)Q[k]=B[k];}reset();
+var ih=document.getElementById("inputs");
+FIELDS.forEach(function(f){var d=document.createElement("div");d.className="f";d.innerHTML='<label for="i_'+f[0]+'">'+f[1]+(f[2]?' ('+f[2]+')':'')+'</label><input id="i_'+f[0]+'" type="number" step="'+f[3]+'"><small>'+f[4]+'</small>';ih.appendChild(d);});
+function setBoxes(){FIELDS.forEach(function(f){document.getElementById("i_"+f[0]).value=Q[f[0]];});}
+function vref(P){var t=VT;if(P<=t[0][0])return t[0][1];for(var i=1;i<t.length;i++){if(P<=t[i][0]){var a=t[i-1],b=t[i];return a[1]+(b[1]-a[1])*(P-a[0])/(b[0]-a[0]);}}return t[t.length-1][1];}
+// reduction factor X (%) of a container ship, Table 1 of Reg. 21 as replaced by MEPC.324(75)
+function X(d,ph){if(d<10000)return null;
+ if(ph===0)return d>=15000?0:null;
+ var hi=ph===1?10:ph===2?20:null;
+ if(ph<3){return d>=15000?hi:hi*(d-10000)/5000;}
+ var bands=[[200000,50],[120000,45],[80000,40],[40000,35],[15000,30]];for(var i=0;i<bands.length;i++)if(d>=bands[i][0])return bands[i][1];
+ return 15+15*(d-10000)/5000;}
+function compute(q,useLink){
+ var PAE=q.MCR>=10000?0.025*q.MCR+250:0.05*q.MCR;
+ var PTO=q.CRED>0?Math.min(0.75*q.PTO,PAE/0.75):0;
+ var PME=0.75*(q.MCR-PTO);
+ var V=useLink?vref(PME):q.Vref;
+ var me=q.FGAS>=0.5?PME*(q.CFL*q.SFL+q.CFM*q.PIL):PME*q.CFM*q.SFO;
+ var ae=PAE*q.CFM*q.SFA;
+ var cap=0.7*q.DWT, att=(me+ae)/(cap*V), x=X(q.DWT,q.PH);
+ var req=x===null?null:(1-x/100)*q.RA*Math.pow(q.DWT,-q.RC);
+ return {PAE:PAE,PTO:PTO,PME:PME,V:V,me:me,ae:ae,cap:cap,att:att,x:x,req:req,margin:req===null?null:(req-att)/req};}
+function fmt(v,d){return v===null||!isFinite(v)?"–":v.toLocaleString("en",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function draw(){
+ var link=document.getElementById("link").checked;
+ var r=compute(Q,link);
+ var h='';function tile(v,l,c){h+='<div class="tile"><b'+(c?' class="'+c+'"':'')+'>'+v+'</b><span>'+l+'</span></div>';}
+ tile(fmt(r.att,2),'attained EEDI, g CO2 / t nm');
+ tile(r.req===null?'–':fmt(r.req,2),r.req===null?'no requirement below 10,000 DWT':'required EEDI, phase '+Q.PH+' (X = '+fmt(r.x,1)+' %)');
+ if(r.margin!==null)tile((r.margin>=0?'+':'')+fmt(r.margin*100,1)+' %','margin: '+(r.margin>=0?'met':'NOT met'),r.margin>=0?'ok':'bad');
+ tile(fmt(r.V,2)+' kn','V_ref used'+(link?' (from P_ME, Baseline A hull)':''));
+ document.getElementById("tiles").innerHTML=h;
+ var t='<tr><th>term</th><th class="n">value</th><th>how</th></tr>'+
+ [['P_AE',fmt(r.PAE,0)+' kW','2.2.5.6: '+(Q.MCR>=10000?'0.025 MCR + 250':'0.05 MCR')],
+  ['P_PTO',fmt(r.PTO,0)+' kW',Q.CRED>0?'75 % of rated, at most P_AE / 0.75':'not counted'],
+  ['P_ME',fmt(r.PME,0)+' kW','0.75 (MCR − P_PTO)'],
+  ['main engine CO2 flow',fmt(r.me,0)+' g/h','P_ME × '+(Q.FGAS>=0.5?'(C_F,LNG × SFC_gas + C_F,oil × pilot)':'C_F,oil × SFC_oil')],
+  ['auxiliary CO2 flow',fmt(r.ae,0)+' g/h','P_AE × C_F,oil × SFC_AE'],
+  ['numerator',fmt(r.me+r.ae,0)+' g/h','sum'],
+  ['Capacity',fmt(r.cap,0)+' t','0.70 × DWT'],
+  ['Capacity × V_ref',fmt(r.cap*r.V,0)+' t nm/h',''],
+  ['share of the numerator, main engine',fmt(r.me/(r.me+r.ae)*100,1)+' %','']].map(function(a){return '<tr><td>'+a[0].replace('P_AE','P<sub>AE</sub>').replace('P_PTO','P<sub>PTO</sub>').replace('P_ME','P<sub>ME</sub>')+'</td><td class="n">'+a[1]+'</td><td>'+a[2]+'</td></tr>';}).join('');
+ document.getElementById("terms").innerHTML=t;
+ drawReq(r);drawTor(link,r);
+ document.getElementById("b_cap").textContent=fmt(0.7*BASE.DWT,0)+" t";document.getElementById("b_dwt").textContent=fmt(BASE.DWT,0)+" t";
+ document.getElementById("b_vref").textContent=fmt(BASE.V_ref,2)+" kn";document.getElementById("b_pme").textContent=fmt(BASE.P_ME,0)+" kW";
+ document.getElementById("b_pae").textContent=fmt(BASE.P_AE,0)+" kW";document.getElementById("b_req").textContent=fmt(BASE.required,2)+" (X = "+fmt(BASE.x*100,1)+" %)";
+}
+function drawReq(r){
+ var all=document.getElementById("range").value==="all",x0=10000,x1=all?220000:45000,W=900,H=380,L=60,R=20,T=16,Bm=44;
+ var ymin=0,ymax=all?30:40;
+ function sx(d){return L+(d-x0)/(x1-x0)*(W-L-R);}function sy(v){return T+(1-(v-ymin)/(ymax-ymin))*(H-T-Bm);}
+ var s='',cols=['#999','#c77700','#0057b8','#e4002b'],ph;
+ for(var g=0;g<=ymax;g+=all?5:5){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+sy(g)+'" y2="'+sy(g)+'" stroke="currentColor" opacity=".15"/><text x="'+(L-6)+'" y="'+(sy(g)+4)+'" text-anchor="end">'+g+'</text>';}
+ var step=all?20000:5000;for(var d=x0;d<=x1;d+=step){s+='<text x="'+sx(d)+'" y="'+(H-Bm+16)+'" text-anchor="middle">'+(d/1000)+'k</text>';}
+ s+='<text x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle">deadweight (t)</text><text transform="translate(14,'+(H/2)+') rotate(-90)" text-anchor="middle">EEDI, g CO2 / t nm</text>';
+ for(ph=0;ph<=3;ph++){var pts=[],n=all?400:300;
+  for(var i=0;i<=n;i++){var d=x0+(x1-x0)*i/n,x=X(d,ph);if(x===null){continue;}
+   var v=(1-x/100)*Q.RA*Math.pow(d,-Q.RC);pts.push((pts.length&&i>0&&X(d-(x1-x0)/n,ph)===null?'M':(pts.length?'L':'M'))+sx(d).toFixed(1)+','+sy(v).toFixed(1));}
+  s+='<path d="'+pts.join(' ')+'" fill="none" stroke="'+cols[ph]+'" stroke-width="'+(ph===Q.PH?3:1.6)+'"/>';
+  var lx=x1,lv;var xx=X(x1,ph);if(xx!==null){lv=(1-xx/100)*Q.RA*Math.pow(x1,-Q.RC);s+='<text x="'+(sx(x1)-4)+'" y="'+(sy(lv)-5)+'" text-anchor="end" fill="'+cols[ph]+'" style="fill:'+cols[ph]+'">Phase '+ph+'</text>';}}
+ var b=compute(B,false);
+ if(Q.DWT>=x0&&Q.DWT<=x1)s+='<circle cx="'+sx(Q.DWT)+'" cy="'+sy(r.att)+'" r="6" fill="#e4002b"/><text x="'+(sx(Q.DWT)+9)+'" y="'+(sy(r.att)-6)+'">your ship '+fmt(r.att,1)+'</text>';
+ if(BASE.DWT>=x0&&BASE.DWT<=x1)s+='<circle cx="'+sx(BASE.DWT)+'" cy="'+sy(BASE.attained)+'" r="6" fill="none" stroke="currentColor" stroke-width="2"/><text x="'+(sx(BASE.DWT)+9)+'" y="'+(sy(BASE.attained)+16)+'">Baseline A '+fmt(BASE.attained,1)+'</text>';
+ document.getElementById("req").innerHTML=s;}
+function drawTor(link,r0){
+ var items=[["MCR","MCR"],["DWT","DWT"],["Vref","V_ref"],["SFL","SFC gas mode"],["SFA","SFC generators"],["PTO","shaft generator"]],rows=[],W=900,H=300,L=170,mid=L+(W-L-20)/2,sc=(W-L-40)/2/40;
+ items.forEach(function(it){var lo=JSON.parse(JSON.stringify(Q)),hi=JSON.parse(JSON.stringify(Q));var vr=it[0]==='Vref';if(vr){lo.Vref=hi.Vref=r0.V;}lo[it[0]]*=0.9;hi[it[0]]*=1.1;
+  var a=compute(lo,vr?false:link).att,b=compute(hi,vr?false:link).att;rows.push([it[1],(a/r0.att-1)*100,(b/r0.att-1)*100]);});
+ var s='<line x1="'+mid+'" x2="'+mid+'" y1="10" y2="'+(H-30)+'" stroke="currentColor"/>';
+ rows.forEach(function(w,i){var y=18+i*42;s+='<text x="'+(L-8)+'" y="'+(y+14)+'" text-anchor="end">'+w[0]+'</text>';
+  [[w[1],'#0057b8','−10 %'],[w[2],'#e4002b','+10 %']].forEach(function(p,j){var x=p[0]*sc;s+='<rect x="'+(x<0?mid+x:mid)+'" y="'+(y+j*16)+'" width="'+Math.abs(x)+'" height="14" fill="'+p[1]+'"/><text x="'+(x<0?mid+x-4:mid+x+4)+'" y="'+(y+j*16+11)+'" text-anchor="'+(x<0?'end':'start')+'">'+fmt(p[0],1)+' % ('+p[2]+')</text>';});});
+ s+='<text x="'+mid+'" y="'+(H-10)+'" text-anchor="middle">change of the attained EEDI, %</text>';
+ document.getElementById("tor").innerHTML=s;}
+FIELDS.forEach(function(f){document.getElementById("i_"+f[0]).addEventListener("input",function(e){var v=parseFloat(e.target.value);if(isFinite(v))Q[f[0]]=v;draw();});});
+document.getElementById("link").addEventListener("change",draw);document.getElementById("range").addEventListener("change",draw);
+document.getElementById("bReset").addEventListener("click",function(){reset();document.getElementById("link").checked=true;setBoxes();draw();});
+document.getElementById("bCsv").addEventListener("click",function(){var r=compute(Q,document.getElementById("link").checked);var rows=[["quantity","your design"]].concat(FIELDS.map(function(f){return [f[1]+(f[2]?" ("+f[2]+")":""),Q[f[0]]];})).concat([["P_AE kW",r.PAE],["P_PTO kW",r.PTO],["P_ME kW",r.PME],["V_ref kn",r.V],["attained EEDI",r.att],["required EEDI",r.req===null?"":r.req],["margin",r.margin===null?"":r.margin]]);
+ var txt=rows.map(function(a){return a.join(",");}).join("\n"),a=document.createElement("a");a.href="data:text/csv;charset=utf-8,"+encodeURIComponent(txt);a.download="SP10_my_EEDI.csv";document.body.appendChild(a);a.click();a.remove();});
+setBoxes();draw();
+</script></main></body></html>
