@@ -269,9 +269,9 @@ var GROUPS = {
         "fresh": true
       },
       {
-        "t": "SP10 Video: the EEDI, deadweight and the summer load line, the phases, and the Explorer (12.3 min, narrated)",
+        "t": "SP10 Video: the EEDI, deadweight and the summer load line, the phases, and the Explorer (14.3 min, narrated)",
         "x": "three ideas before the EEDI, where it sits among the IMO and EU rules, the formula term by term, four slides on deadweight and the load line (three waterlines, what is inside the deadweight, which draught, what the assigned draught does), V_ref, the phases, the hand calculation, the sensitivity and the eight steps",
-        "file": "groups/common/sp10/SP10_How_To_narrated.mp4?v=20261210-sp10",
+        "file": "groups/common/sp10/SP10_How_To_narrated.mp4?v=20261210-sp10b",
         "released": true,
         "fresh": true
       },
