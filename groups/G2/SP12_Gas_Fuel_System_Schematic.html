@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6X62DF-2.1 gas fuel system schematic</title>
+<meta name="claude:search" content="A schematic, P&amp;ID-style overview of a ship's LNG fuel gas system for a WinGD 6X62DF-2.1 dual-fuel main engine with two Type C LNG tanks on open deck. It shows bunkering, tank connection spaces, the fuel preparation room with a methanol-water heating loop, GVU, vent mast, nitrogen purge system, ventilation and crankcase vent, with a colour-coded line legend and system notes. Similar to a fuel gas supply system (FGSS) flow diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--ink:light-dark(#0d0f11,#e8ebee);--mute:light-dark(#4a535b,#9aa4ad);--sheet:light-dark(#ffffff,#1e2226);--line:light-dark(#b9c1c8,#33393f);--red:#e8251a;
+--lng:light-dark(#1546c0,#7aa2ff);--gas:light-dark(#0a8db0,#3fcbec);--meoh:light-dark(#d9480f,#ff8a4c);--n2:light-dark(#15803d,#4ade80);--vent:light-dark(#d81e14,#ff6b62);--air:light-dark(#6b7580,#9aa7b3);--cc:light-dark(#8a4b14,#d9a066);--duct:light-dark(#6b7580,#a3afbb);--dw:light-dark(#c9ecf5,#15414c);--sky:light-dark(#f3f7fa,#1a1f24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.08;margin:0}
+.wrap{max-width:1480px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:26px 0 18px}
+header h1{font-size:clamp(28px,3.6vw,44px)}
+header p{margin:10px 0 0;max-width:900px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:3px 10px;font-size:14px}
+.tags b{color:var(--red);font-weight:600}
+</style>
+<header class="wrap">
+<h1>Gas fuel system — WinGD 6X62DF-2.1 with two deck LNG tanks</h1>
+<p>One-page schematic of bunkering, tank connection spaces, fuel preparation with a methanol-water heating loop, GVU and engine gas rail, LNG venting, nitrogen purging, ventilation and crankcase venting. It is a generic arrangement, not to scale.</p>
+<div class="tags"><span><b>Engine</b> 6X62DF-2.1 · low-pressure Otto cycle · gas &lt; 13 bar</span><span><b>Tanks</b> 2 × IMO type C on open deck, each with its own TCS</span><span><b>Heating medium</b> methanol-water</span><span><b>Gas regulation</b> external GVU</span></div>
+</header>
+<style>
+.fig{margin:0;background:var(--sheet);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bar{display:flex;gap:8px;align-items:center;padding:10px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar button{font:500 15px Inter,sans-serif;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.bar button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bar small{color:var(--mute);margin-left:auto;font-size:13px}
+.view{overflow:auto;max-height:86vh}
+.view svg{display:block;width:100%;height:auto}
+.view.z1 svg{width:2100px}.view.z2 svg{width:3000px}
+figcaption{padding:10px 20px 14px;font-size:14px;color:var(--mute)}
+svg{color:var(--ink);font-family:Inter,sans-serif}
+.sheet{fill:var(--sheet)}.sky{fill:var(--sky)}
+.zone{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:6 4}
+.zone.tcs{fill:light-dark(#eef1f4,#23282d);stroke:var(--ink);stroke-dasharray:none;stroke-width:1.4}
+.zone.sub{stroke:var(--meoh);stroke-opacity:.6;fill:light-dark(#fff6f1,#2a201b)}
+.deck{stroke:var(--ink);stroke-width:2.5}
+path{fill:none}
+.lng{stroke:var(--lng);stroke-width:4}.gas{stroke:var(--gas);stroke-width:3}.gas.thick{stroke-width:6}.thin{stroke-width:1.4}
+.meoh{stroke:var(--meoh);stroke-width:2.6}.mv{stroke:var(--meoh);stroke-width:2;stroke-dasharray:4 4}
+.n2{stroke:var(--n2);stroke-width:2.2;stroke-dasharray:9 5}.n2.hdr{stroke-width:3.4}.n2.solidish{stroke-dasharray:none}
+.vent{stroke:var(--vent);stroke-width:2.2;stroke-dasharray:10 5}.vent.hdrv{stroke-width:3.4}.vent.mast{stroke-width:7;stroke-dasharray:none}
+.air{stroke:var(--air);stroke-width:2}.cc{stroke:var(--cc);stroke-width:2.6}
+.duct{stroke:var(--duct);stroke-width:5;stroke-dasharray:2 5;stroke-linecap:round}
+.dw{stroke:var(--dw);stroke-width:14;stroke-linecap:round}
+.dsh2{stroke-dasharray:3 4;stroke-width:2}
+.halo{stroke:var(--sheet);stroke-width:9}
+.capl{stroke-dasharray:none;stroke-width:3}
+.mk-lng{fill:var(--lng)}.mk-gas{fill:var(--gas)}.mk-meoh,.mk-mv{fill:var(--meoh)}.mk-n2{fill:var(--n2)}.mk-vent{fill:var(--vent)}.mk-air{fill:var(--air)}.mk-cc{fill:var(--cc)}.mk-duct{fill:var(--duct)}
+.vlv{fill:var(--sheet);stroke:var(--ink);stroke-width:1.3}.ink{fill:var(--ink)}.sym{stroke:var(--ink);stroke-width:1.3}.sym.dsh{stroke-dasharray:3 3}
+.eq{fill:light-dark(#e6f6fb,#16323a);stroke:var(--ink);stroke-width:1.2}.mtank{fill:light-dark(#ffe9dc,#3a2418);stroke:var(--ink);stroke-width:1.2}
+.n2tank{fill:light-dark(#e3f6e8,#17321f);stroke:var(--ink);stroke-width:1.2}
+.tank{fill:light-dark(#f4f8ff,#1c2433)}.tankline{fill:none;stroke:var(--ink);stroke-width:2.2}.liq{fill:light-dark(#c9d9ff,#233e7a)}
+.spray{stroke:var(--lng);stroke-width:1.2}
+.encl{fill:light-dark(#f2fbfd,#182a30);stroke:var(--ink);stroke-width:1.4;stroke-dasharray:8 3}
+.eng{fill:light-dark(#eceff2,#262b30);stroke:var(--ink);stroke-width:2}.cyl{fill:var(--sheet);stroke:var(--ink);stroke-width:1.1}
+.note{fill:var(--sheet);stroke:var(--ink);stroke-width:1.2}
+.gdc{fill:var(--sheet);stroke:var(--vent);stroke-width:1.6}.gdt{font-size:8px;font-weight:700;fill:var(--vent)}
+.dot-lng{fill:var(--lng)}.dot-gas{fill:var(--gas)}.dot-meoh{fill:var(--meoh)}.dot-n2{fill:var(--n2)}.dot-vent{fill:var(--vent)}
+text{fill:currentColor}
+.t{font-size:12px}.ts{font-size:10.5px}.tb{font-size:13px;font-weight:700}.tb9{font-size:11px;font-weight:700}.tz{font-size:12.5px;font-weight:700}
+.tbr{font-size:12px;font-weight:700;fill:var(--vent)}.tsr{font-size:10.5px;fill:var(--vent)}.tbn{font-size:12px;font-weight:700;fill:var(--n2)}.tsn{font-size:10.5px;fill:var(--n2)}.tsm{font-size:10.5px;fill:var(--meoh);font-weight:600}
+</style>
+<figure class="fig">
+<div class="bar" role="toolbar" aria-label="Zoom"><button type="button" data-z="0" aria-pressed="true">Fit width</button><button type="button" data-z="1" aria-pressed="false">100 %</button><button type="button" data-z="2" aria-pressed="false">150 %</button><small>Scroll inside the drawing when zoomed</small></div>
+<div class="view" id="view">
+<svg viewBox="0 0 2100 1100" role="img" aria-label="Schematic of the gas fuel system for a ship with a WinGD 6X62DF-2.1 main engine and two Type C LNG tanks on open deck: bunkering to both tanks through their tank connection spaces, LNG to the fuel preparation room with methanol-water heated vaporiser and gas heater, master gas valve, GVU and engine gas rail, vent header to the LNG vent mast, nitrogen generation and purge header, TCS, FPR and GVU ventilation, and a separate crankcase vent." xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="m-lng" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-lng"/></marker>
+<marker id="m-gas" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-gas"/></marker>
+<marker id="m-meoh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-meoh"/></marker>
+<marker id="m-mv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-mv"/></marker>
+<marker id="m-n2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-n2"/></marker>
+<marker id="m-vent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-vent"/></marker>
+<marker id="m-air" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-air"/></marker>
+<marker id="m-gw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-gw"/></marker>
+<marker id="m-cc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-cc"/></marker>
+<marker id="m-duct" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-duct"/></marker>
+<clipPath id="tk0"><rect x="500" y="200" width="380" height="140" rx="70"/></clipPath>
+<clipPath id="tk1"><rect x="1130" y="200" width="380" height="140" rx="70"/></clipPath>
+</defs>
+<rect width="2100" height="1100" class="sheet"/>
+<rect x="0" y="0" width="2100" height="510" class="sky"/>
+<rect x="20" y="170" width="240" height="320" rx="6" class="zone"/>
+<rect x="20" y="560" width="290" height="450" rx="6" class="zone"/>
+<rect x="330" y="560" width="780" height="450" rx="6" class="zone"/>
+<rect x="340" y="758" width="760" height="242" rx="6" class="zone sub"/>
+<rect x="1140" y="560" width="940" height="450" rx="6" class="zone"/>
+<rect x="290" y="170" width="190" height="260" rx="6" class="zone tcs"/>
+<rect x="920" y="170" width="190" height="260" rx="6" class="zone tcs"/>
+<path d="M0,510 L2100,510" class="deck"/>
+<path d="M1140,700 L1200,700" class="dw"/>
+<path d="M1440,700 L1480,700 L1480,640 L1880,640" class="dw"/>
+<path d="M37,445 L2,445" class="gas" marker-end="url(#m-gas)"/>
+<path d="M53,445 L935,445" class="gas"/>
+<path d="M0,475 L37,475" class="lng" marker-end="url(#m-lng)"/>
+<path d="M53,475 L965,475" class="lng"/>
+<rect x="37" y="436" width="16" height="18" rx="2" class="vlv"/><path d="M45,436 L45,454" class="sym"/>
+<rect x="37" y="466" width="16" height="18" rx="2" class="vlv"/><path d="M45,466 L45,484" class="sym"/>
+<path d="M530,225 L305,225 L305,445" class="gas" marker-end="url(#m-gas)"/>
+<path d="M335,475 L335,255 L528,255" class="lng" marker-end="url(#m-lng)"/>
+<path d="M335,295 L518,295" class="lng" marker-end="url(#m-lng)"/>
+<path d="M530,325 L365,325 L365,625" class="halo"/>
+<path d="M530,325 L365,325 L365,625" class="lng"/>
+<path d="M390,325 L390,378" class="lng" marker-end="url(#m-lng)"/>
+<rect x="380" y="380" width="85" height="30" rx="3" class="eq"/>
+<path d="M465,395 L540,395 L540,344" class="gas" marker-end="url(#m-gas)"/>
+<rect x="500" y="200" width="380" height="140" rx="70" class="tank"/>
+<rect x="500" y="285" width="380" height="60" clip-path="url(#tk0)" class="liq"/>
+<rect x="500" y="200" width="380" height="140" rx="70" class="tankline"/>
+<path d="M522,255 L540,255 L540,214 L650,214" class="lng"/>
+<path d="M552,216 l-3,7 M552,216 l3,7" class="spray"/>
+<path d="M566,216 l-3,7 M566,216 l3,7" class="spray"/>
+<path d="M580,216 l-3,7 M580,216 l3,7" class="spray"/>
+<path d="M594,216 l-3,7 M594,216 l3,7" class="spray"/>
+<path d="M608,216 l-3,7 M608,216 l3,7" class="spray"/>
+<path d="M622,216 l-3,7 M622,216 l3,7" class="spray"/>
+<path d="M636,216 l-3,7 M636,216 l3,7" class="spray"/>
+<path d="M540,340 L540,300" class="gas dsh2"/>
+<path d="M540,300 L540,236" class="gas dsh2" marker-end="url(#m-gas)"/>
+<path d="M420,325 L420,340" class="vent"/>
+<path d="M760,200 L760,134" class="halo"/>
+<path d="M760,200 L760,134" class="vent" marker-end="url(#m-vent)"/>
+<path d="M820,200 L820,134" class="halo"/>
+<path d="M820,200 L820,134" class="vent" marker-end="url(#m-vent)"/>
+<path d="M310,97 L310,168" class="halo"/>
+<path d="M310,97 L310,168" class="duct" marker-end="url(#m-duct)"/>
+<path d="M301,97 L319,97" class="sym"/>
+<path d="M460,170 L460,64" class="halo"/>
+<path d="M460,170 L460,64" class="duct" marker-end="url(#m-duct)"/>
+<path d="M451,65 Q451,56 460,56 Q469,56 469,65" class="duct capl"/>
+<path d="M1160,225 L935,225 L935,445" class="gas" marker-end="url(#m-gas)"/>
+<path d="M965,475 L965,255 L1158,255" class="lng" marker-end="url(#m-lng)"/>
+<path d="M965,295 L1148,295" class="lng" marker-end="url(#m-lng)"/>
+<path d="M1160,325 L995,325 L995,625" class="lng"/>
+<path d="M1020,325 L1020,378" class="lng" marker-end="url(#m-lng)"/>
+<rect x="1010" y="380" width="85" height="30" rx="3" class="eq"/>
+<path d="M1095,395 L1170,395 L1170,344" class="gas" marker-end="url(#m-gas)"/>
+<rect x="1130" y="200" width="380" height="140" rx="70" class="tank"/>
+<rect x="1130" y="285" width="380" height="60" clip-path="url(#tk1)" class="liq"/>
+<rect x="1130" y="200" width="380" height="140" rx="70" class="tankline"/>
+<path d="M1152,255 L1170,255 L1170,214 L1280,214" class="lng"/>
+<path d="M1182,216 l-3,7 M1182,216 l3,7" class="spray"/>
+<path d="M1196,216 l-3,7 M1196,216 l3,7" class="spray"/>
+<path d="M1210,216 l-3,7 M1210,216 l3,7" class="spray"/>
+<path d="M1224,216 l-3,7 M1224,216 l3,7" class="spray"/>
+<path d="M1238,216 l-3,7 M1238,216 l3,7" class="spray"/>
+<path d="M1252,216 l-3,7 M1252,216 l3,7" class="spray"/>
+<path d="M1266,216 l-3,7 M1266,216 l3,7" class="spray"/>
+<path d="M1170,340 L1170,300" class="gas dsh2"/>
+<path d="M1170,300 L1170,236" class="gas dsh2" marker-end="url(#m-gas)"/>
+<path d="M1050,325 L1050,340" class="vent"/>
+<path d="M1390,200 L1390,134" class="halo"/>
+<path d="M1390,200 L1390,134" class="vent" marker-end="url(#m-vent)"/>
+<path d="M1450,200 L1450,134" class="halo"/>
+<path d="M1450,200 L1450,134" class="vent" marker-end="url(#m-vent)"/>
+<path d="M940,97 L940,168" class="halo"/>
+<path d="M940,97 L940,168" class="duct" marker-end="url(#m-duct)"/>
+<path d="M931,97 L949,97" class="sym"/>
+<path d="M1090,170 L1090,64" class="halo"/>
+<path d="M1090,170 L1090,64" class="duct" marker-end="url(#m-duct)"/>
+<path d="M1081,65 Q1081,56 1090,56 Q1099,56 1099,65" class="duct capl"/>
+<path d="M365,625 L474,625" class="lng" marker-end="url(#m-lng)"/>
+<path d="M995,625 L486,625" class="lng" marker-end="url(#m-lng)"/>
+<path d="M480,625 L480,700 L520,700" class="lng" marker-end="url(#m-lng)"/>
+<rect x="520" y="682" width="100" height="36" rx="3" class="eq"/>
+<path d="M620,700 L680,700" class="gas" marker-end="url(#m-gas)"/>
+<rect x="680" y="682" width="90" height="36" rx="3" class="eq"/>
+<path d="M770,700 L1200,700" class="gas" marker-end="url(#m-gas)"/>
+<path d="M1200,700 L1440,700" class="gas"/>
+<path d="M1440,700 L1480,700 L1480,640 L1520,640" class="gas" marker-end="url(#m-gas)"/>
+<path d="M950,625 L950,612" class="vent"/>
+<rect x="360" y="850" width="110" height="55" rx="3" class="mtank"/>
+<path d="M415,905 L415,960 L489,960" class="meoh" marker-end="url(#m-meoh)"/>
+<path d="M511,960 L560,960" class="meoh" marker-end="url(#m-meoh)"/>
+<rect x="560" y="942" width="130" height="36" rx="3" class="mtank"/>
+<path d="M690,960 L1075,960 L1075,795 L440,795" class="meoh" marker-end="url(#m-meoh)"/>
+<path d="M1052,820 L400,820 L400,848" class="meoh" marker-end="url(#m-meoh)"/>
+<path d="M440,795 L440,412" class="halo"/>
+<path d="M440,795 L440,412" class="meoh" marker-end="url(#m-meoh)"/>
+<path d="M452,410 L452,818" class="halo"/>
+<path d="M452,410 L452,818" class="meoh" marker-end="url(#m-meoh)"/>
+<path d="M1040,795 L1040,412" class="halo"/>
+<path d="M1040,795 L1040,412" class="meoh" marker-end="url(#m-meoh)"/>
+<path d="M1052,410 L1052,818" class="halo"/>
+<path d="M1052,410 L1052,818" class="meoh" marker-end="url(#m-meoh)"/>
+<path d="M560,795 L560,720" class="halo"/>
+<path d="M560,795 L560,720" class="meoh" marker-end="url(#m-meoh)"/>
+<path d="M580,718 L580,818" class="halo"/>
+<path d="M580,718 L580,818" class="meoh" marker-end="url(#m-meoh)"/>
+<path d="M715,795 L715,720" class="halo"/>
+<path d="M715,795 L715,720" class="meoh" marker-end="url(#m-meoh)"/>
+<path d="M735,718 L735,818" class="halo"/>
+<path d="M735,718 L735,818" class="meoh" marker-end="url(#m-meoh)"/>
+<path d="M470,872 L500,872" class="mv" marker-end="url(#m-mv)"/>
+<circle cx="55" cy="650" r="14" class="vlv"/><path d="M48,643 L62,650 L48,657" class="sym"/>
+<rect x="90" y="626" width="20" height="48" rx="10" class="vlv"/>
+<rect x="128" y="637" width="40" height="26" rx="3" class="eq"/>
+<rect x="212" y="628" width="88" height="44" rx="3" class="eq"/>
+<path d="M69,650 L90,650" class="air" marker-end="url(#m-air)"/>
+<path d="M110,650 L128,650" class="air" marker-end="url(#m-air)"/>
+<path d="M168,650 L182,650" class="air"/>
+<path d="M198,650 L212,650" class="air" marker-end="url(#m-air)"/>
+<circle cx="285" cy="610" r="9.5" class="vlv"/>
+<path d="M300,650 L304,650 L304,760 L232,760" class="n2 solidish" marker-end="url(#m-n2)"/>
+<rect x="80" y="740" width="150" height="40" rx="20" class="n2tank"/>
+<path d="M155,780 L155,1060" class="n2 hdr"/>
+<path d="M10,1060 L1430,1060" class="n2 hdr"/>
+<path d="M10,1060 L10,495 L1100,495 L1100,434" class="halo"/>
+<path d="M10,1060 L10,495 L1100,495 L1100,434" class="n2" marker-end="url(#m-n2)"/>
+<path d="M200,495 L200,479" class="n2" marker-end="url(#m-n2)"/>
+<path d="M470,495 L470,434" class="halo"/>
+<path d="M470,495 L470,434" class="n2" marker-end="url(#m-n2)"/>
+<path d="M345,1060 L345,665 L476,665" class="halo"/>
+<path d="M345,1060 L345,665 L476,665" class="n2" marker-end="url(#m-n2)"/>
+<path d="M1430,1060 L1430,704" class="halo"/>
+<path d="M1430,1060 L1430,704" class="n2" marker-end="url(#m-n2)"/>
+<rect x="1200" y="640" width="240" height="120" rx="4" class="encl"/>
+<rect x="1520" y="600" width="380" height="360" rx="6" class="eng"/>
+<path d="M1520,640 L1880,640" class="gas thick"/>
+<rect x="1552" y="680" width="36" height="150" rx="3" class="cyl"/>
+<path d="M1570,642 L1570,740" class="gas thin"/><circle cx="1570" cy="740" r="3" class="dot-gas"/>
+<rect x="1604" y="680" width="36" height="150" rx="3" class="cyl"/>
+<path d="M1622,642 L1622,740" class="gas thin"/><circle cx="1622" cy="740" r="3" class="dot-gas"/>
+<rect x="1656" y="680" width="36" height="150" rx="3" class="cyl"/>
+<path d="M1674,642 L1674,740" class="gas thin"/><circle cx="1674" cy="740" r="3" class="dot-gas"/>
+<rect x="1708" y="680" width="36" height="150" rx="3" class="cyl"/>
+<path d="M1726,642 L1726,740" class="gas thin"/><circle cx="1726" cy="740" r="3" class="dot-gas"/>
+<rect x="1760" y="680" width="36" height="150" rx="3" class="cyl"/>
+<path d="M1778,642 L1778,740" class="gas thin"/><circle cx="1778" cy="740" r="3" class="dot-gas"/>
+<rect x="1812" y="680" width="36" height="150" rx="3" class="cyl"/>
+<path d="M1830,642 L1830,740" class="gas thin"/><circle cx="1830" cy="740" r="3" class="dot-gas"/>
+<path d="M1520,850 L1900,850" class="sym dsh"/>
+<path d="M1360,700 L1360,590 L1880,590" class="halo"/>
+<path d="M1360,700 L1360,590 L1880,590" class="vent"/>
+<path d="M1880,640 L1880,590" class="vent"/>
+<path d="M1880,590 L1880,134" class="halo"/>
+<path d="M1880,590 L1880,134" class="vent" marker-end="url(#m-vent)"/>
+<path d="M1085,560 L1085,530 L1540,530 L1540,74" class="halo"/>
+<path d="M1085,560 L1085,530 L1540,530 L1540,74" class="duct" marker-end="url(#m-duct)"/>
+<path d="M1531,75 Q1531,66 1540,66 Q1549,66 1549,75" class="duct capl"/>
+<path d="M1425,640 L1425,545 L1700,545 L1700,94" class="halo"/>
+<path d="M1425,640 L1425,545 L1700,545 L1700,94" class="duct" marker-end="url(#m-duct)"/>
+<path d="M1691,95 Q1691,86 1700,86 Q1709,86 1709,95" class="duct capl"/>
+<path d="M1900,900 L1950,900 L1950,98" class="halo"/>
+<path d="M1900,900 L1950,900 L1950,98" class="cc" marker-end="url(#m-cc)"/>
+<path d="M1941,99 Q1941,90 1950,90 Q1959,90 1959,99" class="cc capl"/>
+<rect x="1938" y="480" width="24" height="40" rx="4" class="vlv"/>
+<rect x="1942" y="350" width="16" height="14" class="vlv"/>
+<path d="M230,130 L1594,130" class="vent hdrv" marker-end="url(#m-vent)"/>
+<path d="M1880,130 L1606,130" class="vent hdrv" marker-end="url(#m-vent)"/>
+<path d="M1600,130 L1600,32" class="vent mast" marker-end="url(#m-vent)"/>
+<path d="M230,475 L230,134" class="halo"/>
+<path d="M230,475 L230,134" class="vent" marker-end="url(#m-vent)"/>
+<rect x="1712" y="180" width="158" height="150" rx="5" class="note"/>
+<g transform="translate(400,225) rotate(0)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/></g>
+<g transform="translate(400,255) rotate(0)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/></g>
+<g transform="translate(400,295) rotate(0)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/></g>
+<g transform="translate(440,325) rotate(0)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-11" class="sym"/><rect x="-5" y="-17" width="10" height="6" class="ink"/></g>
+<g transform="translate(335,420) rotate(90)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-11" class="sym"/><rect x="-5" y="-17" width="10" height="6" class="ink"/></g>
+<g transform="translate(305,400) rotate(90)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/></g>
+<circle cx="335" cy="295" r="3.4" class="dot-lng"/>
+<circle cx="390" cy="325" r="3.4" class="dot-lng"/>
+<circle cx="305" cy="445" r="3.4" class="dot-gas"/>
+<circle cx="335" cy="475" r="3.4" class="dot-lng"/>
+<g transform="translate(420,346) rotate(90)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-8 l-5,-2 l10,-3 l-10,-3 l10,-3 l-5,-2" class="sym"/></g>
+<g transform="translate(460,200)"><circle r="9.5" class="gdc"/><text y="3" class="gdt" text-anchor="middle">GD</text></g>
+<circle cx="760" cy="130" r="3.4" class="dot-vent"/>
+<g transform="translate(760,186) rotate(-90)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-8 l-5,-2 l10,-3 l-10,-3 l10,-3 l-5,-2" class="sym"/></g>
+<circle cx="820" cy="130" r="3.4" class="dot-vent"/>
+<g transform="translate(820,186) rotate(-90)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-8 l-5,-2 l10,-3 l-10,-3 l10,-3 l-5,-2" class="sym"/></g>
+<g transform="translate(460,150)"><circle r="12" class="vlv"/><path d="M0,0 C-3,-6 3,-10 5,-8 Z M0,0 C6,3 10,-3 8,-5 Z M0,0 C-3,6 -9,6 -9,3 Z" class="ink"/></g>
+<g transform="translate(1030,225) rotate(0)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/></g>
+<g transform="translate(1030,255) rotate(0)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/></g>
+<g transform="translate(1030,295) rotate(0)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/></g>
+<g transform="translate(1070,325) rotate(0)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-11" class="sym"/><rect x="-5" y="-17" width="10" height="6" class="ink"/></g>
+<g transform="translate(965,420) rotate(90)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-11" class="sym"/><rect x="-5" y="-17" width="10" height="6" class="ink"/></g>
+<g transform="translate(935,400) rotate(90)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/></g>
+<circle cx="965" cy="295" r="3.4" class="dot-lng"/>
+<circle cx="1020" cy="325" r="3.4" class="dot-lng"/>
+<circle cx="935" cy="445" r="3.4" class="dot-gas"/>
+<circle cx="965" cy="475" r="3.4" class="dot-lng"/>
+<g transform="translate(1050,346) rotate(90)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-8 l-5,-2 l10,-3 l-10,-3 l10,-3 l-5,-2" class="sym"/></g>
+<g transform="translate(1090,200)"><circle r="9.5" class="gdc"/><text y="3" class="gdt" text-anchor="middle">GD</text></g>
+<circle cx="1390" cy="130" r="3.4" class="dot-vent"/>
+<g transform="translate(1390,186) rotate(-90)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-8 l-5,-2 l10,-3 l-10,-3 l10,-3 l-5,-2" class="sym"/></g>
+<circle cx="1450" cy="130" r="3.4" class="dot-vent"/>
+<g transform="translate(1450,186) rotate(-90)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-8 l-5,-2 l10,-3 l-10,-3 l10,-3 l-5,-2" class="sym"/></g>
+<g transform="translate(1090,150)"><circle r="12" class="vlv"/><path d="M0,0 C-3,-6 3,-10 5,-8 Z M0,0 C6,3 10,-3 8,-5 Z M0,0 C-3,6 -9,6 -9,3 Z" class="ink"/></g>
+<circle cx="480" cy="625" r="3.4" class="dot-lng"/>
+<g transform="translate(420,625) rotate(0)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-11" class="sym"/><rect x="-5" y="-17" width="10" height="6" class="ink"/></g>
+<g transform="translate(900,625) rotate(180)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-11" class="sym"/><rect x="-5" y="-17" width="10" height="6" class="ink"/></g>
+<g transform="translate(500,700) rotate(0)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-11" class="sym"/><path d="M-7,-11 A7,7 0 0 1 7,-11 Z" class="vlv"/></g>
+<g transform="translate(950,606) rotate(-90)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-8 l-5,-2 l10,-3 l-10,-3 l10,-3 l-5,-2" class="sym"/></g>
+<g transform="translate(1060,650)"><circle r="9.5" class="gdc"/><text y="3" class="gdt" text-anchor="middle">GD</text></g>
+<g transform="translate(500,960) rotate(0)"><circle r="11" class="vlv"/><path d="M-5,-6.5 L8,0 L-5,6.5 Z" class="ink"/></g>
+<circle cx="440" cy="795" r="3.4" class="dot-meoh"/>
+<circle cx="452" cy="820" r="3.4" class="dot-meoh"/>
+<circle cx="1040" cy="795" r="3.4" class="dot-meoh"/>
+<circle cx="1052" cy="820" r="3.4" class="dot-meoh"/>
+<circle cx="560" cy="795" r="3.4" class="dot-meoh"/>
+<circle cx="580" cy="820" r="3.4" class="dot-meoh"/>
+<circle cx="715" cy="795" r="3.4" class="dot-meoh"/>
+<circle cx="735" cy="820" r="3.4" class="dot-meoh"/>
+<g transform="translate(190,650) rotate(0)"><path d="M0,-8 L8,0 L0,8 L-8,0 Z" class="vlv"/><path d="M0,-8 L0,8" class="sym dsh"/></g>
+<circle cx="200" cy="495" r="3.4" class="dot-n2"/>
+<circle cx="470" cy="495" r="3.4" class="dot-n2"/>
+<circle cx="480" cy="665" r="3.4" class="dot-lng"/>
+<circle cx="1430" cy="700" r="3.4" class="dot-gas"/>
+<circle cx="155" cy="1060" r="3.4" class="dot-n2"/>
+<circle cx="345" cy="1060" r="3.4" class="dot-n2"/>
+<g transform="translate(10,800) rotate(-90)"><path d="M-7,-6 L5,0 L-7,6 Z" class="ink"/><path d="M7,-7 L7,7" class="sym"/></g>
+<g transform="translate(345,960) rotate(-90)"><path d="M-7,-6 L5,0 L-7,6 Z" class="ink"/><path d="M7,-7 L7,7" class="sym"/></g>
+<g transform="translate(1430,960) rotate(-90)"><path d="M-7,-6 L5,0 L-7,6 Z" class="ink"/><path d="M7,-7 L7,7" class="sym"/></g>
+<g transform="translate(1430,740) rotate(90)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-11" class="sym"/><rect x="-5" y="-17" width="10" height="6" class="ink"/></g>
+<g transform="translate(1230,700) rotate(0)"><path d="M0,-8 L8,0 L0,8 L-8,0 Z" class="vlv"/><path d="M0,-8 L0,8" class="sym dsh"/></g>
+<g transform="translate(1275,700) rotate(0)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-11" class="sym"/><path d="M-7,-11 A7,7 0 0 1 7,-11 Z" class="vlv"/></g>
+<g transform="translate(1315,700) rotate(0)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-11" class="sym"/><rect x="-5" y="-17" width="10" height="6" class="ink"/></g>
+<g transform="translate(1400,700) rotate(0)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-11" class="sym"/><rect x="-5" y="-17" width="10" height="6" class="ink"/></g>
+<g transform="translate(1360,672) rotate(90)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-11" class="sym"/><rect x="-5" y="-17" width="10" height="6" class="ink"/></g>
+<circle cx="1360" cy="700" r="3.4" class="dot-gas"/>
+<g transform="translate(1125,700) rotate(0)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-11" class="sym"/><rect x="-5" y="-17" width="10" height="6" class="ink"/></g>
+<circle cx="1880" cy="590" r="3.4" class="dot-vent"/>
+<g transform="translate(1880,612) rotate(90)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-11" class="sym"/><rect x="-5" y="-17" width="10" height="6" class="ink"/></g>
+<g transform="translate(1300,530)"><circle r="12" class="vlv"/><path d="M0,0 C-3,-6 3,-10 5,-8 Z M0,0 C6,3 10,-3 8,-5 Z M0,0 C-3,6 -9,6 -9,3 Z" class="ink"/></g>
+<g transform="translate(1400,530)"><circle r="9.5" class="gdc"/><text y="3" class="gdt" text-anchor="middle">GD</text></g>
+<g transform="translate(1600,545)"><circle r="12" class="vlv"/><path d="M0,0 C-3,-6 3,-10 5,-8 Z M0,0 C6,3 10,-3 8,-5 Z M0,0 C-3,6 -9,6 -9,3 Z" class="ink"/></g>
+<g transform="translate(1650,545)"><circle r="9.5" class="gdc"/><text y="3" class="gdt" text-anchor="middle">GD</text></g>
+<g transform="translate(1950,620)"><circle r="9.5" class="gdc"/><text y="3" class="gdt" text-anchor="middle">GD</text></g>
+<circle cx="230" cy="130" r="3.4" class="dot-vent"/>
+<circle cx="230" cy="475" r="3.4" class="dot-lng"/>
+<g transform="translate(230,300) rotate(90)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/></g>
+<g transform="translate(150,445) rotate(0)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-11" class="sym"/><rect x="-5" y="-17" width="10" height="6" class="ink"/></g>
+<g transform="translate(150,475) rotate(0)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/><path d="M0,0 L0,-11" class="sym"/><rect x="-5" y="-17" width="10" height="6" class="ink"/></g>
+<g transform="translate(178,475) rotate(0)"><path d="M-8,-5.5 L8,5.5 L8,-5.5 L-8,5.5 Z" class="vlv"/></g>
+<circle cx="200" cy="475" r="3.4" class="dot-lng"/>
+<text x="30" y="188" class="tz" text-anchor="start">Bunker station (P &amp; S)</text>
+<text x="30" y="578" class="tz" text-anchor="start">Nitrogen generation</text>
+<text x="470" y="578" class="tz" text-anchor="start">Fuel preparation room (FPR)</text>
+<text x="470" y="594" class="ts" text-anchor="start">gas-hazardous · extraction ventilation ≥30 air changes/h · gas detection</text>
+<text x="1090" y="992" class="tz" text-anchor="end">Methanol-water heating loop (fuel preparation)</text>
+<text x="1150" y="578" class="tz" text-anchor="start">Engine room (gas-safe, ESD-protected)</text>
+<text x="298" y="188" class="tz" text-anchor="start">TCS 1</text>
+<text x="928" y="188" class="tz" text-anchor="start">TCS 2</text>
+<text x="2090" y="504" class="ts" text-anchor="end">Open deck</text>
+<text x="2090" y="526" class="ts" text-anchor="end">Below deck</text>
+<text x="422.5" y="398.5" class="tb9" text-anchor="middle">PBU</text>
+<text x="735" y="258" class="tb" text-anchor="middle">LNG tank 1</text>
+<text x="735" y="274" class="ts" text-anchor="middle">IMO type C · on open deck · −162 °C</text>
+<text x="735" y="329" class="ts" text-anchor="middle">liquid</text>
+<text x="560" y="232" class="ts" text-anchor="start">top spray</text>
+<text x="431" y="366" class="tsr" text-anchor="start">TRV → VM</text>
+<text x="790" y="216" class="ts" text-anchor="middle">PRV ×2</text>
+<text x="302" y="102" class="ts" text-anchor="end">air in</text>
+<text x="472" y="56" class="tb9" text-anchor="start">TCS 1 exhaust outlet</text>
+<text x="472" y="70" class="ts" text-anchor="start">≥30 air changes/h · gas-detected</text>
+<text x="1052.5" y="398.5" class="tb9" text-anchor="middle">PBU</text>
+<text x="1365" y="258" class="tb" text-anchor="middle">LNG tank 2</text>
+<text x="1365" y="274" class="ts" text-anchor="middle">IMO type C · on open deck · −162 °C</text>
+<text x="1365" y="329" class="ts" text-anchor="middle">liquid</text>
+<text x="1190" y="232" class="ts" text-anchor="start">top spray</text>
+<text x="1061" y="366" class="tsr" text-anchor="start">TRV → VM</text>
+<text x="1420" y="216" class="ts" text-anchor="middle">PRV ×2</text>
+<text x="932" y="102" class="ts" text-anchor="end">air in</text>
+<text x="1102" y="56" class="tb9" text-anchor="start">TCS 2 exhaust outlet</text>
+<text x="1102" y="70" class="ts" text-anchor="start">≥30 air changes/h · gas-detected</text>
+<text x="570.0" y="697.0" class="tb9" text-anchor="middle">LNG vaporiser</text>
+<text x="570.0" y="710.0" class="ts" text-anchor="middle">2 × 100 %</text>
+<text x="725.0" y="697.0" class="tb9" text-anchor="middle">Gas heater</text>
+<text x="725.0" y="710.0" class="ts" text-anchor="middle">trim heating</text>
+<text x="420" y="648" class="ts" text-anchor="middle">from tank 1</text>
+<text x="900" y="648" class="ts" text-anchor="middle">from tank 2</text>
+<text x="940" y="603" class="tsr" text-anchor="end">TRV → VM</text>
+<text x="415.0" y="868.0" class="tb9" text-anchor="middle">MeOH-water</text>
+<text x="415.0" y="881.0" class="ts" text-anchor="middle">expansion / storage</text>
+<text x="415.0" y="894.0" class="ts" text-anchor="middle">tank</text>
+<text x="625.0" y="957.0" class="tb9" text-anchor="middle">Heater</text>
+<text x="625.0" y="970.0" class="ts" text-anchor="middle">steam / HT cooling water</text>
+<text x="500" y="990" class="ts" text-anchor="middle">circ. pumps 2 × 100 %</text>
+<text x="900" y="789" class="tsm" text-anchor="start">supply →</text>
+<text x="900" y="836" class="tsm" text-anchor="start">← return (recirculation)</text>
+<text x="506" y="869" class="ts" text-anchor="start">vent to safe area</text>
+<text x="506" y="882" class="ts" text-anchor="start">gas detection in tank (vaporiser leak)</text>
+<text x="1060" y="940" class="ts" text-anchor="end">to PBU 1 / PBU 2 in TCS,</text>
+<text x="1060" y="954" class="ts" text-anchor="end">vaporiser and gas heater</text>
+<text x="55" y="680" class="ts" text-anchor="middle">air comp.</text>
+<text x="100" y="690" class="ts" text-anchor="middle">receiver</text>
+<text x="148.0" y="653.5" class="tb9" text-anchor="middle">dryer</text>
+<text x="190" y="674" class="ts" text-anchor="middle">filters</text>
+<text x="256.0" y="647.0" class="tb9" text-anchor="middle">Membrane</text>
+<text x="256.0" y="660.0" class="ts" text-anchor="middle">N2 generator</text>
+<text x="285" y="613.5" class="gdt" text-anchor="middle">O2</text>
+<text x="272" y="614" class="ts" text-anchor="end">O2 analyser</text>
+<text x="155" y="764" class="tb9" text-anchor="middle">N2 buffer tank</text>
+<text x="30" y="830" class="ts" text-anchor="start">N2 for purging and</text>
+<text x="30" y="844" class="ts" text-anchor="start">inerting of all gas</text>
+<text x="30" y="858" class="ts" text-anchor="start">lines before and</text>
+<text x="30" y="872" class="ts" text-anchor="start">after gas service</text>
+<text x="560" y="1080" class="tbn" text-anchor="start">N2 purge / inerting header</text>
+<text x="212" y="510" class="ts" text-anchor="start"></text>
+<text x="1108" y="470" class="tsn" text-anchor="start">N2 purge</text>
+<text x="478" y="470" class="tsn" text-anchor="start">N2 purge</text>
+<text x="352" y="1040" class="tsn" text-anchor="start">N2 purge (FPR)</text>
+<text x="1438" y="1040" class="tsn" text-anchor="start">N2 inerting: GVU, DW pipe, gas rail</text>
+<text x="1210" y="657" class="tb9" text-anchor="start">Gas valve unit (GVU)</text>
+<text x="1210" y="752" class="ts" text-anchor="start">double block &amp; bleed</text>
+<text x="1230" y="726" class="ts" text-anchor="middle">filter</text>
+<text x="1275" y="726" class="ts" text-anchor="middle">PCV</text>
+<text x="1315" y="726" class="ts" text-anchor="middle">SV1</text>
+<text x="1360" y="726" class="ts" text-anchor="middle">bleed</text>
+<text x="1400" y="726" class="ts" text-anchor="middle">SV2</text>
+<text x="1125" y="728" class="tb9" text-anchor="middle">MGV</text>
+<text x="1125" y="742" class="ts" text-anchor="middle">outside ER</text>
+<text x="1150" y="790" class="ts" text-anchor="start">double-walled gas pipe</text>
+<text x="1150" y="804" class="ts" text-anchor="start">annulus ventilated, gas-detected</text>
+<text x="1530" y="624" class="tb" text-anchor="start">WinGD 6X62DF-2.1 main engine</text>
+<text x="1530" y="668" class="ts" text-anchor="start">gas admission valves (mid-stroke)</text>
+<text x="1530" y="876" class="ts" text-anchor="start">crankcase</text>
+<text x="1530" y="945" class="ts" text-anchor="start">pilot fuel (pre-chambers), diesel mode and iCER not shown</text>
+<text x="1870" y="616" class="ts" text-anchor="end">rail vent</text>
+<text x="1530" y="66" class="tb9" text-anchor="end">FPR exhaust outlet</text>
+<text x="1530" y="80" class="ts" text-anchor="end">safe location</text>
+<text x="1712" y="86" class="tb9" text-anchor="start">GVU / DW-pipe exhaust</text>
+<text x="1712" y="100" class="ts" text-anchor="start">≥30 air changes/h</text>
+<text x="1932" y="504" class="ts" text-anchor="end">OMS</text>
+<text x="1932" y="361" class="ts" text-anchor="end">FA</text>
+<text x="1962" y="90" class="tb9" text-anchor="start">Crankcase vent</text>
+<text x="1962" y="104" class="ts" text-anchor="start">separate outlet</text>
+<text x="600" y="122" class="tbr" text-anchor="start">LNG vent header → vent mast</text>
+<text x="1612" y="30" class="tb" text-anchor="start">LNG vent mast</text>
+<text x="1612" y="44" class="ts" text-anchor="start">flame screen · N2 snuffing</text>
+<text x="1612" y="58" class="ts" text-anchor="start">per IGF Code</text>
+<text x="222" y="296" class="ts" text-anchor="end">vent</text>
+<text x="62" y="437" class="ts" text-anchor="start">vapour return</text>
+<text x="62" y="467" class="ts" text-anchor="start">LNG liquid</text>
+<text x="30" y="214" class="ts" text-anchor="start">dry-break couplings + ERC</text>
+<text x="30" y="229" class="ts" text-anchor="start">SS drip tray · water curtain</text>
+<text x="30" y="244" class="ts" text-anchor="start">ship–shore ESD link</text>
+<text x="30" y="259" class="ts" text-anchor="start">gas detection</text>
+<text x="62" y="500" class="ts" text-anchor="start"></text>
+<text x="1722" y="202" class="tb9" text-anchor="start">Gas trip sequence</text>
+<text x="1722" y="224" class="ts" text-anchor="start">1. MGV, SV1 and SV2 close</text>
+<text x="1722" y="246" class="ts" text-anchor="start">2. GVU bleed → vent mast</text>
+<text x="1722" y="268" class="ts" text-anchor="start">3. gas-rail vent opens</text>
+<text x="1722" y="290" class="ts" text-anchor="start">4. N2 inerts GVU, pipe, rail</text>
+<text x="1722" y="312" class="ts" text-anchor="start">5. engine runs on diesel</text>
+</svg></div>
+<figcaption>LNG from either deck tank passes through its TCS to the fuel preparation room, where methanol-water heats it to gas. The gas then goes through the master gas valve and GVU to the engine gas rail. Every relief, bleed and rail vent ends at the LNG vent mast. The crankcase vent has its own outlet.</figcaption>
+</figure>
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;padding:32px 0 8px}
+h2{font-size:26px;margin-bottom:14px}
+.key{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 18px;font-size:14.5px}
+.key div{display:flex;align-items:center;gap:10px}
+.key svg{flex:none;width:56px;height:18px}
+.notes{display:grid;gap:12px}
+.notes div{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+.notes h3{font-size:17px;margin-bottom:4px}
+.notes p{margin:0;font-size:15px}
+.abbr{font-size:14px;color:var(--mute);margin-top:16px}
+footer{padding:18px 0 40px;font-size:13.5px;color:var(--mute)}
+</style>
+<section class="wrap cols">
+<div>
+<h2>Line and symbol key</h2>
+<div class="key" id="key"></div>
+<p class="abbr">CV control valve · DBB double block and bleed · DW double-walled · ER engine room · ERC emergency release coupling · FA flame arrester · FPR fuel preparation room · GD gas detector · MGV master gas valve · OMS oil mist separator · PBU pressure build-up unit · PCV pressure control valve · PRV pressure relief valve · SV shut-off valve · TCS tank connection space · TRV thermal relief valve · VM vent mast</p>
+</div>
+<div>
+<h2>How each system works</h2>
+<div class="notes">
+<div><h3>Bunkering</h3><p>The liquid and vapour-return headers from the bunker station feed both TCSs. Each tank can be filled by top spray, which lowers tank pressure, or by bottom fill. After bunkering, the line is drained to the tanks and then purged with N2 to the vent mast.</p></div>
+<div><h3>Tanks, TCS and PBU</h3><p>Each type C tank has its own TCS holding the tank valves, a PBU and TRVs. The PBU vaporises a little LNG and returns it to the vapour space to hold the tank pressure that drives LNG to the FPR. Each TCS has its own extraction fan and gas detection.</p></div>
+<div><h3>Fuel preparation and methanol-water loop</h3><p>LNG from tank 1 or 2 goes to the vaporiser and gas heater. Pumps circulate methanol-water from the expansion/storage tank through a heater to the vaporiser, gas heater and both PBUs, then back to the tank. Gas detection in that tank picks up a leak from the LNG side of a vaporiser.</p></div>
+<div><h3>Gas feed to the 6X62DF-2.1</h3><p>The MGV sits outside the engine room. Gas then runs in double-walled pipe to the GVU, which holds the filter, PCV and the double block and bleed (SV1, bleed, SV2). From the GVU it goes to the engine gas rail and the mid-stroke gas admission valves, at low pressure (below 13 bar).</p></div>
+<div><h3>Venting and N2 purging</h3><p>Tank PRVs, TRVs, the bunker line vent, the GVU bleed and the gas-rail vent all go to the LNG vent mast. The membrane N2 plant feeds one header with purge points at the bunker line, both TCSs, the FPR and the GVU. The GVU point inerts the DW pipe and gas rail after a gas stop.</p></div>
+<div><h3>Ventilation and crankcase vent</h3><p>The TCSs, FPR, GVU enclosure and DW-pipe annulus each have extraction ventilation, at least 30 air changes an hour, discharging to safe locations with gas detection in the ducts. The crankcase vent goes through an oil mist separator and flame arrester to its own outlet. It is never connected to the LNG vent mast.</p></div>
+</div>
+</div>
+</section>
+<footer class="wrap">For understanding and training only. Valve counts, set points, outlet locations and ventilation rates depend on the yard P&amp;IDs, the WinGD Marine Installation Manual and the class/IGF Code approval for this ship. Check against those before using it for operation.</footer>
+<script>
+{
+const keys=[['lng','LNG liquid',''],['gas','Natural gas (vapour / fuel gas)',''],['dw','Double-walled gas pipe','gas'],['meoh','Methanol-water heating medium',''],['mv','Methanol-water vent / drain',''],['n2','Nitrogen purge / inerting',''],['vent','Vent / relief to LNG vent mast',''],['duct','Ventilation air (extraction)',''],['cc','Crankcase vent',''],['air','Compressed air (N2 plant)','']];
+const sym=[['<path d="M20,4 L36,14 L36,4 L20,14 Z" class="vlv"/>','Valve'],['<path d="M20,4 L36,14 L36,4 L20,14 Z" class="vlv"/><path d="M28,9 L28,2" class="sym"/><rect x="24" y="-1" width="8" height="4" class="ink"/>','Actuated / ESD valve'],['<path d="M22,3 L34,9 L22,15 Z" class="ink"/><path d="M36,2 L36,16" class="sym"/>','Check valve'],['<circle cx="28" cy="9" r="8" class="gdc"/><text x="28" y="12" class="gdt" text-anchor="middle">GD</text>','Gas detector']];
+const k=document.getElementById('key');
+let h=keys.map(([c,t,u])=>`<div><svg viewBox="0 0 56 18" aria-hidden="true">${c==='dw'?'<path d="M4,9 L52,9" class="dw"/><path d="M4,9 L52,9" class="gas"/>':`<path d="M4,9 L52,9" class="${c}${c==='n2'||c==='vent'?'':''}"/>`}</svg>${t}</div>`).join('');
+h+=sym.map(([s,t])=>`<div><svg viewBox="0 -2 56 20" aria-hidden="true">${s}</svg>${t}</div>`).join('');
+k.innerHTML=h;
+const v=document.getElementById('view');
+for(const b of document.querySelectorAll('.bar button')){b.addEventListener('click',()=>{v.className='view'+(b.dataset.z==='0'?'':' z'+b.dataset.z);for(const o of document.querySelectorAll('.bar button'))o.setAttribute('aria-pressed',o===b?'true':'false');});}
+}
+</script>
+</body></html>

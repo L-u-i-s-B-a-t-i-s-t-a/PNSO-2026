@@ -330,6 +330,13 @@ var GROUPS = {
         "file": "groups/common/sp12/SP12_Baseline_A_results.zip?v=20261209-sp12",
         "released": true,
         "fresh": true
+      },
+      {
+        "t": "SP12 Reference: gas fuel system schematic of an LNG-fuelled ship (web page)",
+        "x": "a worked example, not Baseline A: a WinGD 6X62DF-2.1 with two type C LNG tanks on open deck. Bunkering, the tank connection spaces, the fuel preparation room with its methanol-water heating loop, the GVU and gas rail, the LNG vent mast, nitrogen purging, ventilation and the crankcase vent, with a line key and a note on each system",
+        "file": "groups/G2/SP12_Gas_Fuel_System_Schematic.html",
+        "released": true,
+        "fresh": true
       }
     ],
     "notes": []
