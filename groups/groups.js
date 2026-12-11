@@ -41,6 +41,11 @@ var SP_RESOURCES = [
       { k: "3 · Watch", t: "Video · Propulsion, Steps 1 to 3", file: "week3/Propulsion_Steps_1-3_narrated.mp4", note: "6 min", released: false },
       { k: "4 · Play", t: "Narrated animation · Propulsion, Steps 1 to 3", file: "week3/Propulsion_Steps_1-3_Narrated.html", note: "interactive, 6 min", released: true }
     ] },
+  { id: "gasfuel", t: "LNG Gas Fuel System: a worked example",
+    x: "One-page schematic of the gas fuel system of an LNG-fuelled ship (WinGD 6X62DF-2.1, two type C tanks on open deck). A worked example, not Baseline A. Useful for SP10, SP12 and the machinery of D7.",
+    items: [
+      { k: "Read", t: "Schematic · bunkering, TCS, fuel preparation, GVU, vent mast, N2 purge, ventilation, crankcase vent", file: "resources/gas_fuel_system/Gas_Fuel_System_Schematic_6X62DF.html", note: "web page, with a line key and system notes", released: true }
+    ] },
   { id: "python", t: "Python for AI: a beginner course (optional)",
     x: "Optional, from zero, at your own pace.",
     items: [
@@ -334,7 +339,7 @@ var GROUPS = {
       {
         "t": "SP12 Reference: gas fuel system schematic of an LNG-fuelled ship (web page)",
         "x": "a worked example, not Baseline A: a WinGD 6X62DF-2.1 with two type C LNG tanks on open deck. Bunkering, the tank connection spaces, the fuel preparation room with its methanol-water heating loop, the GVU and gas rail, the LNG vent mast, nitrogen purging, ventilation and the crankcase vent, with a line key and a note on each system",
-        "file": "groups/G2/SP12_Gas_Fuel_System_Schematic.html",
+        "file": "resources/gas_fuel_system/Gas_Fuel_System_Schematic_6X62DF.html",
         "released": true,
         "fresh": true
       }
