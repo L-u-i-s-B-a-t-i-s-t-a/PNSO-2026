@@ -30,7 +30,7 @@ pre{background:var(--panel);padding:10px 12px;border-radius:6px;overflow-x:auto;
 </div>
 
 <h2>The four steps</h2>
-<div class="step"><div class="n">1</div><div><p><b>Copy the folder.</b> Download <a href="SP07_Ship_Plug_B_v1.0.zip">SP07_Ship_Plug_B_v1.0.zip</a>, unzip it and copy its folder <code>specializations</code> <b>into your program folder</b>, beside <code>main.py</code> and <code>inputs.py</code>. If a <code>specializations</code> folder is already there (from SP01 or others), say yes to merging.</p></div></div>
+<div class="step"><div class="n">1</div><div><p><b>Copy the folder.</b> Download <a href="SP07_Ship_Plug_B_v1.1.zip">SP07_Ship_Plug_B_v1.1.zip</a>, unzip it and copy its folder <code>specializations</code> <b>into your program folder</b>, beside <code>main.py</code> and <code>inputs.py</code>. If a <code>specializations</code> folder is already there (from SP01 or others), say yes to merging.</p></div></div>
 <div class="step"><div class="n">2</div><div><p><b>Say which ship</b> (only if you want another candidate than your baseline). Open <code>specializations/my_ship.py</code> with Notepad or TextEdit and put your design variables, copied from the entry <code>x</code> of <code>baseline_B.json</code>:</p>
 <pre>MY_X = {…the keys of the entry "x" of baseline_B.json, with your values…}</pre><p>Leave it as <code>None</code> to use the ship of your program. Your own <code>inputs.py</code> is always used.</p></div></div>
 <div class="step"><div class="n">3</div><div><p><b>Run it.</b> Windows: double-click <code>specializations/RUN_SHIP_PLUG_Windows.bat</code>. Mac: open <code>specializations/run_ship_plug.py</code> with IDLE and press F5. The first time it prepares its own Python environment (a few minutes, internet needed once). Wait for <i>Done. Your ship is in … my_ship.json</i>. Any Python 3.10 to 3.14 works, Anaconda included.</p></div></div>
@@ -39,6 +39,9 @@ pre{background:var(--panel);padding:10px 12px;border-radius:6px;overflow-x:auto;
 <h2>Then</h2>
 <p>Work as before: the cargo, the consumables, the ballast, the GZ curve, the remedies; export your conditions as CSV for your report. <b>In the report say which ship each result belongs to</b> (the top line gives its main dimensions; keep <code>my_ship.json</code> with your files).</p>
 <p>Run the Ship Plug again after <b>any</b> change in <code>inputs.py</code> or <code>my_ship.py</code>.</p>
+
+<h2>New: your SP07 report in one click</h2>
+<p>Same folder, same ship. Windows: double-click <code>specializations/RUN_SP07_REPORT_Windows.bat</code>. Mac: open <code>specializations/run_sp07_report.py</code> with IDLE and press F5. In about two minutes it writes, in <code>specializations/results</code>, the SP07 tables and figures, your Word draft <code>D9_SP07_draft.docx</code> and <code>SP07_verdict.txt</code>, one page with every loading condition, pass or fail. Run it again after any change.</p>
 
 <h2>What it does not do</h2>
 <div class="box">
