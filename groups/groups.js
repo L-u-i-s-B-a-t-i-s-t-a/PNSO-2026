@@ -208,8 +208,22 @@ var GROUPS = {
       },
       {
         "t": "SP07 Loading Computer, Baseline B: conditions, ballast, GZ and the IS Code (web page)",
-        "x": "nothing to install: set the containers, the battery containers, the stores and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program",
-        "file": "groups/common/sp07B/SP07_Loading_Computer_Baseline_B.html",
+        "x": "nothing to install: set the containers, the battery containers, the stores and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program. New: the button Load my ship floats your own ship",
+        "file": "groups/common/sp07B/SP07_Loading_Computer_Baseline_B.html?v=20261211-plug",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Ship Plug: put your own ship in the Loading Computer (guide)",
+        "x": "four steps, about five minutes: copy one folder into your program, double-click one file, and press Load my ship on the Loading Computer. The page then floats the ship your own program closes. Limit: a hull drawn freely in SP05 cannot be loaded yet",
+        "file": "groups/common/sp07B/SP07_Ship_Plug_Guide_B.html?v=20261211-plug",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Ship Plug, Baseline B (zip)",
+        "x": "the folder to copy into your program folder: a launcher that closes your ship with your own inputs.py and writes my_ship.json for the Loading Computer. Needs Python 3.10 to 3.14 (it makes its own environment); nothing else to install",
+        "file": "groups/common/sp07B/SP07_Ship_Plug_B_v1.0.zip?v=20261211-plug",
         "released": true,
         "fresh": true
       },
@@ -388,8 +402,22 @@ var GROUPS = {
       },
       {
         "t": "SP07 Loading Computer: conditions, ballast, GZ and the IS Code (web page)",
-        "x": "design here, nothing to install: set the containers, the consumables and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program",
-        "file": "groups/common/sp07/SP07_Loading_Computer_Baseline_A.html",
+        "x": "design here, nothing to install: set the containers, the consumables and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program. New: the button Load my ship floats your own ship",
+        "file": "groups/common/sp07/SP07_Loading_Computer_Baseline_A.html?v=20261211-plug",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Ship Plug: put your own ship in the Loading Computer (guide)",
+        "x": "four steps, about five minutes: copy one folder into your program, double-click one file, and press Load my ship on the Loading Computer. The page then floats the ship your own program closes. Limit: a hull drawn freely in SP05 cannot be loaded yet",
+        "file": "groups/common/sp07/SP07_Ship_Plug_Guide_A.html?v=20261211-plug",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Ship Plug, Baseline A (zip)",
+        "x": "the folder to copy into your program folder: a launcher that closes your ship with your own inputs.py and writes my_ship.json for the Loading Computer. Needs Python 3.10 to 3.14 (it makes its own environment); nothing else to install",
+        "file": "groups/common/sp07/SP07_Ship_Plug_A_v1.0.zip?v=20261211-plug",
         "released": true,
         "fresh": true
       },
@@ -554,8 +582,22 @@ var GROUPS = {
       },
       {
         "t": "SP07 Loading Computer: conditions, ballast, GZ and the IS Code (web page)",
-        "x": "design here, nothing to install: set the containers, the consumables and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program",
-        "file": "groups/common/sp07/SP07_Loading_Computer_Baseline_A.html",
+        "x": "design here, nothing to install: set the containers, the consumables and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program. New: the button Load my ship floats your own ship",
+        "file": "groups/common/sp07/SP07_Loading_Computer_Baseline_A.html?v=20261211-plug",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Ship Plug: put your own ship in the Loading Computer (guide)",
+        "x": "four steps, about five minutes: copy one folder into your program, double-click one file, and press Load my ship on the Loading Computer. The page then floats the ship your own program closes. Limit: a hull drawn freely in SP05 cannot be loaded yet",
+        "file": "groups/common/sp07/SP07_Ship_Plug_Guide_A.html?v=20261211-plug",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Ship Plug, Baseline A (zip)",
+        "x": "the folder to copy into your program folder: a launcher that closes your ship with your own inputs.py and writes my_ship.json for the Loading Computer. Needs Python 3.10 to 3.14 (it makes its own environment); nothing else to install",
+        "file": "groups/common/sp07/SP07_Ship_Plug_A_v1.0.zip?v=20261211-plug",
         "released": true,
         "fresh": true
       },
@@ -699,8 +741,22 @@ var GROUPS = {
       },
       {
         "t": "SP07 Loading Computer: conditions, ballast, GZ and the IS Code (web page)",
-        "x": "design here, nothing to install: set the containers, the consumables and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program",
-        "file": "groups/common/sp07/SP07_Loading_Computer_Baseline_A.html",
+        "x": "design here, nothing to install: set the containers, the consumables and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program. New: the button Load my ship floats your own ship",
+        "file": "groups/common/sp07/SP07_Loading_Computer_Baseline_A.html?v=20261211-plug",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Ship Plug: put your own ship in the Loading Computer (guide)",
+        "x": "four steps, about five minutes: copy one folder into your program, double-click one file, and press Load my ship on the Loading Computer. The page then floats the ship your own program closes. Limit: a hull drawn freely in SP05 cannot be loaded yet",
+        "file": "groups/common/sp07/SP07_Ship_Plug_Guide_A.html?v=20261211-plug",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Ship Plug, Baseline A (zip)",
+        "x": "the folder to copy into your program folder: a launcher that closes your ship with your own inputs.py and writes my_ship.json for the Loading Computer. Needs Python 3.10 to 3.14 (it makes its own environment); nothing else to install",
+        "file": "groups/common/sp07/SP07_Ship_Plug_A_v1.0.zip?v=20261211-plug",
         "released": true,
         "fresh": true
       },
@@ -817,8 +873,22 @@ var GROUPS = {
       },
       {
         "t": "SP07 Loading Computer: conditions, ballast, GZ and the IS Code (web page)",
-        "x": "design here, nothing to install: set the containers, the consumables and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program",
-        "file": "groups/common/sp07/SP07_Loading_Computer_Baseline_A.html",
+        "x": "design here, nothing to install: set the containers, the consumables and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program. New: the button Load my ship floats your own ship",
+        "file": "groups/common/sp07/SP07_Loading_Computer_Baseline_A.html?v=20261211-plug",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Ship Plug: put your own ship in the Loading Computer (guide)",
+        "x": "four steps, about five minutes: copy one folder into your program, double-click one file, and press Load my ship on the Loading Computer. The page then floats the ship your own program closes. Limit: a hull drawn freely in SP05 cannot be loaded yet",
+        "file": "groups/common/sp07/SP07_Ship_Plug_Guide_A.html?v=20261211-plug",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Ship Plug, Baseline A (zip)",
+        "x": "the folder to copy into your program folder: a launcher that closes your ship with your own inputs.py and writes my_ship.json for the Loading Computer. Needs Python 3.10 to 3.14 (it makes its own environment); nothing else to install",
+        "file": "groups/common/sp07/SP07_Ship_Plug_A_v1.0.zip?v=20261211-plug",
         "released": true,
         "fresh": true
       },
@@ -873,8 +943,22 @@ var GROUPS = {
       },
       {
         "t": "SP07 Loading Computer: conditions, ballast, GZ and the IS Code (web page)",
-        "x": "design here, nothing to install: set the containers, the consumables and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program",
-        "file": "groups/common/sp07/SP07_Loading_Computer_Baseline_A.html",
+        "x": "design here, nothing to install: set the containers, the consumables and every ballast tank of the six conditions; the page floats the ship with trim, draws the GZ curve, checks every IS Code 2008 criterion, the draughts and the still-water strength, and exports each condition as a CSV file for your report. Same equations and data as the SP07 program. New: the button Load my ship floats your own ship",
+        "file": "groups/common/sp07/SP07_Loading_Computer_Baseline_A.html?v=20261211-plug",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Ship Plug: put your own ship in the Loading Computer (guide)",
+        "x": "four steps, about five minutes: copy one folder into your program, double-click one file, and press Load my ship on the Loading Computer. The page then floats the ship your own program closes. Limit: a hull drawn freely in SP05 cannot be loaded yet",
+        "file": "groups/common/sp07/SP07_Ship_Plug_Guide_A.html?v=20261211-plug",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "SP07 Ship Plug, Baseline A (zip)",
+        "x": "the folder to copy into your program folder: a launcher that closes your ship with your own inputs.py and writes my_ship.json for the Loading Computer. Needs Python 3.10 to 3.14 (it makes its own environment); nothing else to install",
+        "file": "groups/common/sp07/SP07_Ship_Plug_A_v1.0.zip?v=20261211-plug",
         "released": true,
         "fresh": true
       },
