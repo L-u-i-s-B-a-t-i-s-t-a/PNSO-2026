@@ -927,6 +927,27 @@ var GROUPS = {
     ],
     "inputs": [
       {
+        "t": "Group 9 edition: one program, one run, one report (zip)",
+        "x": "Baseline A with your two specializations in one folder: unzip it, read README_GROUP9.txt, double-click the launcher (or run python run_group9.py). One run closes Baseline A, draws the general arrangement, runs SP05 and SP07 and writes one Word report, Group9_report.docx. The LNG tank lies along the ship above the main deck and the LCB may not go beyond -3 %. Nothing to install by hand: the launcher makes its own environment.",
+        "file": "groups/G9/Group9_Baseline_A_Edition_v1.0.zip?v=20261212-g9",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "Group 9 report, draft written by the program (Word)",
+        "x": "what the run gives: D1 to D10 of Baseline A, SP05 and SP07 in one document, with the text of the gaps drafted from the run; the bracketed bands are yours (names, reference ships, drawings, own choices). Read the drafted text, check it and rewrite it in your words.",
+        "file": "groups/G9/Group9_report_draft.docx?v=20261212-g9",
+        "released": true,
+        "fresh": true
+      },
+      {
+        "t": "Group 9 report, draft (PDF, to read)",
+        "x": "the same report as a PDF, 54 pages.",
+        "file": "groups/G9/Group9_report_draft.pdf?v=20261212-g9",
+        "released": true,
+        "fresh": true
+      },
+      {
         "t": "0.5 Project Scope Sheet",
         "x": "your deliverables, studies and drawings, and specializations",
         "file": "groups/G9/0.5_Project_Scope_Sheet_G9.pdf?v=20261204-1340",
